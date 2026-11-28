@@ -4,18 +4,22 @@
 // Teste local: node scripts/auto-aprovar.mjs --teste
 import { readFileSync } from 'node:fs';
 
+const PLATAFORMAS = ['amd', 'nvidia', 'intel', 'mac'];
+
 export function decidir(autor, arquivos, lista) {
   const login = autor.toLowerCase();
   if (!lista.map((l) => l.toLowerCase()).includes(login)) {
     return { ok: false, motivo: `${autor} não está em colaboradores/colaboradores.json` };
   }
   if (arquivos.length === 0) return { ok: false, motivo: 'PR sem arquivos' };
-  const prefixo = `colaboradores/${login}/`;
+  const prefixo = `colaboradores/{amd,nvidia,intel,mac}/${login}/`;
+  const permitidos = PLATAFORMAS.map((p) => `colaboradores/${p}/${login}/`);
   const fora = [];
   for (const f of arquivos) {
     for (const caminho of [f.filename, f.previous_filename].filter(Boolean)) {
       const normal = caminho.toLowerCase();
-      if (!normal.startsWith(prefixo) || normal.includes('/../') || normal.includes('\\')) fora.push(caminho);
+      const dentro = permitidos.some((p) => normal.startsWith(p) && normal.length > p.length);
+      if (!dentro || normal.split('/').includes('..') || normal.includes('\\')) fora.push(caminho);
     }
   }
   if (fora.length) return { ok: false, motivo: `arquivos fora de ${prefixo}: ${fora.join(', ')}` };
@@ -63,16 +67,22 @@ async function principal() {
 }
 
 function teste() {
-  const lista = ['juliemantrov'];
+  const lista = ['juliemantrov', 'devgamegta2026-sudo'];
   const casos = [
-    ['juliemantrov', [{ filename: 'colaboradores/juliemantrov/notas.md' }], true],
-    ['JulieMantrov', [{ filename: 'colaboradores/juliemantrov/a/b.png' }], true],
-    ['juliemantrov', [{ filename: 'colaboradores/juliemantrov/x.md' }, { filename: 'src/sections/01-introducao.html' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/outro/x.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/juliemantrov/x.md', previous_filename: 'README.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/juliemantrov/../../vite.config.js' }], false],
-    ['estranho', [{ filename: 'colaboradores/estranho/x.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/notas.md' }], true],
+    ['JulieMantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/a/b.png' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/amd/juliemantrov/README.md' }, { filename: 'colaboradores/mac/juliemantrov/x.md' }], true],
+    ['devgamegta2026-sudo', [{ filename: 'colaboradores/intel/devgamegta2026-sudo/README.md' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/x.md' }, { filename: 'src/sections/01-introducao.html' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/devgamegta2026-sudo/x.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/juliemantrov/x.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/outra/juliemantrov/x.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/x.md', previous_filename: 'README.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/../../../vite.config.js' }], false],
+    ['estranho', [{ filename: 'colaboradores/nvidia/estranho/x.md' }], false],
     ['juliemantrov', [{ filename: '.github/workflows/pages.yml' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/colaboradores.json' }], false],
   ];
   let falhas = 0;
   for (const [autor, arquivos, esperado] of casos) {

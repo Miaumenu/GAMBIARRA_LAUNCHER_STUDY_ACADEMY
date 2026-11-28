@@ -1,18 +1,39 @@
-// Confere que todo colaborador tem pasta em colaboradores/<login>/ e vice-versa.
+// Confere as pastas de colaboradores: colaboradores/<plataforma>/<login>/.
 // Uso: node scripts/verificar-colaboradores.mjs [--corrigir]
-//   --corrigir  cria pastas e README que faltarem e atualiza colaboradores.json.
+//   --corrigir  acrescenta a colaboradores.json quem é colaborador no GitHub e ainda não está lá.
 // No GitHub Actions (GITHUB_TOKEN e GITHUB_REPOSITORY definidos), também lista os
-// colaboradores do repositório pela API e exige pasta para cada um (menos o dono).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+// colaboradores do repositório pela API (menos o dono).
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+export const PLATAFORMAS = ['amd', 'nvidia', 'intel', 'mac'];
 const PASTA = 'colaboradores';
 const LISTA = join(PASTA, 'colaboradores.json');
 const corrigir = process.argv.includes('--corrigir');
-
 const minusc = (s) => s.toLowerCase();
+const ehPasta = (p) => existsSync(p) && statSync(p).isDirectory();
+
 let lista = JSON.parse(readFileSync(LISTA, 'utf-8')).map(minusc);
-const pastas = readdirSync(PASTA).filter((n) => statSync(join(PASTA, n)).isDirectory()).map(minusc);
+const erros = [];
+const avisos = [];
+
+// Pastas na raiz de colaboradores/ só podem ser as plataformas.
+for (const n of readdirSync(PASTA)) {
+  if (ehPasta(join(PASTA, n)) && !PLATAFORMAS.includes(n)) erros.push(`colaboradores/${n}/: pasta fora das plataformas (${PLATAFORMAS.join(', ')})`);
+}
+for (const p of PLATAFORMAS) if (!ehPasta(join(PASTA, p))) erros.push(`colaboradores/${p}/: plataforma sem pasta`);
+
+// Pastas pessoais: cada uma precisa ser de alguém da lista.
+const comPasta = new Set();
+for (const p of PLATAFORMAS) {
+  if (!ehPasta(join(PASTA, p))) continue;
+  for (const n of readdirSync(join(PASTA, p))) {
+    if (!ehPasta(join(PASTA, p, n))) continue;
+    if (n !== minusc(n)) erros.push(`colaboradores/${p}/${n}/: use o login em minúsculas`);
+    if (!lista.includes(minusc(n))) erros.push(`colaboradores/${p}/${n}/: ${n} não está em ${LISTA}`);
+    comPasta.add(minusc(n));
+  }
+}
 
 async function colaboradoresDoGitHub() {
   const token = process.env.GITHUB_TOKEN;
@@ -24,10 +45,7 @@ async function colaboradoresDoGitHub() {
     const r = await fetch(`https://api.github.com/repos/${repo}/collaborators?affiliation=all&per_page=100&page=${pagina}`, {
       headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' },
     });
-    if (!r.ok) {
-      console.warn(`aviso: não deu para listar colaboradores pela API (HTTP ${r.status}); conferindo só a lista local.`);
-      return null;
-    }
+    if (!r.ok) { avisos.push(`não deu para listar colaboradores pela API (HTTP ${r.status}); conferida só a lista local`); return null; }
     const itens = await r.json();
     logins.push(...itens.map((c) => minusc(c.login)));
     if (itens.length < 100) break;
@@ -35,38 +53,20 @@ async function colaboradoresDoGitHub() {
   return logins.filter((l) => l !== dono && !l.endsWith('[bot]'));
 }
 
-const problemas = [];
 const github = await colaboradoresDoGitHub();
-if (github) {
-  for (const login of github) if (!lista.includes(login)) {
-    problemas.push(`${login}: colaborador no GitHub sem entrada em ${LISTA}`);
-    if (corrigir) lista.push(login);
-  }
+if (github) for (const l of github) if (!lista.includes(l)) {
+  if (corrigir) { lista.push(l); avisos.push(`${l}: acrescentado a ${LISTA}`); }
+  else erros.push(`${l}: colaborador no GitHub fora de ${LISTA} (rode o modo --corrigir)`);
 }
-for (const login of lista) {
-  const readme = join(PASTA, login, 'README.md');
-  if (!existsSync(readme)) {
-    problemas.push(`${login}: falta ${readme}`);
-    if (corrigir) {
-      mkdirSync(join(PASTA, login), { recursive: true });
-      writeFileSync(readme, `# ${login}\n\nPasta de **${login}**. Tudo o que for enviado por PR alterando só arquivos desta pasta é aprovado e juntado automaticamente.\n\nVeja as regras em [\`../README.md\`](../README.md).\n`);
-    }
-  }
-}
-for (const p of pastas) if (!lista.includes(p)) {
-  problemas.push(`${p}: pasta sem entrada em ${LISTA}`);
-  if (corrigir) lista.push(p);
-}
+for (const l of lista) if (!comPasta.has(l)) avisos.push(`${l}: ainda não criou pasta em colaboradores/<plataforma>/${l}/`);
 
-if (corrigir) {
-  lista = [...new Set(lista)].sort();
-  writeFileSync(LISTA, JSON.stringify(lista, null, 2) + '\n');
-}
+if (corrigir) writeFileSync(LISTA, JSON.stringify([...new Set(lista)].sort(), null, 2) + '\n');
 
-if (problemas.length === 0) {
-  console.log(`ok: ${lista.length} colaborador(es), todos com pasta: ${lista.join(', ')}`);
-} else {
-  console.log(problemas.map((p) => '- ' + p).join('\n'));
-  if (corrigir) console.log('corrigido: pastas e lista atualizadas.');
-  else { console.error('Rode "npm run colaboradores:corrigir" para criar o que falta.'); process.exit(1); }
-}
+const linhas = [
+  `colaboradores: ${lista.length} (${[...comPasta].length} com pasta)`,
+  ...erros.map((e) => `ERRO  ${e}`),
+  ...avisos.map((a) => `aviso ${a}`),
+];
+console.log(linhas.join('\n'));
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Colaboradores\n\n' + linhas.map((l) => `- ${l}`).join('\n') + '\n');
+if (erros.length) process.exit(1);

@@ -33,7 +33,7 @@ Gera o site estático em `dist/`. `npm run preview` serve esse build.
 | `src/sections/11-tracker.html` | Tracker de testes na RTX. Contém o painel automático entre `<!-- TRACKER:INICIO -->` e `<!-- TRACKER:FIM -->`. |
 | `src/styles/tokens.css` | Cores do tema claro e escuro. |
 | `src/styles/article.css` | Tipografia, tabelas, notas e figuras. |
-| `colaboradores/` | Uma pasta por colaborador, com aprovação automática ([regras](colaboradores/README.md)). |
+| `colaboradores/` | Pastas por plataforma (`amd`, `nvidia`, `intel`, `mac`), com uma pasta por colaborador e aprovação automática ([regras](colaboradores/README.md)). |
 | `scripts/` | Verificação de colaboradores e aprovação automática de PRs. |
 | `.github/workflows/` | Publicação no Pages e automação de colaboradores. |
 
@@ -51,8 +51,8 @@ Nenhum material de console sob contrato, dump, executável ou arquivo derivado d
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Sem isso o site não é publicado.
 2. **Settings → Actions → General → Workflow permissions:** "Read and write permissions" e marcar "Allow GitHub Actions to create and approve pull requests". Sem isso a aprovação automática dos colaboradores e a criação de pastas não funcionam.
-3. **Settings → Collaborators:** adicionar cada colaborador. A verificação diária cria a pasta dele.
+3. **Settings → Collaborators:** adicionar cada colaborador. A verificação diária põe o login em `colaboradores/colaboradores.json`, e ele cria a própria pasta.
 
 ## Colaboradores
 
-Cada colaborador tem `colaboradores/<login>/`. PRs que mexem só na própria pasta são aprovados e juntados sozinhos; o resto passa por revisão. Primeiro colaborador: **juliemantrov**. Detalhes em [`colaboradores/README.md`](colaboradores/README.md).
+As pastas são separadas por plataforma: `colaboradores/amd/`, `nvidia/`, `intel/` e `mac/`. Cada colaborador cria a própria pasta com o login do GitHub dentro da plataforma em que testa (`colaboradores/<plataforma>/<login>/`). PRs que mexem só nas próprias pastas são aprovados e juntados sozinhos; o resto passa por revisão. Detalhes em [`colaboradores/README.md`](colaboradores/README.md).
