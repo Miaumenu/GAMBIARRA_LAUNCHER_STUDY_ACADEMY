@@ -7,12 +7,14 @@ plataforma: nvidia
 hardware: GPU e VRAM, CPU, RAM, Windows, driver
 versao: commit do GambiarraLauncher usado
 estado: estudo
+pauta: Q1
 ---
 
 <!--
 Copie este arquivo para colaboradores/<plataforma>/<login>/AAAA-MM-DD_HHMM_nome-curto.md
 e troque os valores do cabeçalho. Apague este comentário.
 estado: estudo | funcionou-1-maquina | confirmado | nao-funciona
+pauta: ID de ../PAUTAS.md (Q1, M3, F1...) ou "nova"
 -->
 
 # Título curto do teste

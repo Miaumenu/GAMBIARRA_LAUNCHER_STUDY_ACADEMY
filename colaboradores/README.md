@@ -11,6 +11,10 @@ As pastas são separadas por plataforma de hardware:
 
 Cada colaborador cria **a própria pasta**, com o login do GitHub, dentro da plataforma em que testa: `colaboradores/<plataforma>/<login>/`. Quem testa em mais de uma plataforma pode ter uma pasta em cada uma.
 
+## Pautas
+
+As pautas são todos os temas que já existem no relatório, organizados por temperatura (🔥 Quente, 🌡️ Morno, ❄️ Frio, 🧊 Gelado) em [`../PAUTAS.md`](../PAUTAS.md). As 🔥 são a prioridade, mas **qualquer contribuição é aceita**, inclusive sobre tema que não está na lista. Indique a pauta no cabeçalho do arquivo (`pauta: Q1`, ou `pauta: nova`).
+
 ## Aprovação automática
 
 Um pull request é **aprovado e juntado sozinho** quando:

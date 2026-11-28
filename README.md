@@ -4,6 +4,8 @@ Relatório técnico do **GambiarraLauncher**, a camada de compatibilidade que ex
 
 **Site:** https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/
 
+**Pautas:** os temas em que estamos trabalhando, por temperatura (🔥 Quente, 🌡️ Morno, ❄️ Frio, 🧊 Gelado), estão em [`PAUTAS.md`](PAUTAS.md). Qualquer contribuição é aceita, mesmo fora da lista. Meta: 30 fps reais em todo hardware que conseguirmos.
+
 ## Rodar no seu PC
 
 Precisa do Node.js 18 ou mais novo.
