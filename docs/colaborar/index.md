@@ -18,19 +18,20 @@ Este é um repositório aberto, de muitas pessoas com o mesmo objetivo: **rodar 
 ## Passo a passo
 
 1. **Peça para entrar.** O dono adiciona seu login do GitHub em Settings → Collaborators. Seu login entra sozinho na lista de colaboradores.
-2. **Crie sua pasta** na plataforma em que você testa: `colaboradores/amd/`, `nvidia/`, `intel/` ou `mac/`, com o seu login (`colaboradores/nvidia/seu-login/`).
+2. **Crie sua pasta** dentro da plataforma e da placa em que você testa: `colaboradores/<plataforma>/<placa>/<seu-login>/`. Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. A placa vai em minúsculas, com hífen (`rx-550`, `rtx-3060-ti`, `arc-a770`, `m2-pro`); se a pasta da placa já existir, crie só a sua dentro dela.
 3. **Registre cada teste** num arquivo `.md` com data, hora e nome curto, a partir do [modelo](/colaborar/arquivos).
 4. **Abra um PR.** Se ele mexe só nas suas pastas, é aprovado e juntado sozinho. Mexer em qualquer outra coisa (relatório, pasta de outra pessoa, workflows) passa por revisão.
 
 ## Regras
 
-1. Uma mudança por teste, na mesma cena, com base e teste no mesmo binário.
-2. Todo número leva unidade e nível de evidência: Medido, Inferido ou Suposição.
-3. Logs só sanitizados: sem nome de usuário do Windows, caminhos pessoais ou chaves.
-4. Nada de arquivos do jogo, dumps, executáveis ou material de console sob contrato.
-5. Resultado negativo também se registra: ele vai para [Não funciona](/funciona/nao-funciona).
-6. Para uma receita virar ✅ confirmada, ela precisa ser reproduzida por 2 pessoas em hardware diferente.
-7. Qualquer tema é aceito, mesmo fora das [pautas](/pautas). Tema novo entra como ❄️ Frio.
+1. **Diga no começo de cada relatório qual fork foi usado** (GambiarraLauncher, AconteseNvidia, VIctory-NVIDIA…), com versão ou commit.
+2. Uma mudança por teste, na mesma cena, com base e teste no mesmo binário.
+3. Todo número leva unidade e nível de evidência: Medido, Inferido ou Suposição.
+4. Logs só sanitizados: sem nome de usuário do Windows, caminhos pessoais ou chaves.
+5. Nada de arquivos do jogo, dumps, executáveis ou material de console sob contrato.
+6. Resultado negativo também se registra: ele vai para [Não funciona](/funciona/nao-funciona).
+7. Para uma receita virar ✅ confirmada, ela precisa ser reproduzida por 2 pessoas em hardware diferente.
+8. Qualquer tema é aceito, mesmo fora das [pautas](/pautas). Tema novo entra como ❄️ Frio.
 
 ## O que já entrou no site
 

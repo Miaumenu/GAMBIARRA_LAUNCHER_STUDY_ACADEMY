@@ -48,7 +48,7 @@ O site é feito com [VitePress](https://vitepress.dev): barra lateral, índice "
 | `docs/colaborar/` | Como participar, modelo de arquivo e lista de colaboradores (gerada das pastas). |
 | `docs/.vitepress/config.mts` | Menu, barras laterais e busca. |
 | `docs/.vitepress/theme/custom.css` | Cores, fontes, tabelas, notas, selos e gráficos. |
-| `colaboradores/` | Pastas por plataforma (`amd`, `nvidia`, `intel`, `mac`), com uma pasta por colaborador e aprovação automática ([regras](colaboradores/README.md)). |
+| `colaboradores/` | Pastas por plataforma (`amd`, `nvidia`, `intel`, `mac`), depois por placa e por colaborador, com aprovação automática ([regras](colaboradores/README.md)). |
 | `scripts/` | Verificação de colaboradores e aprovação automática de PRs. |
 | `.github/workflows/` | Publicação no Pages e automação de colaboradores. |
 
@@ -71,4 +71,4 @@ Nenhum material de console sob contrato, dump, executável ou arquivo derivado d
 
 ## Colaboradores
 
-As pastas são separadas por plataforma: `colaboradores/amd/`, `nvidia/`, `intel/` e `mac/`. Cada colaborador cria a própria pasta com o login do GitHub dentro da plataforma em que testa (`colaboradores/<plataforma>/<login>/`). PRs que mexem só nas próprias pastas são aprovados e juntados sozinhos; o resto passa por revisão. Detalhes em [`colaboradores/README.md`](colaboradores/README.md).
+As pastas são separadas por plataforma: `colaboradores/amd/`, `nvidia/`, `intel/` e `mac/`. Dentro de cada uma fica uma pasta por placa e, dentro dela, a pasta de cada colaborador com o login do GitHub (`colaboradores/<plataforma>/<placa>/<login>/`, por exemplo `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`). PRs que mexem só nas próprias pastas são aprovados e juntados sozinhos; o resto passa por revisão. Detalhes em [`colaboradores/README.md`](colaboradores/README.md).

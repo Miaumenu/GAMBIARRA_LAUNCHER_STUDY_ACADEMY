@@ -12,7 +12,7 @@ Todo arquivo `.md` de contribuição (menos o `README.md` da sua pasta) tem **da
 AAAA-MM-DD_HHMM_nome-curto.md
 ```
 
-Exemplo: `colaboradores/nvidia/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md`
+Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md`
 
 - **Data e hora:** do teste, no horário de Brasília, em 24 h.
 - **Nome curto:** de 3 a 40 caracteres, minúsculas sem acento, números e hífen.
@@ -29,9 +29,22 @@ Um PR com `.md` fora desse padrão não entra sozinho: fica para revisão até o
 | `autor` | Seu login do GitHub |
 | `plataforma` | `amd`, `nvidia`, `intel` ou `mac` (igual à pasta) |
 | `hardware` | GPU e VRAM, CPU, RAM, Windows, driver |
-| `versao` | Commit do GambiarraLauncher usado |
+| `fork` | **Qual fork (motor) foi usado**, com versão ou commit: `GambiarraLauncher, commit 3d65ba2`, `AconteseNvidia 0.2.4 (engine-v2)`… |
+| `versao` | Commit ou release usado |
 | `estado` | `estudo`, `funcionou-1-maquina`, `confirmado` ou `nao-funciona` |
 | `pauta` | ID da [pauta](/pautas) (`Q1`, `M3`…) ou `nova` |
+
+## Fork no começo do relatório
+
+Todo relatório diz qual fork foi usado **logo no começo**: no campo `fork` do cabeçalho e na primeira linha do texto, abaixo do título (`**Fork usado:** …`). Números de forks diferentes não se comparam. Se o teste usou mais de um fork, diga todos e qual resultado é de qual.
+
+## Onde salvar
+
+```
+colaboradores/<plataforma>/<placa>/<seu-login>/AAAA-MM-DD_HHMM_nome-curto.md
+```
+
+A placa vai em minúsculas, com hífen (`rtx-4060-ti`, `rx-550`, `arc-a770`, `m2-pro`). Se a pasta da placa já existir, crie só a sua pasta dentro dela.
 
 ## Modelo para copiar
 

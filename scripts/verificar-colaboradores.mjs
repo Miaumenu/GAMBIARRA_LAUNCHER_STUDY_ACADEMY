@@ -1,11 +1,11 @@
-// Confere as pastas de colaboradores: colaboradores/<plataforma>/<login>/.
+// Confere as pastas de colaboradores: colaboradores/<plataforma>/<placa>/<login>/.
 // Uso: node scripts/verificar-colaboradores.mjs [--corrigir]
 //   --corrigir  acrescenta a colaboradores.json quem é colaborador no GitHub e ainda não está lá.
 // No GitHub Actions (GITHUB_TOKEN e GITHUB_REPOSITORY definidos), também lista os
 // colaboradores do repositório pela API (menos o dono).
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { nomeMdValido } from './auto-aprovar.mjs';
+import { nomeMdValido, PLACA } from './auto-aprovar.mjs';
 
 export const PLATAFORMAS = ['amd', 'nvidia', 'intel', 'mac'];
 const PASTA = 'colaboradores';
@@ -24,15 +24,24 @@ for (const n of readdirSync(PASTA)) {
 }
 for (const p of PLATAFORMAS) if (!ehPasta(join(PASTA, p))) erros.push(`colaboradores/${p}/: plataforma sem pasta`);
 
-// Pastas pessoais: cada uma precisa ser de alguém da lista.
+// Pastas: colaboradores/<plataforma>/<placa>/<login>/. Placa em minúsculas com hífen;
+// login de alguém da lista. Cada par (placa, login) vira uma "pasta pessoal".
 const comPasta = new Set();
+const pessoais = []; // { p, placa, login, dir }
 for (const p of PLATAFORMAS) {
   if (!ehPasta(join(PASTA, p))) continue;
-  for (const n of readdirSync(join(PASTA, p))) {
-    if (!ehPasta(join(PASTA, p, n))) continue;
-    if (n !== minusc(n)) erros.push(`colaboradores/${p}/${n}/: use o login em minúsculas`);
-    if (!lista.includes(minusc(n))) erros.push(`colaboradores/${p}/${n}/: ${n} não está em ${LISTA}`);
-    comPasta.add(minusc(n));
+  for (const placa of readdirSync(join(PASTA, p))) {
+    const dPlaca = join(PASTA, p, placa);
+    if (!ehPasta(dPlaca)) continue;
+    if (!PLACA.test(placa)) erros.push(`colaboradores/${p}/${placa}/: nome da placa só com minúsculas, números e hífen (ex.: rtx-4060-ti)`);
+    for (const login of readdirSync(dPlaca)) {
+      const dLogin = join(dPlaca, login);
+      if (!ehPasta(dLogin)) { if (login !== 'README.md') erros.push(`colaboradores/${p}/${placa}/${login}: arquivo solto; ponha dentro da pasta do seu login`); continue; }
+      if (login !== minusc(login)) erros.push(`colaboradores/${p}/${placa}/${login}/: use o login em minúsculas`);
+      if (!lista.includes(minusc(login))) erros.push(`colaboradores/${p}/${placa}/${login}/: ${login} não está em ${LISTA}`);
+      comPasta.add(minusc(login));
+      pessoais.push({ p, placa, login, dir: dLogin });
+    }
   }
 }
 
@@ -56,7 +65,7 @@ async function colaboradoresDoGitHub() {
 
 // Contribuições .md: nome AAAA-MM-DD_HHMM_nome-curto.md, cabeçalho com os campos e,
 // para organizar o site, quais ainda não estão em colaboradores/incorporados.md.
-const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'hardware', 'versao', 'estado'];
+const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'fork', 'hardware', 'versao', 'estado'];
 const ESTADOS = ['estudo', 'funcionou-1-maquina', 'confirmado', 'nao-funciona'];
 const incorporados = existsSync(join(PASTA, 'incorporados.md')) ? readFileSync(join(PASTA, 'incorporados.md'), 'utf-8') : '';
 const novos = [];
@@ -70,11 +79,9 @@ function arquivosMd(dir) {
   }
   return saida;
 }
-for (const p of PLATAFORMAS) {
-  if (!ehPasta(join(PASTA, p))) continue;
-  for (const login of readdirSync(join(PASTA, p))) {
-    if (!ehPasta(join(PASTA, p, login))) continue;
-    for (const caminho of arquivosMd(join(PASTA, p, login))) {
+for (const { p, login, dir } of pessoais) {
+  {
+    for (const caminho of arquivosMd(dir)) {
       const rel = caminho.split('\\').join('/');
       const base = rel.split('/').pop();
       if (!nomeMdValido(base)) { erros.push(`${rel}: nome fora do padrão AAAA-MM-DD_HHMM_nome-curto.md`); continue; }
@@ -100,7 +107,7 @@ if (github) for (const l of github) if (!lista.includes(l)) {
   if (corrigir) { lista.push(l); avisos.push(`${l}: acrescentado a ${LISTA}`); }
   else erros.push(`${l}: colaborador no GitHub fora de ${LISTA} (rode o modo --corrigir)`);
 }
-for (const l of lista) if (!comPasta.has(l)) avisos.push(`${l}: ainda não criou pasta em colaboradores/<plataforma>/${l}/`);
+for (const l of lista) if (!comPasta.has(l)) avisos.push(`${l}: ainda não criou pasta em colaboradores/<plataforma>/<placa>/${l}/`);
 
 if (corrigir) writeFileSync(LISTA, JSON.stringify([...new Set(lista)].sort(), null, 2) + '\n');
 

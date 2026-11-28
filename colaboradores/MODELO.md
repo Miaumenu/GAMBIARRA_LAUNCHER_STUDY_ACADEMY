@@ -5,19 +5,23 @@ nome: nome-curto-do-assunto
 autor: seu-login-do-github
 plataforma: nvidia
 hardware: GPU e VRAM, CPU, RAM, Windows, driver
-versao: commit do GambiarraLauncher usado
+fork: nome do fork e versão ou commit (ex.: GambiarraLauncher, commit 3d65ba2)
+versao: commit ou release usado
 estado: estudo
 pauta: Q1
 ---
 
 <!--
-Copie este arquivo para colaboradores/<plataforma>/<login>/AAAA-MM-DD_HHMM_nome-curto.md
+Copie este arquivo para colaboradores/<plataforma>/<placa>/<login>/AAAA-MM-DD_HHMM_nome-curto.md
+(placa em minúsculas com hífen, ex.: colaboradores/nvidia/rtx-4060-ti/seu-login/)
 e troque os valores do cabeçalho. Apague este comentário.
 estado: estudo | funcionou-1-maquina | confirmado | nao-funciona
 pauta: ID de ../PAUTAS.md (Q1, M3, F1...) ou "nova"
 -->
 
 # Título curto do teste
+
+**Fork usado:** nome do fork e versão ou commit. Se usou mais de um, diga todos e qual resultado é de qual.
 
 ## O que eu quis testar
 

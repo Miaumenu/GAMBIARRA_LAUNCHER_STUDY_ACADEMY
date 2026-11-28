@@ -9,7 +9,13 @@ As pastas são separadas por plataforma de hardware:
 | [`intel/`](intel/) | GPUs Intel (Arc / integradas) |
 | [`mac/`](mac/) | Mac |
 
-Cada colaborador cria **a própria pasta**, com o login do GitHub, dentro da plataforma em que testa: `colaboradores/<plataforma>/<login>/`. Quem testa em mais de uma plataforma pode ter uma pasta em cada uma.
+Dentro de cada plataforma fica uma pasta por **placa** (modelo da GPU ou do Mac) e, dentro dela, a pasta de cada **colaborador**, com o login do GitHub:
+
+```
+colaboradores/<plataforma>/<placa>/<login>/
+```
+
+Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. O nome da placa vai em minúsculas, com hífen no lugar de espaço (`rtx-4060-ti`, `rx-550`, `arc-a770`, `m2-pro`). Se a pasta da sua placa já existir, crie só a sua pasta dentro dela. Quem testa em mais de uma placa tem uma pasta em cada.
 
 ## Pautas
 
@@ -20,7 +26,7 @@ As pautas são todos os temas que já existem no relatório, organizados por tem
 Um pull request é **aprovado e juntado sozinho** quando:
 
 1. o autor do PR está em [`colaboradores.json`](colaboradores.json); e
-2. **todos** os arquivos alterados (inclusive renomeados) ficam dentro de `colaboradores/amd|nvidia|intel|mac/<login-do-autor>/`.
+2. **todos** os arquivos alterados (inclusive renomeados) ficam dentro de `colaboradores/<amd|nvidia|intel|mac>/<placa>/<login-do-autor>/`, com o nome da placa em minúsculas e hífen.
 
 Isso vale também para o primeiro PR, o que cria a pasta. Se o PR mexer em qualquer coisa fora das pastas do próprio autor (o relatório, a pasta de outra pessoa, os workflows), ele segue revisão normal do dono.
 
@@ -30,7 +36,7 @@ O workflow [`colaboradores-auto-aprovar.yml`](../.github/workflows/colaboradores
 
 O workflow [`colaboradores-verificar.yml`](../.github/workflows/colaboradores-verificar.yml) roda a cada push, a cada PR e todo dia. Ele confere:
 
-- que toda pasta pessoal está numa das quatro plataformas e pertence a alguém de `colaboradores.json`;
+- que toda pasta segue `plataforma/placa/login`, com o nome da placa em minúsculas e hífen, e que o login é de alguém de `colaboradores.json`;
 - que cada colaborador do repositório no GitHub (Settings → Collaborators) está em `colaboradores.json`;
 - quem ainda não criou pasta (aparece como aviso no resumo do workflow).
 
@@ -48,7 +54,7 @@ npm run colaboradores:corrigir
 
 1. O dono adiciona o login em Settings → Collaborators.
 2. O login entra em `colaboradores.json` (verificação diária ou `npm run colaboradores:corrigir`).
-3. O colaborador abre um PR criando `colaboradores/<plataforma>/<login>/README.md`. Ele entra sozinho.
+3. O colaborador abre um PR criando `colaboradores/<plataforma>/<placa>/<login>/README.md`. Ele entra sozinho.
 
 ## Como nomear cada arquivo
 
@@ -58,7 +64,7 @@ Todo arquivo `.md` de contribuição (menos o `README.md` da pasta) usa **data, 
 AAAA-MM-DD_HHMM_nome-curto.md
 ```
 
-Exemplo: `colaboradores/nvidia/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md`
+Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md`
 
 - **Data e hora:** de quando o teste foi feito, no horário de Brasília, em 24 h.
 - **Nome curto:** de 3 a 40 caracteres, só letras minúsculas sem acento, números e hífen. Diz o assunto (`ram-janela-1mib`, `cena-preta-lux`, `frame-gen-afmf`).
@@ -74,9 +80,11 @@ hora: "18:30"
 nome: fsr3-frame-gen
 autor: juliemantrov
 plataforma: nvidia
-hardware: RTX 3060 Ti 8 GB, i5-12600K, 16 GB RAM, Windows 11, driver 32.0.16.1088
-versao: commit do GambiarraLauncher usado
+hardware: RTX 4060 Ti 16 GB, i9-11980HK, 24 GB RAM, Windows 11, driver 610.88
+fork: GambiarraLauncher, commit 3d65ba2
+versao: commit ou release usado
 estado: estudo
+pauta: F1
 ---
 ```
 
@@ -85,6 +93,15 @@ estado: estudo
 O modelo completo, com as seções do texto (o que testei, o que mudei, como reproduzir, resultado, como conferir, como desfazer), está em [`MODELO.md`](MODELO.md).
 
 Um PR com arquivo `.md` fora desse padrão não entra sozinho: vai para revisão até o nome ser corrigido. Imagens, logs e CSVs podem ter qualquer nome, de preferência com o mesmo prefixo do `.md` a que pertencem.
+
+## Diga qual fork foi usado
+
+**Todo relatório diz, logo no começo, qual fork (motor) foi usado no teste.** Números de forks diferentes não se comparam, então isso vem antes de qualquer resultado, em dois lugares:
+
+1. no cabeçalho, no campo `fork`, com o nome e a versão ou o commit. Exemplos: `fork: GambiarraLauncher, commit 3d65ba2`, `fork: AconteseNvidia 0.2.4 (engine-v2)`, `fork: VIctory-NVIDIA, release de 28/11/2026`;
+2. na primeira linha do texto, logo abaixo do título: `**Fork usado:** …`.
+
+Se o teste usou mais de um fork, diga todos e qual resultado é de qual.
 
 ## O que já entrou no site
 

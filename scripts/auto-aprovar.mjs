@@ -10,20 +10,29 @@ const PLATAFORMAS = ['amd', 'nvidia', 'intel', 'mac'];
 export const NOME_MD = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])_([01]\d|2[0-3])[0-5]\d_[a-z0-9]+(-[a-z0-9]+)*\.md$/;
 export const nomeMdValido = (base) => base === 'README.md' || (NOME_MD.test(base) && base.split('_')[2].length - 3 >= 3 && base.split('_')[2].length - 3 <= 40);
 
+// Nome da pasta da placa: minúsculas, números e hífen (ex.: rtx-4060-ti, rx-550, arc-a770, m2-pro).
+export const PLACA = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+// colaboradores/<plataforma>/<placa>/<login>/<arquivo…>
+export function dentroDaPasta(caminho, login) {
+  if (caminho.includes('\\')) return false;
+  const partes = caminho.split('/');
+  if (partes.includes('..') || partes.includes('.') || partes.includes('')) return false;
+  return partes.length >= 5 && partes[0] === 'colaboradores' && PLATAFORMAS.includes(partes[1])
+    && PLACA.test(partes[2]) && partes[3].toLowerCase() === login.toLowerCase();
+}
+
 export function decidir(autor, arquivos, lista) {
   const login = autor.toLowerCase();
   if (!lista.map((l) => l.toLowerCase()).includes(login)) {
     return { ok: false, motivo: `${autor} não está em colaboradores/colaboradores.json` };
   }
   if (arquivos.length === 0) return { ok: false, motivo: 'PR sem arquivos' };
-  const prefixo = `colaboradores/{amd,nvidia,intel,mac}/${login}/`;
-  const permitidos = PLATAFORMAS.map((p) => `colaboradores/${p}/${login}/`);
+  const prefixo = `colaboradores/<amd|nvidia|intel|mac>/<placa>/${login}/`;
   const fora = [];
   for (const f of arquivos) {
     for (const caminho of [f.filename, f.previous_filename].filter(Boolean)) {
-      const normal = caminho.toLowerCase();
-      const dentro = permitidos.some((p) => normal.startsWith(p) && normal.length > p.length);
-      if (!dentro || normal.split('/').includes('..') || normal.includes('\\')) fora.push(caminho);
+      if (!dentroDaPasta(caminho, login)) fora.push(caminho);
     }
   }
   if (fora.length) return { ok: false, motivo: `arquivos fora de ${prefixo}: ${fora.join(', ')}` };
@@ -84,26 +93,28 @@ async function principal() {
 function teste() {
   const lista = ['juliemantrov', 'devgamegta2026-sudo'];
   const casos = [
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/2026-11-28_1830_notas-ram.md' }], true],
-    ['JulieMantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/a/b.png' }], true],
-    ['juliemantrov', [{ filename: 'colaboradores/amd/juliemantrov/README.md' }, { filename: 'colaboradores/mac/juliemantrov/2026-11-29_0915_teste-mac.md' }], true],
-    ['devgamegta2026-sudo', [{ filename: 'colaboradores/intel/devgamegta2026-sudo/README.md' }], true],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/x.md' }, { filename: 'src/sections/01-introducao.html' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/devgamegta2026-sudo/x.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/juliemantrov/x.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/outra/juliemantrov/x.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/x.md', previous_filename: 'README.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/../../../vite.config.js' }], false],
-    ['estranho', [{ filename: 'colaboradores/nvidia/estranho/x.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_notas-ram.md' }], true],
+    ['JulieMantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/a/b.png' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/amd/rx-6600/juliemantrov/README.md' }, { filename: 'colaboradores/mac/m2-pro/juliemantrov/2026-11-29_0915_teste-mac.md' }], true],
+    ['devgamegta2026-sudo', [{ filename: 'colaboradores/intel/arc-a770/devgamegta2026-sudo/README.md' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/x.md' }, { filename: 'docs/index.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/devgamegta2026-sudo/2026-11-28_1830_teste-a.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/2026-11-28_1830_teste-a.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/RTX_4060-TI/juliemantrov/2026-11-28_1830_teste-a.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/outra/rtx-4060-ti/juliemantrov/2026-11-28_1830_teste-a.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/README.md', previous_filename: 'README.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/../../../../package.json' }], false],
+    ['estranho', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/estranho/README.md' }], false],
     ['juliemantrov', [{ filename: '.github/workflows/pages.yml' }], false],
     ['juliemantrov', [{ filename: 'colaboradores/colaboradores.json' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md' }, { filename: 'colaboradores/nvidia/juliemantrov/2026-11-28_1830_fsr3-frame-gen.png' }], true],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/teste-frame-gen.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/2026-11-28_1830_Frame_Gen.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/2026-13-28_1830_frame-gen.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/2026-11-28_1830_ab.md' }], false],
-    ['juliemantrov', [{ filename: 'colaboradores/nvidia/juliemantrov/notas-antigas.md', status: 'removed' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md' }, { filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_fsr3-frame-gen.png' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/teste-frame-gen.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_Frame_Gen.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-13-28_1830_frame-gen.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1830_ab.md' }], false],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/notas-antigas.md', status: 'removed' }], true],
+    ['juliemantrov', [{ filename: 'colaboradores/nvidia/rtx-3060-ti/juliemantrov/2026-11-28_1540_teste-b.md', previous_filename: 'colaboradores/nvidia/rtx-4060-ti/juliemantrov/2026-11-28_1540_teste-b.md' }], true],
   ];
   let falhas = 0;
   for (const [autor, arquivos, esperado] of casos) {
