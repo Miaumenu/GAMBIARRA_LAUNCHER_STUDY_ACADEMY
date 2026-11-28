@@ -17,6 +17,14 @@ colaboradores/<plataforma>/<placa>/<login>/
 
 Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. O nome da placa vai em minúsculas, com hífen no lugar de espaço (`rtx-4060-ti`, `rx-550`, `arc-a770`, `m2-pro`). Se a pasta da sua placa já existir, crie só a sua pasta dentro dela. Quem testa em mais de uma placa tem uma pasta em cada.
 
+## Só conta o que foi enviado
+
+1. **Relatório só existe para o projeto depois de enviado por PR** para a sua pasta. O que ficou no seu PC, num chat, num print ou numa mensagem não aparece na pasta nem no site.
+2. **Um arquivo `.md` por teste.** Se você tem vários relatórios, envie todos os arquivos, no mesmo PR ou em PRs separados. O título do PR não conta: só os arquivos que estão nele.
+3. **Pasta só com `README.md` quer dizer que nada foi enviado ainda.** Ela é criada quando você entra e fica assim até o seu primeiro relatório.
+4. **O nome no topo da pasta é do último commit**, não do autor do relatório. Na revisão, o dono ou o Claude podem mover o arquivo para a pasta certa ou completar um campo do cabeçalho (como `fork`), e aí aparece o nome de quem revisou. A autoria do relatório continua sua, no campo `autor` e no histórico do PR.
+5. **Esqueceu algum relatório?** Abra um PR novo só com ele. Não precisa mexer no que já entrou.
+
 ## Pautas
 
 As pautas são todos os temas que já existem no relatório, organizados por temperatura (🔥 Quente, 🌡️ Morno, ❄️ Frio, 🧊 Gelado) em [`../PAUTAS.md`](../PAUTAS.md). As 🔥 são a prioridade, mas **qualquer contribuição é aceita**, inclusive sobre tema que não está na lista. Indique a pauta no cabeçalho do arquivo (`pauta: Q1`, ou `pauta: nova`).

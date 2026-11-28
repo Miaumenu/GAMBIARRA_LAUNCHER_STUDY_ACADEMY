@@ -33,7 +33,9 @@ Este é um repositório aberto, de muitas pessoas com o mesmo objetivo: **rodar 
 5. Nada de arquivos do jogo, dumps, executáveis ou material de console sob contrato.
 6. Resultado negativo também se registra: ele vai para [Não funciona](/funciona/nao-funciona).
 7. Para uma receita virar ✅ confirmada, ela precisa ser reproduzida por 2 pessoas em hardware diferente.
-8. Qualquer tema é aceito, mesmo fora das [pautas](/pautas). Tema novo entra como ❄️ Frio.
+8. **Só conta o que foi enviado por PR.** Relatório que ficou no seu PC, num chat ou num print não aparece na pasta nem no site. Um `.md` por teste: se tem vários, envie todos; o título do PR não conta, só os arquivos dele.
+9. **Pasta só com `README.md` = nada enviado ainda.** E o nome que aparece no topo da pasta é o do último commit (pode ser de quem revisou); a autoria do relatório fica no campo `autor` e no histórico do PR.
+10. Qualquer tema é aceito, mesmo fora das [pautas](/pautas). Tema novo entra como ❄️ Frio.
 
 ## O que já entrou no site
 
