@@ -4,15 +4,17 @@ title: Protocolo de testes
 
 # Protocolo de testes
 
+As regras obrigatórias estão em [Regras](/colaborar/regras); esta página é o passo a passo do teste.
+
 Um roteiro único para todo mundo testar do mesmo jeito, na própria máquina. Seguindo os mesmos passos, os resultados de uma RX 550, de uma RTX 4060 Ti e de uma Arc podem ser comparados lado a lado.
 
 ::: tip Resumo em uma linha
-Registre a máquina → rode a **base** 3 vezes → mude **uma coisa** → rode o **teste** 3 vezes → compare mediano e p90 → sanitize o log → salve com o [modelo](/colaborar/arquivos).
+Registre a máquina → rode a **base** 3 vezes → faça suas mudanças → rode o **teste** 3 vezes → compare mediano e p90 → sanitize o log → salve com o [modelo](/colaborar/arquivos).
 :::
 
 ## Regras de ouro
 
-1. **Uma mudança por teste.** Duas variáveis juntas não dizem qual delas fez efeito.
+1. **Liste todas as mudanças** com valores exatos ([R6](/colaborar/regras)). Pode mudar quantas coisas quiser no mesmo teste.
 2. **Base e teste no mesmo binário**, na mesma cena, com o mesmo preset e a mesma resolução.
 3. **Três corridas de cada lado.** Use o valor do meio, não o melhor.
 4. **Sem ferramentas de tempo nos números de fps.** `GAMBIARRA_GPU_TIMING` e a debug layer deixam o quadro mais lento; use-as só para achar onde o tempo vai, em corridas separadas.
@@ -113,7 +115,8 @@ Confira o arquivo limpo antes de subir. Mande só as linhas que provam o resulta
 | `confirmado` | Você reproduziu uma receita que já funcionou em **outro** hardware |
 | `nao-funciona` | Não mudou ou piorou. Também é resultado e vai para [Não funciona](/funciona/nao-funciona) |
 
-6. Abra o PR. Se mexe só na sua pasta, entra sozinho.
+6. Escreva a seção **Como isto ajuda outros** ([R7](/colaborar/regras#r7-como-isto-ajuda-outros)): quem ganha, o que dá para repetir e o que muda no projeto.
+7. Abra o PR. Se mexe só na sua pasta, entra sozinho.
 
 ## Segurança
 

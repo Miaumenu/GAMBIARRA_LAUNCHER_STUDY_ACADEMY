@@ -1,5 +1,8 @@
 # Colaboradores
 
+**Regras completas (obrigatórias R1–R11 e recomendadas):** https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/regras
+
+
 As pastas são separadas por plataforma de hardware:
 
 | Pasta | Para quem testa em |
@@ -30,6 +33,10 @@ Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. O nome da placa vai e
 3. **Pasta só com `README.md` quer dizer que nada foi enviado ainda.** Ela é criada quando você entra e fica assim até o seu primeiro relatório.
 4. **O nome no topo da pasta é do último commit**, não do autor do relatório. Na revisão, o dono ou o Claude podem mover o arquivo para a pasta certa ou completar um campo do cabeçalho (como `fork`), e aí aparece o nome de quem revisou. A autoria do relatório continua sua, no campo `autor` e no histórico do PR.
 5. **Esqueceu algum relatório?** Abra um PR novo só com ele. Não precisa mexer no que já entrou.
+
+## Como isto ajuda outros (obrigatório, R7)
+
+Todo relatório termina com a seção `## Como isto ajuda outros`: quem ganha com isso (placas ou plataformas), o que os outros podem repetir e o que muda no projeto (pauta, receita ou estudo). Um resultado negativo também ajuda: evita que outra pessoa perca tempo com a mesma coisa.
 
 ## Pautas
 

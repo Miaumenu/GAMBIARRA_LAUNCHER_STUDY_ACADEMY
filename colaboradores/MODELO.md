@@ -16,6 +16,7 @@ Copie este arquivo para colaboradores/<plataforma>/<placa>/<login>/AAAA-MM-DD_HH
 (placa em minúsculas com hífen, ex.: colaboradores/nvidia/rtx-4060-ti/seu-login/)
 e troque os valores do cabeçalho. Apague este comentário.
 estado: estudo | funcionou-1-maquina | confirmado | nao-funciona
+Regras: https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/regras
 Siga o protocolo de testes: https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/protocolo
 pauta: ID de ../PAUTAS.md (Q1, M3, F1...) ou "nova"
 -->
@@ -30,7 +31,7 @@ Uma ou duas frases.
 
 ## O que mudei
 
-Uma mudança por teste. Variáveis e valores exatos:
+Pode mudar quantas coisas quiser; liste todas, com valores exatos:
 
 ```
 GAMBIARRA_EXEMPLO=1
@@ -58,3 +59,9 @@ A linha do log ou a captura que prova o resultado (logs sanitizados, sem caminho
 ## Como desfazer
 
 O que voltar ao normal.
+
+## Como isto ajuda outros
+
+- **Quem ganha:** placas ou plataformas que podem usar isto.
+- **O que dá para repetir:** o passo que outra pessoa pode copiar, ou "nada, ainda é diagnóstico".
+- **O que muda no projeto:** a pauta, a receita ou o estudo afetado.

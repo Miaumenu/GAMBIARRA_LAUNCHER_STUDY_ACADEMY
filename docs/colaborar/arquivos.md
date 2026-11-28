@@ -6,7 +6,7 @@ title: Arquivos e modelo
 
 ## Nome do arquivo
 
-Todo arquivo `.md` de contribuição (menos o `README.md` da sua pasta) tem **data, hora e um nome curto**:
+Envie quantos quiser. Todo arquivo `.md` de contribuição (menos o `README.md` da sua pasta) tem **data, hora e um nome curto**:
 
 ```
 AAAA-MM-DD_HHMM_nome-curto.md
@@ -37,6 +37,10 @@ Um PR com `.md` fora desse padrão não entra sozinho: fica para revisão até o
 ## Fork no começo do relatório
 
 Todo relatório diz qual fork foi usado **logo no começo**: no campo `fork` do cabeçalho e na primeira linha do texto, abaixo do título (`**Fork usado:** …`). Números de forks diferentes não se comparam. Se o teste usou mais de um fork, diga todos e qual resultado é de qual.
+
+## Como isto ajuda outros
+
+Obrigatório em todo relatório ([R7](/colaborar/regras#r7-como-isto-ajuda-outros)): a última seção diz quem ganha com o teste, o que os outros podem repetir e o que muda no projeto.
 
 ## Onde salvar
 

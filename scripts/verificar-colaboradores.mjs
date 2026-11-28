@@ -65,7 +65,7 @@ async function colaboradoresDoGitHub() {
 
 // Contribuições .md: nome AAAA-MM-DD_HHMM_nome-curto.md, cabeçalho com os campos e,
 // para organizar o site, quais ainda não estão em colaboradores/incorporados.md.
-const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'fork', 'hardware', 'versao', 'estado'];
+const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'fork', 'hardware', 'versao', 'estado', 'pauta'];
 const ESTADOS = ['estudo', 'funcionou-1-maquina', 'confirmado', 'nao-funciona'];
 const incorporados = existsSync(join(PASTA, 'incorporados.md')) ? readFileSync(join(PASTA, 'incorporados.md'), 'utf-8') : '';
 const novos = [];
@@ -90,6 +90,7 @@ for (const { p, login, dir } of pessoais) {
       const campos = Object.fromEntries((cab ? cab[1] : '').split(/\r?\n/).map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((m) => [m[1], m[2].replace(/^"|"$/g, '').trim()]));
       const faltam = CAMPOS.filter((c) => !campos[c]);
       if (faltam.length) avisos.push(`${rel}: cabeçalho sem ${faltam.join(', ')}`);
+      if (!/^##\s+Como isto ajuda outros/mi.test(texto)) avisos.push(`${rel}: falta a seção "## Como isto ajuda outros" (R7)`);
       if (campos.estado && !ESTADOS.includes(campos.estado)) avisos.push(`${rel}: estado "${campos.estado}" não é um de ${ESTADOS.join(', ')}`);
       if (campos.plataforma && campos.plataforma !== p) avisos.push(`${rel}: plataforma "${campos.plataforma}" diferente da pasta ${p}`);
       if (campos.autor && minusc(campos.autor) !== minusc(login)) avisos.push(`${rel}: autor "${campos.autor}" diferente da pasta ${login}`);

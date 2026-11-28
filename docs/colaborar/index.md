@@ -20,22 +20,27 @@ Este é um repositório aberto, de muitas pessoas com o mesmo objetivo: **rodar 
 
 1. **Peça para entrar.** O dono adiciona seu login do GitHub em Settings → Collaborators. Seu login entra sozinho na lista de colaboradores.
 2. **Crie sua pasta** dentro da plataforma e da placa em que você testa: `colaboradores/<plataforma>/<placa>/<seu-login>/`. Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. A placa vai em minúsculas, com hífen (`rx-550`, `rtx-3060-ti`, `arc-a770`, `m2-pro`); se a pasta da placa já existir, crie só a sua dentro dela.
-3. **Teste seguindo o [protocolo](/colaborar/protocolo)**: mesma cena, mesmas medidas, uma mudança por vez.
-4. **Registre cada teste** num arquivo `.md` com data, hora e nome curto, a partir do [modelo](/colaborar/arquivos).
+3. **Teste seguindo o [protocolo](/colaborar/protocolo)**: mesma cena e mesmas medidas.
+4. **Registre cada teste** num arquivo `.md` com data, hora e nome curto, a partir do [modelo](/colaborar/arquivos), seguindo as [regras](/colaborar/regras).
 5. **Abra um PR.** Se ele mexe só nas suas pastas, é aprovado e juntado sozinho. Mexer em qualquer outra coisa (relatório, pasta de outra pessoa, workflows) passa por revisão.
 
 ## Regras
 
-1. **Diga no começo de cada relatório qual fork foi usado** (GambiarraLauncher, AconteseNvidia, VIctory-NVIDIA…), com versão ou commit.
-2. Uma mudança por teste, na mesma cena, com base e teste no mesmo binário.
-3. Todo número leva unidade e nível de evidência: Medido, Inferido ou Suposição.
-4. Logs só sanitizados: sem nome de usuário do Windows, caminhos pessoais ou chaves.
-5. Nada de arquivos do jogo, dumps, executáveis ou material de console sob contrato.
-6. Resultado negativo também se registra: ele vai para [Não funciona](/funciona/nao-funciona).
-7. Para uma receita virar ✅ confirmada, ela precisa ser reproduzida por 2 pessoas em hardware diferente.
-8. **Só conta o que foi enviado por PR.** Relatório que ficou no seu PC, num chat ou num print não aparece na pasta nem no site. Envie quantos `.md` quiser, cada um no formato `colaboradores/<plataforma>/<placa>/<login>/AAAA-MM-DD_HHMM_nome-curto.md` (ex.: `colaboradores/nvidia/rtx-3070-ti/nexblood/AAAA-MM-DD_HHMM_nome-curto.md`). O título do PR não conta, só os arquivos dele.
-9. **Pasta só com `README.md` = nada enviado ainda.** E o nome que aparece no topo da pasta é o do último commit (pode ser de quem revisou); a autoria do relatório fica no campo `autor` e no histórico do PR.
-10. Qualquer tema é aceito, mesmo fora das [pautas](/pautas). Tema novo entra como ❄️ Frio.
+Todas as regras ficam numa página só: **[Regras](/colaborar/regras)**. As obrigatórias, em resumo:
+
+| Nº | Regra |
+|---|---|
+| R1 | Pasta `colaboradores/<plataforma>/<placa>/<login>/` |
+| R2 | Arquivo `AAAA-MM-DD_HHMM_nome-curto.md`, quantos quiser |
+| R3 | Cabeçalho completo |
+| R4 | Fork no começo |
+| R5 | Só conta o que foi enviado por PR |
+| R6 | Todas as mudanças listadas, com valores exatos |
+| R7 | Seção "Como isto ajuda outros" |
+| R8 | Número com unidade e nível de evidência |
+| R9 | Logs sanitizados |
+| R10 | Nada do jogo nem de console sob contrato |
+| R11 | Só a sua pasta |
 
 ## O que já entrou no site
 

@@ -80,3 +80,11 @@ Nivel de evidencia: Medido.
 ## Como desfazer
 
 Restaurar as opcoes pelo menu do launcher ou limpar `victory-settings.txt`.
+
+## Como isto ajuda outros
+
+*Seção preenchida na revisão a partir dos números do relatório; a autora pode corrigir.*
+
+- **Quem ganha:** quem tem RTX 40 e pensa em ligar o DLSS Frame Generation; vale também para quem usa FSR 3 em outras placas.
+- **O que dá para repetir:** a mesma configuração do menu (`series-s`, `1080to1440`, DLSS `balanced`, FG `dlss` 2×, Reflex `boost`), para comparar em outra placa NVIDIA.
+- **O que muda no projeto:** reforça a pauta F1 (com 7 quadros reais, o frame gen mostra 14, mas a resposta continua a de 7 fps; só vale depois de 20–25 fps reais). Mostra que a GPU fica ~30% ocupada e a CPU da camada é o limite (~101 ms por quadro), e que o cache de pipelines grava 0 byte.
