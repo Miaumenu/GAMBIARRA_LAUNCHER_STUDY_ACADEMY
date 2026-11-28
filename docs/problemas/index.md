@@ -32,4 +32,5 @@ O mais comum, com várias causas diferentes. Tem página própria: **[Tela preta
 1. Anote **em que momento** acontece (abertura, Termos, carregamento, jogo).
 2. Guarde as **últimas linhas do log**, sem caminhos pessoais.
 3. Diga a **placa**, o **driver** e o **fork** usado.
-4. Registre na sua pasta de colaborador ([Como participar](/colaborar/)).
+4. Se der, rode o teste **T1** do [protocolo de testes](/colaborar/protocolo).
+5. Registre na sua pasta de colaborador ([Como participar](/colaborar/)).

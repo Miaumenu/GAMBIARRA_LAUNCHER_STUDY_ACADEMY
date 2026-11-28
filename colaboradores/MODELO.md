@@ -16,6 +16,7 @@ Copie este arquivo para colaboradores/<plataforma>/<placa>/<login>/AAAA-MM-DD_HH
 (placa em minúsculas com hífen, ex.: colaboradores/nvidia/rtx-4060-ti/seu-login/)
 e troque os valores do cabeçalho. Apague este comentário.
 estado: estudo | funcionou-1-maquina | confirmado | nao-funciona
+Siga o protocolo de testes: https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/protocolo
 pauta: ID de ../PAUTAS.md (Q1, M3, F1...) ou "nova"
 -->
 

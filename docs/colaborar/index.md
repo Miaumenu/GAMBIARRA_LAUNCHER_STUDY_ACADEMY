@@ -13,14 +13,16 @@ Este é um repositório aberto, de muitas pessoas com o mesmo objetivo: **rodar 
 | Saber o que já funciona e repetir no seu PC | [O que funciona](/funciona/) |
 | Saber o que já foi testado e não funciona | [Não funciona](/funciona/nao-funciona) |
 | Escolher em que ajudar | [Pautas](/pautas) |
+| Testar na sua máquina do jeito que todos testam | [Protocolo de testes](/colaborar/protocolo) |
 | Entender os detalhes técnicos | [Estudos](/estudos/visao-geral) |
 
 ## Passo a passo
 
 1. **Peça para entrar.** O dono adiciona seu login do GitHub em Settings → Collaborators. Seu login entra sozinho na lista de colaboradores.
 2. **Crie sua pasta** dentro da plataforma e da placa em que você testa: `colaboradores/<plataforma>/<placa>/<seu-login>/`. Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. A placa vai em minúsculas, com hífen (`rx-550`, `rtx-3060-ti`, `arc-a770`, `m2-pro`); se a pasta da placa já existir, crie só a sua dentro dela.
-3. **Registre cada teste** num arquivo `.md` com data, hora e nome curto, a partir do [modelo](/colaborar/arquivos).
-4. **Abra um PR.** Se ele mexe só nas suas pastas, é aprovado e juntado sozinho. Mexer em qualquer outra coisa (relatório, pasta de outra pessoa, workflows) passa por revisão.
+3. **Teste seguindo o [protocolo](/colaborar/protocolo)**: mesma cena, mesmas medidas, uma mudança por vez.
+4. **Registre cada teste** num arquivo `.md` com data, hora e nome curto, a partir do [modelo](/colaborar/arquivos).
+5. **Abra um PR.** Se ele mexe só nas suas pastas, é aprovado e juntado sozinho. Mexer em qualquer outra coisa (relatório, pasta de outra pessoa, workflows) passa por revisão.
 
 ## Regras
 

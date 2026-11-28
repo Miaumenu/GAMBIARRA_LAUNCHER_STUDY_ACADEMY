@@ -85,6 +85,7 @@ const colaborar = [
     text: 'Colaborar',
     items: [
       { text: 'Como participar', link: '/colaborar/' },
+      { text: 'Protocolo de testes', link: '/colaborar/protocolo' },
       { text: 'Arquivos e modelo', link: '/colaborar/arquivos' },
       { text: 'Colaboradores', link: '/colaborar/colaboradores' },
       { text: 'Pautas', link: '/pautas' },
