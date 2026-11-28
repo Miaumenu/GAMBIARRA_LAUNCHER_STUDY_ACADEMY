@@ -1,0 +1,15 @@
+<div class="col">
+  <h2 id="validade">9. Ameaças à validade</h2>
+  <ul>
+    <li><b>Duas máquinas, um driver cada.</b> RX 550 com driver de 2022; RTX 3060 Ti com driver 32.0.16.1088. Radeon RDNA 2/3 não foram medidas.</li>
+    <li><b>Cena.</b> A maior parte das medições é da abertura; o gameplay foi alcançado poucas vezes na RX 550.</li>
+    <li><b>Instrumentação perturba</b> e as faixas têm grande variância.</li>
+    <li><b>Imagem não validada.</b> A cena de gameplay ainda sai preta na RX 550; rasterização conservadora desligada e baricêntricas ausentes mudam alguns passes mesmo depois que a cena aparecer.</li>
+    <li><b>Anel da emulação de mesh.</b> O buffer de saída é um anel sem cerca entre listas; uma volta completa dentro do mesmo quadro depende das barreiras para não sobrescrever dados ainda lidos.</li>
+    <li><b>Motores diferentes.</b> RX 550 roda o GambiarraLauncher; RTX roda o AconteseNvidia 0.2.4. Conclusões comuns valem para o desenho compartilhado, não para cada detalhe.</li>
+    <li><b>Estado do código.</b> As ferramentas de 28/11 (Tabela A1) estão em <code>origin/main</code>; o trabalho de emulação de mesh, Agility e memclass estava só no disco nas datas dos estudos anteriores e precisa ser conferido no histórico.</li>
+    <li><b>Pesquisa.</b> Feita em clones de 28/11/2026 sem compilar nada; as propostas que dependem de APIs (H14, 4.10, 4.12) não foram testadas.</li>
+    <li><b>Fontes públicas descrevem o PC, não o console.</b> O lado console depende de observação do título.</li>
+  </ul>
+
+  </div>

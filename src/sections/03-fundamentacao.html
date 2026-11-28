@@ -1,0 +1,57 @@
+<div class="col">
+  <h2 id="fund">3. Fundamentação: console × PC</h2>
+  <p>O Series S é uma APU com 10 GB de GDDR6 (8 GB rápidos e 2 GB mais lentos); o Series X tem 16 GB (10 rápidos e 6 mais lentos). CPU e GPU leem e escrevem os mesmos endereços. No PC, cada byte que a GPU lê precisa estar na VRAM ou ser lido da RAM pelo PCIe, e cada byte que a GPU escreve e a CPU lê precisa voltar. A camada descobre o que mudou de cada lado (write-watch, comparação na GPU) e copia. Esse vai-e-volta não existe no console e é o tema central dos resultados.</p>
+</div>
+<div class="wide">
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 860 250" role="img" aria-labelledby="f1t">
+      <title id="f1t">Diagrama: memória única no console contra RAM e VRAM separadas no PC</title>
+      <text x="20" y="26" font-size="14" font-weight="600">Console (Xbox Series)</text>
+      <rect class="box" x="20" y="40" width="360" height="56" rx="4"/>
+      <text x="200" y="64" font-size="13" text-anchor="middle">CPU Zen 2  +  GPU RDNA 2  (mesma APU)</text>
+      <text x="200" y="84" font-size="12" text-anchor="middle" class="t-muted">um único controlador de memória</text>
+      <rect class="box-n" x="20" y="110" width="360" height="56" rx="4"/>
+      <text x="200" y="134" font-size="13" text-anchor="middle">GDDR6 unificada: 10 GB (S) / 16 GB (X)</text>
+      <text x="200" y="154" font-size="12" text-anchor="middle" class="t-muted">CPU e GPU leem e escrevem os mesmos endereços</text>
+      <line class="arrow" x1="200" y1="96" x2="200" y2="108"/>
+      <text x="470" y="26" font-size="14" font-weight="600">PC (via AMD, RX 550)</text>
+      <rect class="box" x="470" y="40" width="160" height="56" rx="4"/>
+      <text x="550" y="64" font-size="13" text-anchor="middle">CPU (código nativo)</text>
+      <text x="550" y="84" font-size="12" text-anchor="middle" class="t-muted">Ryzen 7 3700X</text>
+      <rect class="box" x="680" y="40" width="160" height="56" rx="4"/>
+      <text x="760" y="64" font-size="13" text-anchor="middle">GPU Polaris</text>
+      <text x="760" y="84" font-size="12" text-anchor="middle" class="t-muted">RX 550</text>
+      <rect class="box" x="470" y="110" width="160" height="56" rx="4"/>
+      <text x="550" y="134" font-size="13" text-anchor="middle">RAM 24 GB</text>
+      <text x="550" y="154" font-size="12" text-anchor="middle" class="t-muted">espelho + upload heaps</text>
+      <rect class="box-a" x="680" y="110" width="160" height="56" rx="4"/>
+      <text x="760" y="134" font-size="13" text-anchor="middle">VRAM 2 GB</text>
+      <text x="760" y="154" font-size="12" text-anchor="middle" class="t-muted">orçamento ~1,6 GB</text>
+      <line class="arrow" x1="550" y1="96" x2="550" y2="108"/>
+      <line class="arrow" x1="760" y1="96" x2="760" y2="108"/>
+      <line class="arrow" x1="632" y1="138" x2="678" y2="138"/>
+      <text x="655" y="190" font-size="12" text-anchor="middle">PCIe 3.0 ×8 ≈ 8 GB/s</text>
+      <text x="655" y="208" font-size="12" text-anchor="middle" class="t-muted">write-watch → cópia → GPU → busca de escritas → cópia de volta</text>
+      <text x="200" y="208" font-size="12" text-anchor="middle" class="t-muted">sem cópias entre CPU e GPU</text>
+    </svg>
+    </div>
+    <figcaption class="caption"><b>Figura 1.</b> Modelo de memória. O custo medido nas seções 4.4, 4.5 e 11 está nas setas do lado direito, que não existem no console.</figcaption>
+  </figure>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Recurso que o título usa</th><th>RTX (Turing+)</th><th>Radeon RX 550</th><th>Consequência</th><th>Evidência</th></tr></thead>
+    <tbody>
+      <tr><td>Mesh shaders (~35% dos shaders; quase toda a geometria)</td><td class="y">Sim</td><td class="x">Não</td><td>RX 550: mundo só aparece com a emulação via compute.</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Tamanho de onda</td><td class="p">Só 32</td><td class="p">Só 64</td><td>RX 550: um shader <code>WaveSize(32)</code> recusado e meia onda desperdiçada. RTX: dois shaders wave64 sem tradução (N4). O problema é simétrico.</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Rasterização conservadora</td><td class="y">Sim</td><td class="x">Não</td><td>Pipelines recusados; recurso desligado (aproximado).</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td><code>SV_Barycentrics</code> no pixel shader</td><td class="y">Sim</td><td class="x">Não</td><td>~400 draws/quadro descartados.</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Shader Model 6.6</td><td class="y">Sim</td><td class="p">Só com Agility SDK</td><td>Runtime do Win10 parava em 6.5 e recusava as flags de root signature <code>0xc00</code>.</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Resizable BAR / heap <code>GPU_UPLOAD</code></td><td class="y">Em geral sim</td><td class="x">Não</td><td>Bloqueia a Fase 3 na RX 550 (4.7).</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Descritores CBV/SRV/UAV num heap visível</td><td class="p">Tier 3</td><td class="p">Tier 3 (GCN)</td><td>Os headers D3D12 fixam 1.000.000 para tiers 1 e 2; o título pede 1.245.184 (N5).</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Memória de vídeo</td><td>8 GB (3060 Ti)</td><td>2 GB</td><td>RX 550: a cena pede ~3 GB. RTX: ~6,1 GB em uso de ~7 GB de orçamento.</td><td><span class="ev m">Medido</span></td></tr>
+      <tr><td>Upscaling e geração de quadros</td><td>DLSS + FG; FSR 3</td><td>FSR 3 (compute)</td><td>FSR 4 ML não é esperado em nenhuma das duas (12.2).</td><td><span class="ev i">Inferido</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption"><b>Tabela 2.</b> Recursos exigidos pelo título e cobertura em cada GPU.</p>
+</div>

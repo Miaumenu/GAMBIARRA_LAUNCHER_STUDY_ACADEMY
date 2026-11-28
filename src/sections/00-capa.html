@@ -1,0 +1,52 @@
+<div class="col">
+  <div class="eyebrow">GambiarraLauncher · Relatório técnico · Revisão consolidada 3</div>
+  <h1>Execução de um título de Xbox Series em GPUs de PC: diagnóstico comparativo das vias AMD (Radeon RX 550) e NVIDIA (RTX)</h1>
+  <div class="byline">
+    <span><b>Autoria:</b> Claude (IA), a pedido do usuário</span>
+    <span><b>Data:</b> 28/11/2026</span>
+    <span><b>Base:</b> estudos via AMD rev. 2 e via NVIDIA rev. 1, investigação de 27/11, investigação e pontos de ataque de 28/11, tracker RTX 3060 Ti, pesquisa em fontes públicas</span>
+  </div>
+
+  <div class="abstract">
+    <strong class="lbl">Resumo</strong>
+    Este relatório consolida as medições numa Radeon RX 550 de 2 GB, os testes numa RTX 3060 Ti de 8 GB e a análise de código da via NVIDIA (VIctory-NVIDIA e o fork AconteseNvidia), camadas de compatibilidade que executam o mesmo título de Xbox Series (versão 1.0.2.1) no Windows. Na RX 550, o título passou de travamento no <i>System Init</i> para a abertura em 3D e, com saves avançados, ao mundo (quadro 5.663), a cerca de 1 fps e com a cena preta. Uma escada de cortes mostrou que remover <em>todos</em> os shaders do jogo ainda deixa 266–487 ms por quadro: o custo dominante é a camada e a memória separada do PC, não os efeitos do jogo. Na RTX, o jogo roda a ~14 fps, mas o quadro é a soma quase serial de preparo na CPU (37,9 ms), GPU (25,7 ms) e cópia de volta (17,1 ms), e o processo ocupa 19–20 GB numa máquina de 15,7 GB. A pesquisa em fontes públicas trouxe três achados acionáveis: o D3D12 permite abrir como heap da GPU a própria memória mapeada por seção (<code>OpenExistingHeapFromFileMapping</code>), o que pode eliminar o espelho em upload heaps nas duas placas; o cabeçalho FidelityFX de Xbox é público (MIT) e mostra como redirecionar o FSR do título para o loader de PC; e a biblioteca de pipelines falha porque o blob mapeado deixa de existir ao ser substituído. Material de console sob contrato não entra no projeto: todo código vem de fontes públicas.
+  </div>
+  <p class="kw"><b>Palavras-chave:</b> camada de compatibilidade; D3D12; mesh shaders; memória unificada; VRAM; tradução DXIL; GCN 4; Ampere; ExecuteIndirect; cache de pipelines; FidelityFX; procedência de fontes.</p>
+
+  <div class="legend">
+    <span><b>Nível de evidência:</b></span>
+    <span><span class="ev m">Medido</span> no log ou contador</span>
+    <span><span class="ev i">Inferido</span> de medições</span>
+    <span><span class="ev s">Suposição</span> a testar</span>
+    <span><span class="ev t">Terceiros</span> declarado por outros</span>
+    <span><span class="ev l">Lido</span> no código-fonte, com arquivo:linha</span>
+  </div>
+  <div class="legend">
+    <span><b>A quem serve:</b></span>
+    <span class="side amd">AMD</span><span class="side nv">NVIDIA</span><span class="side both">Ambos</span>
+    <span><b>Novo nesta revisão:</b> <span class="new">NOVO</span></span>
+  </div>
+
+  <nav class="toc" aria-label="Sumário">
+    <strong>Sumário</strong>
+    <ol>
+      <li><a href="#intro">Introdução</a></li>
+      <li><a href="#metodos">Materiais e métodos</a></li>
+      <li><a href="#fund">Fundamentação: console × PC</a></li>
+      <li><a href="#result">Resultados na via AMD</a></li>
+      <li><a href="#nvidia">A via NVIDIA e o ecossistema</a></li>
+      <li><a href="#disc">Discussão e hipóteses</a></li>
+      <li><a href="#mapa">Mapa de fontes públicas</a></li>
+      <li><a href="#roteiro">Roteiro por lado</a></li>
+      <li><a href="#validade">Ameaças à validade</a></li>
+      <li><a href="#concl">Conclusão</a></li>
+      <li><a href="#tracker">Tracker de testes na RTX</a></li>
+      <li><a href="#gdkx">Fontes públicas por problema</a></li>
+      <li><a href="#hw">Decisão de hardware</a></li>
+      <li><a href="#refs">Referências e apêndices</a></li>
+    </ol>
+  </nav>
+
+  <div class="note key"><strong>O que mudou nesta revisão.</strong> (1) A exposição automática deixou de ser a suspeita principal da cena preta: em gameplay a luminância é normal e o clamp não ajudou (4.9). (2) Achada a causa da tela de Termos travada e mapeado o fluxo até o mundo (4.11). (3) Achada a causa do cache de pipelines de 0 MB (4.12). (4) Pesquisa em repositórios públicos confirmou fontes, licenças e duas APIs novas para o problema de memória (seções 7 e 12). (5) Entram o tracker da RTX 3060 Ti (11), o ecossistema de launchers (5.4) e a decisão de hardware (13). (6) O fork Belobug-AMD-a-publier documenta o programa de luz <code>ComputeLuxCompressionInfo</code>, que passa a ser o suspeito número 1 da cena preta, e traz um sistema de "ports" de memória (5.5). (7) Estudo de melhorias no motor da RTX (11.6): 25,5 ms do quadro são espera por "title memory read", porque um heap de 174 MB é declarado inteiro como escrito pela GPU; o motor já tem um interruptor para isso (<code>VICTORY_FILL_TITLE=1</code>). (8) Causa da cena preta confirmada (4.14): <code>ComputeLuxCompressionInfo</code> emite fator de lux 0 com entradas sãs, provado por medição e por intervenção; a causa de segunda ordem é a view da entrada do lux ligada como buffer cru em vez de textura. (9) Na RTX (11.7): <code>VICTORY_FILL_TITLE=1</code> (S4) não mudou o quadro; quatro variáveis de memória (S5, S5b) baixaram o p90 de 134–407 para 107 ms e dobraram a RAM livre, sem mudar o fps médio, e viraram a nova base.</div>
+
+  </div>

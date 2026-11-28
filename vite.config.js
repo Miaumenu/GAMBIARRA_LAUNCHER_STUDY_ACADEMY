@@ -1,0 +1,34 @@
+import { defineConfig } from 'vite';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const raiz = dirname(fileURLToPath(import.meta.url));
+const pastaSecoes = resolve(raiz, 'src/sections');
+
+// Junta as seções (src/sections/NN-nome.html, em ordem de nome) no lugar de <!-- SECOES -->.
+// O resultado é HTML estático: a página não depende de JavaScript para mostrar o texto.
+function secoes() {
+  return {
+    name: 'secoes-do-relatorio',
+    transformIndexHtml(html) {
+      const arquivos = readdirSync(pastaSecoes).filter((f) => f.endsWith('.html')).sort();
+      const corpo = arquivos
+        .map((f) => `<!-- ${f} -->\n` + readFileSync(resolve(pastaSecoes, f), 'utf-8'))
+        .join('\n');
+      return html.replace('<!-- SECOES -->', corpo);
+    },
+    configureServer(server) {
+      server.watcher.add(pastaSecoes);
+      server.watcher.on('change', (arquivo) => {
+        if (arquivo.startsWith(pastaSecoes)) server.ws.send({ type: 'full-reload' });
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  // Endereço do GitHub Pages: https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/
+  base: '/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/',
+  plugins: [secoes()],
+});
