@@ -4,6 +4,7 @@ hora: "15:40"
 nome: rtx4060ti-balanced-dlss-2x
 autor: juliemantrov
 plataforma: nvidia
+fork: VIctory (motor de referência, variáveis VICTORY_*), commit não informado
 hardware: NVIDIA GeForce RTX 4060 Ti (16380 MiB), 11th Gen Intel(R) Core(TM) i9-11980HK @ 2.60GHz, 23.8 GB RAM, Microsoft Windows 11 Pro (Build 26300), driver 610.88.0
 versao: release (Streamline 2.14.16)
 estado: estudo
@@ -11,6 +12,8 @@ pauta: F1
 ---
 
 # Teste NVIDIA RTX_4060-TI - DLSS balanced + Frame Gen dlss (2x)
+
+**Fork usado:** VIctory, o motor de referência (variáveis `VICTORY_*`), com Streamline 2.14.16. Commit não informado. Campo preenchido na revisão; a autora pode corrigir.
 
 ## Hardware e ambiente
 
