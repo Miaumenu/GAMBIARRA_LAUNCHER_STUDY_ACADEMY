@@ -20,7 +20,13 @@ Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. O nome da placa vai e
 ## Só conta o que foi enviado
 
 1. **Relatório só existe para o projeto depois de enviado por PR** para a sua pasta. O que ficou no seu PC, num chat, num print ou numa mensagem não aparece na pasta nem no site.
-2. **Um arquivo `.md` por teste.** Se você tem vários relatórios, envie todos os arquivos, no mesmo PR ou em PRs separados. O título do PR não conta: só os arquivos que estão nele.
+2. **Envie quantos `.md` quiser**, no mesmo PR ou em PRs separados. Cada arquivo segue este formato:
+
+   ```
+   colaboradores/<plataforma>/<placa>/<login>/AAAA-MM-DD_HHMM_nome-curto.md
+   ```
+
+   Exemplo: `colaboradores/nvidia/rtx-3070-ti/nexblood/AAAA-MM-DD_HHMM_nome-curto.md`. O título do PR não conta: só os arquivos que estão nele.
 3. **Pasta só com `README.md` quer dizer que nada foi enviado ainda.** Ela é criada quando você entra e fica assim até o seu primeiro relatório.
 4. **O nome no topo da pasta é do último commit**, não do autor do relatório. Na revisão, o dono ou o Claude podem mover o arquivo para a pasta certa ou completar um campo do cabeçalho (como `fork`), e aí aparece o nome de quem revisou. A autoria do relatório continua sua, no campo `autor` e no histórico do PR.
 5. **Esqueceu algum relatório?** Abra um PR novo só com ele. Não precisa mexer no que já entrou.
