@@ -12,7 +12,14 @@ function secoes() {
   return {
     name: 'secoes-do-relatorio',
     transformIndexHtml(html) {
-      const arquivos = readdirSync(pastaSecoes).filter((f) => f.endsWith('.html')).sort();
+      // A ordem vem de ordem.json, a mesma lista que o main.js usa quando o site é servido cru.
+      const arquivos = JSON.parse(readFileSync(resolve(pastaSecoes, 'ordem.json'), 'utf-8'));
+      const existentes = readdirSync(pastaSecoes).filter((f) => f.endsWith('.html')).sort();
+      const fora = existentes.filter((f) => !arquivos.includes(f));
+      const faltam = arquivos.filter((f) => !existentes.includes(f));
+      if (fora.length || faltam.length) {
+        throw new Error(`src/sections/ordem.json desatualizado. Fora da lista: ${fora.join(', ') || '—'}. Listados sem arquivo: ${faltam.join(', ') || '—'}.`);
+      }
       const corpo = arquivos
         .map((f) => `<!-- ${f} -->\n` + readFileSync(resolve(pastaSecoes, f), 'utf-8'))
         .join('\n');
