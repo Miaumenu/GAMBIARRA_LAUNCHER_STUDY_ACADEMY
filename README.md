@@ -64,12 +64,6 @@ O site é feito com [VitePress](https://vitepress.dev): barra lateral, índice "
 
 Nenhum material de console sob contrato, dump, executável ou arquivo derivado do jogo entra neste repositório. Todo código e toda citação técnica vêm de fontes públicas, conferidas pela URL (seções 7 e 12 do relatório).
 
-## Configurações que o dono precisa ligar uma vez
-
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Sem isso o site não é publicado.
-2. **Settings → Actions → General → Workflow permissions:** "Read and write permissions" e marcar "Allow GitHub Actions to create and approve pull requests". Sem isso a aprovação automática dos colaboradores e a criação de pastas não funcionam.
-3. **Settings → Collaborators:** adicionar cada colaborador. A verificação diária põe o login em `colaboradores/colaboradores.json`, e ele cria a própria pasta.
-
 ## Colaboradores
 
 As pastas são separadas por plataforma: `colaboradores/amd/`, `nvidia/`, `intel/` e `mac/`. Dentro de cada uma fica uma pasta por placa e, dentro dela, a pasta de cada colaborador com o login do GitHub (`colaboradores/<plataforma>/<placa>/<login>/`, por exemplo `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`). PRs que mexem só nas próprias pastas são aprovados e juntados sozinhos; o resto passa por revisão. Detalhes em [`colaboradores/README.md`](colaboradores/README.md).

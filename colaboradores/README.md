@@ -58,7 +58,7 @@ O workflow [`colaboradores-auto-aprovar.yml`](../.github/workflows/colaboradores
 O workflow [`colaboradores-verificar.yml`](../.github/workflows/colaboradores-verificar.yml) roda a cada push, a cada PR e todo dia. Ele confere:
 
 - que toda pasta segue `plataforma/placa/login`, com o nome da placa em minúsculas e hífen, e que o login é de alguém de `colaboradores.json`;
-- que cada colaborador do repositório no GitHub (Settings → Collaborators) está em `colaboradores.json`;
+- que cada colaborador do repositório no GitHub está em `colaboradores.json`;
 - quem ainda não criou pasta (aparece como aviso no resumo do workflow).
 
 Na execução diária, quem foi adicionado como colaborador no GitHub entra sozinho em `colaboradores.json`, e a partir daí já pode criar a própria pasta. Localmente:
@@ -73,7 +73,7 @@ npm run colaboradores:corrigir
 
 ## Como entrar
 
-1. O dono adiciona o login em Settings → Collaborators.
+1. Peça ao dono do projeto para ser adicionado como colaborador.
 2. O login entra em `colaboradores.json` (verificação diária ou `npm run colaboradores:corrigir`).
 3. O colaborador abre um PR criando `colaboradores/<plataforma>/<placa>/<login>/README.md`. Ele entra sozinho.
 

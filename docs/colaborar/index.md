@@ -18,7 +18,7 @@ Este é um repositório aberto, de muitas pessoas com o mesmo objetivo: **rodar 
 
 ## Passo a passo
 
-1. **Peça para entrar.** O dono adiciona seu login do GitHub em Settings → Collaborators. Seu login entra sozinho na lista de colaboradores.
+1. **Peça para entrar.** Peça ao dono do projeto para adicionar seu login do GitHub como colaborador. Seu login entra sozinho na lista de colaboradores.
 2. **Crie sua pasta** dentro da plataforma e da placa em que você testa: `colaboradores/<plataforma>/<placa>/<seu-login>/`. Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. A placa vai em minúsculas, com hífen (`rx-550`, `rtx-3060-ti`, `arc-a770`, `m2-pro`); se a pasta da placa já existir, crie só a sua dentro dela.
 3. **Teste seguindo o [protocolo](/colaborar/protocolo)**: mesma cena e mesmas medidas.
 4. **Registre cada teste** num arquivo `.md` com data, hora e nome curto, a partir do [modelo](/colaborar/arquivos), seguindo as [regras](/colaborar/regras).
