@@ -70,6 +70,16 @@ const devkit = [
   },
 ]
 
+const problemas = [
+  {
+    text: 'Problemas comuns',
+    items: [
+      { text: 'Todos os problemas', link: '/problemas/' },
+      { text: 'Tela preta', link: '/problemas/tela-preta' },
+    ],
+  },
+]
+
 const colaborar = [
   {
     text: 'Colaborar',
@@ -101,17 +111,24 @@ export default defineConfig({
     nav: [
       { text: 'Início', link: '/' },
       { text: 'O que funciona', link: '/funciona/', activeMatch: '/funciona/' },
+      { text: 'Problemas', link: '/problemas/', activeMatch: '/problemas/' },
       { text: 'Estudos', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
       { text: 'Devkit', link: '/devkit/', activeMatch: '/devkit/' },
-      { text: 'Pautas', link: '/pautas' },
-      { text: 'Hardware', link: '/hardware' },
       { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
-      { text: 'Referências', link: '/referencias' },
+      {
+        text: 'Mais',
+        items: [
+          { text: 'Pautas', link: '/pautas' },
+          { text: 'Hardware', link: '/hardware' },
+          { text: 'Referências', link: '/referencias' },
+        ],
+      },
     ],
     sidebar: {
       '/estudos/': estudos,
       '/funciona/': funciona,
       '/devkit/': devkit,
+      '/problemas/': problemas,
       '/colaborar/': colaborar,
       '/pautas': colaborar,
     },
