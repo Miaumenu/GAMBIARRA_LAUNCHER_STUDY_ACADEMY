@@ -1,6 +1,12 @@
+---
+title: Métodos e procedência
+---
+
+# Métodos e procedência
+
+## 2.1 Máquina de referência (via AMD)
+
 <div class="col">
-  <h2 id="metodos">2. Materiais e métodos</h2>
-  <h3>2.1 Máquina de referência (via AMD)</h3>
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -18,7 +24,11 @@
   <p class="caption"><b>Tabela 1.</b> Máquina AMD. A máquina NVIDIA está na Tabela 18.</p>
 </div>
 <div class="col">
-  <h3>2.2 Protocolo de medição</h3>
+  </div>
+
+## 2.2 Protocolo de medição
+
+<div class="col">
   <ul>
     <li>Build <code>diag</code>: <code>cargo build --locked --profile diag -p gambiarra-cli --features diagnostics</code>.</li>
     <li>Entrada fixa por pad virtual (<code>GAMBIARRA_KEYS</code>), 300 s por corrida. A sequência antiga parava na segunda caixa da tela de Termos; a corrigida está em 4.11.</li>
@@ -36,12 +46,30 @@ $env:GAMBIARRA_D3D12_DEBUG = '1'
 .\target\diag\gambiarra-cli.exe run 'C:\caminho\para\game_scarlett_master.exe' --console series-s --execute</pre></li>
     <li>Como cada corrida ao vivo custa minutos a ~1 fps e é instável (às vezes trava numa tela escura perto do quadro 2.048), preferir diagnóstico por código e instrumentação a corridas cegas.</li>
   </ul>
-  <h3>2.3 Método da via NVIDIA</h3>
+  </div>
+
+## 2.3 Método da via NVIDIA
+
+<div class="col">
   <p>Leitura de metadados, notas de release e código pela API pública do GitHub, sem executar binários de terceiros; números de desempenho deles são <span class="ev t">Terceiros</span>. Os testes na RTX 3060 Ti (seção 11) usam o motor AconteseNvidia 0.2.4 e são <span class="ev m">Medido</span>.</p>
-  <h3>2.4 Contribuição de terceiros</h3>
+  </div>
+
+## 2.4 Contribuição de terceiros
+
+<div class="col">
   <p>Relatórios de outras máquinas entram por PR ou pelo formulário de issue de hardware, preenchendo <code>_TEMPLATE.md</code> com versão/commit, driver, Windows, capacidades consultadas e resultado, com trechos de log sanitizados. A equipe atualiza <code>docs/hardware-compatibility.md</code> depois de revisar.</p>
-  <h3>2.5 Procedência das fontes</h3>
+  </div>
+
+## 2.5 Procedência das fontes
+
+<div class="col">
   <p>Os headers do GXDK (por exemplo <code>d3d12_x.h</code>) trazem <i>Copyright (C) Microsoft Corporation. All Rights Reserved.</i> e são material de console distribuído sob contrato. Regra adotada: <b>nenhum material de console sob contrato entra no projeto</b>; todo código vem da fonte pública original, conferida pela URL. A pesquisa desta revisão (seção 12) conferiu cada item num clone dos repositórios públicos.</p>
-  <h3>2.6 Pesquisa em fontes públicas <span class="new">NOVO</span></h3>
+  </div>
+
+## 2.6 Pesquisa em fontes públicas
+
+<div class="col">
   <p>Foram clonados sem checkout (só a árvore e os arquivos consultados) os repositórios <code>microsoft/Xbox-GDK-Samples</code> (commit de 06/11/2026), <code>GPUOpen-LibrariesAndSDKs/FidelityFX-SDK</code> (AMD FSR SDK 2.4.0, 28/10/2026), <code>microsoft/DirectX-Headers</code> (09/11/2026), <code>microsoft/DirectXTK12</code>, <code>microsoft/DirectStorage</code> e <code>microsoft/PixEvents</code>. Licenças foram lidas do arquivo LICENSE de cada um. Nada foi compilado ou executado.</p>
 </div>
+<div class="col">
+  </div>

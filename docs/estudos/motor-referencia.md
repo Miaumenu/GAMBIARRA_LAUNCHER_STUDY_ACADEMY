@@ -1,6 +1,12 @@
+---
+title: Motor de referência e ecossistema
+---
+
+# Motor de referência e ecossistema
+
+## 5.1 Origem, licença e versões
+
 <div class="col">
-  <h2 id="nvidia">5. A via NVIDIA e o ecossistema</h2>
-  <h3>5.1 Origem, licença e versões</h3>
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -15,9 +21,17 @@
   <p class="caption"><b>Tabela 11.</b> Ecossistema do runtime. Portar trechos exige manter aviso de licença e crédito. Os arquivos da via NVIDIA já registram crédito em cadeia: <code>bink.rs</code> credita C-GDev e o victory-8gb; <code>fidelityfx.rs</code> credita o fork DexNom/VIctory.</p>
 </div>
 <div class="col">
-  <h3>5.2 Por que roda bem em RTX (Q1)</h3>
+  </div>
+
+## 5.2 Por que roda bem em RTX (Q1)
+
+<div class="col">
   <p>A diferença é sobretudo de hardware (Tabela 2). Mas a camada tem um custo próprio (degrau 4 na RX 550), e a RTX 3060 Ti mostra esse custo também lá: dos 70,8 ms de um quadro, 37,9 ms são preparo na CPU e 17,1 ms cópia de volta, contra 25,7 ms de GPU (seção 11). <span class="ev m">Medido</span></p>
-  <h3>5.3 Componentes e portabilidade (Q3)</h3>
+  </div>
+
+## 5.3 Componentes e portabilidade (Q3)
+
+<div class="col">
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -49,7 +63,11 @@
   <p class="caption"><b>Tabela 13.</b> O que a via AMD devolve.</p>
 </div>
 <div class="col">
-  <h3>5.4 Launchers e projetos irmãos <span class="new">NOVO</span></h3>
+  </div>
+
+## 5.4 Launchers e projetos irmãos
+
+<div class="col">
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -64,7 +82,11 @@
   <p class="caption"><b>Tabela 14.</b> Projetos sem licença não podem ter código copiado; servem só como referência de ideias.</p>
 </div>
 <div class="col">
-  <h3>5.5 O fork Belobug-AMD-a-publier <span class="new">NOVO</span> <span class="side amd">AMD</span></h3>
+  </div>
+
+## 5.5 O fork Belobug-AMD-a-publier
+
+<div class="col">
   <p>Cópia local do fork <code>VIctory-Belobug-AMD-a-publier</code>, lida como referência e não executada. Ele mira a via AMD, o mesmo alvo nosso, e é GPL-3.0: dá para adaptar mantendo crédito e a mesma licença. Todo porte segue a regra: cabeçalho com arquivo e autor de origem, <code>VICTORY_</code> → <code>GAMBIARRA_</code>, GPL-3.0 e <code>cargo xtask policy</code>. As descrições abaixo são do próprio fork. <span class="ev t">Terceiros</span></p>
 </div>
 <div class="wide">
@@ -84,3 +106,5 @@
   </table></div>
   <p class="caption"><b>Tabela 14b.</b> O que o fork tem para nós. Ordem de adoção: (1) <code>lightprobe.rs</code>; (2) view do programa de lux como textura; (3) <code>port_descriptors.rs</code>; (4) <code>fidelityfx.rs</code>/<code>resolution.rs</code>; (5) sistema de ports, se houver caminho sem ReBAR; (6) modo teclado e mouse.</p>
 </div>
+<div class="col">
+  </div>

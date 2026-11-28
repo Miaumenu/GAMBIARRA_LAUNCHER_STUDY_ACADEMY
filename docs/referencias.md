@@ -1,5 +1,12 @@
+---
+title: Referências, interruptores e glossário
+---
+
+# Referências, interruptores e glossário
+
+## Referências {#refs}
+
 <div class="col">
-  <h2 id="refs">Referências</h2>
   <ol class="refs">
     <li>Estudo — via AMD (Radeon RX 550), rev. 2, 28/11/2026. <code>reports/hardware/estudo-via-amd-rx550.html</code>.</li>
     <li>Estudo — via NVIDIA, rev. 1, 28/11/2026. <code>reports/hardware/estudo-via-nvidia.html</code>.</li>
@@ -21,8 +28,11 @@
     <li>Estudo de melhorias no motor (VIctory / AconteseNvidia 0.2.4), máquina RTX, 28/11/2026: sessões S1–S3 e leitura do código-fonte em <code>AconteseNvidia-0.2.4/crates</code>.</li>
     <li>Fork <code>VIctory-Belobug-AMD-a-publier</code>, cópia local lida como referência em 28/11/2026 (GPL-3.0): <code>lightprobe.rs</code>, <code>port*.rs</code>, <code>descriptor_sites.rs</code>, <code>fidelityfx.rs</code>, <code>external.rs</code>, <code>resolution.rs</code>, <code>texlate.rs</code>, <code>texstore.rs</code>. <span class="ev t">Terceiros</span></li>
   </ol>
+  </div>
 
-  <h2>Apêndice A. Interruptores citados</h2>
+## Apêndice A. Interruptores citados
+
+<div class="col">
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -55,7 +65,11 @@
   <p class="caption"><b>Tabela A1.</b> Os interruptores de diagnóstico de 28/11 nascem desligados e estão em <code>origin/main</code>.</p>
 </div>
 <div class="col">
-  <h2>Apêndice B. Glossário</h2>
+  </div>
+
+## Apêndice B. Glossário
+
+<div class="col">
   <ul>
     <li><b>Camada:</b> o software de compatibilidade (HLE, tradutor, back-end D3D12).</li>
     <li><b>Janela:</b> espelho, num upload heap do PC, de uma faixa da memória do jogo que a GPU lê.</li>
@@ -70,6 +84,5 @@
     <li><b>Escalarização:</b> o compilador executar uma vez por onda o que é igual em todas as lanes.</li>
     <li><b>Procedência:</b> origem e licença de cada informação; o projeto só aceita fontes públicas e observação própria.</li>
   </ul>
-
   <footer class="end">Trabalho desta IA (Claude), escrito a pedido do usuário a partir dos documentos do projeto e de fontes públicas conferidas em 28/11/2026. Nenhum dump, telemetria ou material sob NDA foi usado. Licença do projeto: GPL-3.0.</footer>
 </div>

@@ -1,8 +1,20 @@
+---
+title: Hipóteses e validade
+---
+
+# Hipóteses e validade
+
+## 6. Discussão e hipóteses {#disc}
+
+### 6.1 Conta de ordem de grandeza
+
 <div class="col">
-  <h2 id="disc">6. Discussão e hipóteses</h2>
-  <h3>6.1 Conta de ordem de grandeza</h3>
   <p>A RX 550 tem ~1,2 TFLOPS e 112 GB/s; uma RTX 3060 tem ~13 TFLOPS e 360 GB/s. Os mesmos shaders levariam ~10× mais pela potência, ~2× pela meia onda desperdiçada e mais pela memória fora da placa (PCIe ×8 a ~8 GB/s). Os ~1.000 ms medidos em 1080p são coerentes. Há um limite de capacidade somado a um custo de camada que pode ser reduzido. <span class="ev i">Inferido</span></p>
-  <h3>6.2 Registro de hipóteses (via AMD e gerais)</h3>
+  </div>
+
+### 6.2 Registro de hipóteses (via AMD e gerais)
+
+<div class="col">
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -30,7 +42,11 @@
   <p class="caption"><b>Tabela 15.</b> Hipóteses. As da máquina RTX estão na Tabela 20.</p>
 </div>
 <div class="col">
-  <h3>6.3 Ideias da comunidade, avaliadas</h3>
+  </div>
+
+### 6.3 Ideias da comunidade, avaliadas
+
+<div class="col">
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -51,7 +67,11 @@
   <p class="caption"><b>Tabela 16.</b> Vereditos sobre as ideias da conversa.</p>
 </div>
 <div class="col">
-  <h3>6.4 O que já está provado que não vale a pena <span class="new">NOVO</span></h3>
+  </div>
+
+### 6.4 O que já está provado que não vale a pena
+
+<div class="col">
   <ul>
     <li>Cortar efeitos ou shaders do jogo na RX 550: o custo não está neles (4.4).</li>
     <li>Baixar a resolução abaixo de 720p: o custo não é por pixel (4.4).</li>
@@ -64,3 +84,23 @@
     <li><code>VICTORY_WC_NO_BACK</code> sem tamanho mínimo: o próprio motor registra cutscenes pretas assim (<code>shadow.rs:2139-2179</code>). Vale como aviso para a nossa Fase 2 (<code>GAMBIARRA_WC_KEEPS</code>).</li>
   </ul>
 </div>
+<div class="col">
+  </div>
+
+## 9. Ameaças à validade {#validade}
+
+<div class="col">
+  <ul>
+    <li><b>Duas máquinas, um driver cada.</b> RX 550 com driver de 2022; RTX 3060 Ti com driver 32.0.16.1088. Radeon RDNA 2/3 não foram medidas.</li>
+    <li><b>Cena.</b> A maior parte das medições é da abertura; o gameplay foi alcançado poucas vezes na RX 550.</li>
+    <li><b>Instrumentação perturba</b> e as faixas têm grande variância.</li>
+    <li><b>Imagem não validada.</b> A cena de gameplay ainda sai preta na RX 550; rasterização conservadora desligada e baricêntricas ausentes mudam alguns passes mesmo depois que a cena aparecer.</li>
+    <li><b>Anel da emulação de mesh.</b> O buffer de saída é um anel sem cerca entre listas; uma volta completa dentro do mesmo quadro depende das barreiras para não sobrescrever dados ainda lidos.</li>
+    <li><b>Motores diferentes.</b> RX 550 roda o GambiarraLauncher; RTX roda o AconteseNvidia 0.2.4. Conclusões comuns valem para o desenho compartilhado, não para cada detalhe.</li>
+    <li><b>Estado do código.</b> As ferramentas de 28/11 (Tabela A1) estão em <code>origin/main</code>; o trabalho de emulação de mesh, Agility e memclass estava só no disco nas datas dos estudos anteriores e precisa ser conferido no histórico.</li>
+    <li><b>Pesquisa.</b> Feita em clones de 28/11/2026 sem compilar nada; as propostas que dependem de APIs (H14, 4.10, 4.12) não foram testadas.</li>
+    <li><b>Fontes públicas descrevem o PC, não o console.</b> O lado console depende de observação do título.</li>
+  </ul>
+  </div>
+<div class="col">
+  </div>

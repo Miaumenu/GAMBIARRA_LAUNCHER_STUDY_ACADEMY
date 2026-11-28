@@ -1,6 +1,14 @@
+---
+title: Roteiro, conclusão e hardware
+---
+
+# Roteiro, conclusão e hardware
+
+## 8. Roteiro por lado {#roteiro}
+
+### 8.1 Via AMD: pontos de ataque por prioridade
+
 <div class="col">
-  <h2 id="roteiro">8. Roteiro por lado</h2>
-  <h3>8.1 Via AMD: pontos de ataque por prioridade <span class="side amd">AMD</span></h3>
 </div>
 <div class="wide">
   <div class="tbl"><table>
@@ -21,7 +29,11 @@
   <p class="caption"><b>Tabela 18a.</b> Roteiro AMD. Se C1–C3 cumprirem as metas, o quadro do degrau 2 cai de ~830 para 300–450 ms (2–3 fps na abertura).</p>
 </div>
 <div class="col">
-  <h3>8.2 Via NVIDIA <span class="side nv">NVIDIA</span></h3>
+  </div>
+
+### 8.2 Via NVIDIA
+
+<div class="col">
   <ol>
     <li><b>Só configuração, feito</b> (11.6, 11.7): E1 (<code>VICTORY_FILL_TITLE=1</code>, S4) sem efeito; E2–E4 (S5, S5b) reduziram os picos e viraram a nova base. Próximo: o build <code>engine-v2-diag</code> (F1) e as mudanças de código K1–K7, uma por vez, começando por K2–K4.</li>
     <li><b>Medir a sobreposição do quadro com PIX</b> (N1, 12.3) e testar dois quadros em voo / fila de cópia separada para a cópia de volta.</li>
@@ -32,5 +44,23 @@
     <li><b>Instrumentar <code>0x218</code>/<code>0x1c8</code></b> (M2) e manter P14 desligado (V-H1).</li>
     <li><b>Agility no Windows 10</b>, emulação de mesh opcional e relatórios no formato de <code>_TEMPLATE.md</code>.</li>
   </ol>
+  </div>
+<div class="col">
+  </div>
 
+## 10. Conclusão {#concl}
+
+<div class="col">
+  <p><b>Q1.</b> A via NVIDIA roda bem porque o hardware RTX cobre em silício quase tudo que falta à Polaris. <b>Q2.</b> Nas duas placas, uma parte grande do quadro é da camada: 266–487 ms sem shaders na RX 550; 37,9 ms de preparo e 17,1 ms de cópia de volta contra 25,7 ms de GPU na RTX. A cena preta não é falta de luz nem exposição fechada: o fator de lux sai 0 por causa de uma view com formato errado (4.14). <b>Q3.</b> Da via NVIDIA vêm junção de indiretos, thread de envio, cache e pulo de vídeos; da via AMD vão emulação de mesh, Agility no Windows 10, memclass e a correção do cache. <b>Q4.</b> As perguntas de maior valor têm fonte pública e experimento no título; a pesquisa desta revisão achou APIs públicas para abrir a memória do jogo como heap sem cópia e para trocar o FSR do título pelo de PC.</p>
+  <p>Para os dois lados vale o mesmo ataque: medir a camada, tirar a memória duplicada e colocá-la no lugar certo, e corrigir o cache. Na RX 550 isso leva a 2–3 fps. Numa RTX, pode separar os ~14 fps de hoje do que o hardware permite.</p>
+</div>
+<div class="col">
+  </div>
+
+## 13. Decisão de hardware {#hw}
+
+<div class="col">
+  <p>Vários muros da RX 550 são de capacidade: sem mesh shaders (35% dos shaders do título), sem Resizable BAR, 2 GB de VRAM para ~2,75 GB de uso. A RTX 3060 Ti confirma o que o estudo inteiro apontava: numa placa que atende os requisitos, o jogo roda (~14 fps) e o que sobra é custo da camada, de memória do PC e de HLE. A RX 550 continua útil como banco de prova da camada (o que é barato lá é barato em qualquer placa) e do caminho sem mesh shaders. O experimento decisivo para jogabilidade é a otimização da camada numa placa com mesh shaders, ReBAR e 8 GB ou mais (RDNA 2/3 ou RTX), e mais RAM no PC da RTX: com 15,7 GB, a paginação já é o limite de estabilidade. <span class="ev i">Inferido</span></p>
+  </div>
+<div class="col">
   </div>

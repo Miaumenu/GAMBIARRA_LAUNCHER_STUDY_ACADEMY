@@ -1,0 +1,134 @@
+import { defineConfig } from 'vitepress'
+
+const estudos = [
+  {
+    text: 'Visão geral',
+    items: [
+      { text: 'Visão geral', link: '/estudos/visao-geral' },
+      { text: 'Métodos e procedência', link: '/estudos/metodos' },
+    ],
+  },
+  {
+    text: 'Resultados (RX 550)',
+    items: [
+      { text: 'Compatibilidade', link: '/estudos/compatibilidade' },
+      { text: 'Onde vai o quadro', link: '/estudos/quadro' },
+      { text: 'Memória', link: '/estudos/memoria' },
+      { text: 'Cena preta e fator de lux', link: '/estudos/cena-preta' },
+      { text: 'Cache, FSR e telas de abertura', link: '/estudos/cache-fsr-abertura' },
+      { text: 'CPU, iluminação e exportação', link: '/estudos/cpu-fallback' },
+    ],
+  },
+  {
+    text: 'Motor de referência (RTX)',
+    items: [
+      { text: 'Motor e ecossistema', link: '/estudos/motor-referencia' },
+      { text: 'Tracker de testes', link: '/estudos/tracker-rtx' },
+      { text: 'Melhorias e redução de RAM', link: '/estudos/melhorias-motor' },
+    ],
+  },
+  {
+    text: 'Análise',
+    items: [
+      { text: 'Hipóteses e validade', link: '/estudos/hipoteses' },
+      { text: 'Fontes públicas', link: '/estudos/fontes' },
+      { text: 'Roteiro e conclusão', link: '/estudos/conclusao' },
+    ],
+  },
+]
+
+const funciona = [
+  {
+    text: 'O que funciona',
+    items: [
+      { text: 'Todas as receitas', link: '/funciona/' },
+      { text: 'R-001 Agility SDK', link: '/funciona/r-001-agility-sdk' },
+      { text: 'R-002 DLLs reais', link: '/funciona/r-002-dlls-reais' },
+      { text: 'R-003 Emulação de mesh', link: '/funciona/r-003-emulacao-mesh' },
+      { text: 'R-004 Resolução interna', link: '/funciona/r-004-resolucao-interna' },
+      { text: 'R-005 Perfil low estável', link: '/funciona/r-005-perfil-low' },
+      { text: 'R-006 Diagnóstico da cena preta', link: '/funciona/r-006-light-probe' },
+    ],
+  },
+  { text: 'Não funciona', items: [{ text: 'Já testado e descartado', link: '/funciona/nao-funciona' }] },
+]
+
+const colaborar = [
+  {
+    text: 'Colaborar',
+    items: [
+      { text: 'Como participar', link: '/colaborar/' },
+      { text: 'Arquivos e modelo', link: '/colaborar/arquivos' },
+      { text: 'Colaboradores', link: '/colaborar/colaboradores' },
+      { text: 'Pautas', link: '/pautas' },
+    ],
+  },
+]
+
+export default defineConfig({
+  lang: 'pt-BR',
+  title: 'GambiarraLauncher',
+  description: 'Estudos abertos do GambiarraLauncher: rodar um título de Xbox Series em PCs de vários hardwares, rumo a 30 fps.',
+  base: '/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/',
+  cleanUrls: true,
+  lastUpdated: true,
+  srcExclude: ['**/painel-tracker.html'],
+  head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap' }],
+    ['meta', { name: 'theme-color', content: '#2a5bd7' }],
+  ],
+  themeConfig: {
+    siteTitle: 'GambiarraLauncher',
+    nav: [
+      { text: 'Início', link: '/' },
+      { text: 'O que funciona', link: '/funciona/', activeMatch: '/funciona/' },
+      { text: 'Estudos', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
+      { text: 'Pautas', link: '/pautas' },
+      { text: 'Hardware', link: '/hardware' },
+      { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
+      { text: 'Referências', link: '/referencias' },
+    ],
+    sidebar: {
+      '/estudos/': estudos,
+      '/funciona/': funciona,
+      '/colaborar/': colaborar,
+      '/pautas': colaborar,
+    },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/Miaumenu/GAMBIARRA_LAUNCHER_STUDY_ACADEMY' }],
+    editLink: {
+      pattern: 'https://github.com/Miaumenu/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/edit/main/docs/:path',
+      text: 'Sugerir mudança nesta página',
+    },
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: 'Buscar', buttonAriaLabel: 'Buscar' },
+          modal: {
+            displayDetails: 'Mostrar detalhes',
+            resetButtonTitle: 'Limpar busca',
+            backButtonTitle: 'Fechar busca',
+            noResultsText: 'Nada encontrado para',
+            footer: { selectText: 'abrir', navigateText: 'navegar', closeText: 'fechar' },
+          },
+        },
+      },
+    },
+    outline: { level: [2, 3], label: 'Nesta página' },
+    docFooter: { prev: 'Anterior', next: 'Próximo' },
+    lastUpdated: { text: 'Atualizado em', formatOptions: { dateStyle: 'short', timeStyle: 'short' } },
+    darkModeSwitchLabel: 'Tema',
+    lightModeSwitchTitle: 'Usar tema claro',
+    darkModeSwitchTitle: 'Usar tema escuro',
+    sidebarMenuLabel: 'Menu',
+    returnToTopLabel: 'Voltar ao topo',
+    langMenuLabel: 'Idioma',
+    notFound: { title: 'Página não encontrada', quote: 'O endereço pode ter mudado com a nova organização do site.', linkText: 'Ir para o início' },
+    footer: {
+      message: 'Estudos abertos, feitos por colaboradores com hardwares diferentes. Nenhum material de console sob contrato é usado.',
+      copyright: 'GambiarraLauncher · Study Academy',
+    },
+  },
+})
