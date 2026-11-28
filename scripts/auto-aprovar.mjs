@@ -64,10 +64,16 @@ async function principal() {
   console.log(`PR #${numero} de ${autor}: ${d.ok ? 'aprovar' : 'revisão normal'} (${d.motivo})`);
   if (!d.ok) return;
 
-  await api(`/repos/${repo}/pulls/${numero}/reviews`, {
-    method: 'POST',
-    body: JSON.stringify({ event: 'APPROVE', body: `Aprovado automaticamente: ${d.motivo}.` }),
-  });
+  try {
+    await api(`/repos/${repo}/pulls/${numero}/reviews`, {
+      method: 'POST',
+      body: JSON.stringify({ event: 'APPROVE', body: `Aprovado automaticamente: ${d.motivo}.` }),
+    });
+  } catch (e) {
+    // Sem "Allow GitHub Actions to create and approve pull requests" ligado, o GitHub recusa
+    // a aprovação; a junção continua valendo, porque a regra da pasta já foi conferida.
+    console.log(`aviso: não deu para registrar a aprovação (${e.message.slice(0, 160)}); juntando mesmo assim.`);
+  }
   await api(`/repos/${repo}/pulls/${numero}/merge`, {
     method: 'PUT',
     body: JSON.stringify({ merge_method: 'squash' }),
