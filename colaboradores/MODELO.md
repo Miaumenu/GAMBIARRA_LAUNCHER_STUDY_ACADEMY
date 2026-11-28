@@ -1,0 +1,53 @@
+---
+data: 2026-11-28
+hora: "18:30"
+nome: nome-curto-do-assunto
+autor: seu-login-do-github
+plataforma: nvidia
+hardware: GPU e VRAM, CPU, RAM, Windows, driver
+versao: commit do GambiarraLauncher usado
+estado: estudo
+---
+
+<!--
+Copie este arquivo para colaboradores/<plataforma>/<login>/AAAA-MM-DD_HHMM_nome-curto.md
+e troque os valores do cabeçalho. Apague este comentário.
+estado: estudo | funcionou-1-maquina | confirmado | nao-funciona
+-->
+
+# Título curto do teste
+
+## O que eu quis testar
+
+Uma ou duas frases.
+
+## O que mudei
+
+Uma mudança por teste. Variáveis e valores exatos:
+
+```
+GAMBIARRA_EXEMPLO=1
+```
+
+## Como reproduzir
+
+1. Passo a passo, com os comandos exatos.
+2. Cena usada e por quanto tempo.
+
+## Resultado
+
+| Medida | Antes | Depois |
+|---|---|---|
+| Quadro mediano (ms) | | |
+| p90 (ms) | | |
+| RAM do processo (GB) | | |
+
+Nível de evidência: Medido, Inferido ou Suposição.
+
+## Como conferir
+
+A linha do log ou a captura que prova o resultado (logs sanitizados, sem caminhos pessoais).
+
+## Como desfazer
+
+O que voltar ao normal.

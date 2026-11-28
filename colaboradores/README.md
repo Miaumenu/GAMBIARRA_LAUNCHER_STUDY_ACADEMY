@@ -46,6 +46,48 @@ npm run colaboradores:corrigir
 2. O login entra em `colaboradores.json` (verificação diária ou `npm run colaboradores:corrigir`).
 3. O colaborador abre um PR criando `colaboradores/<plataforma>/<login>/README.md`. Ele entra sozinho.
 
+## Como nomear cada arquivo
+
+Todo arquivo `.md` de contribuição (menos o `README.md` da pasta) usa **data, hora e um nome curto** no nome do arquivo:
+
+```
+AAAA-MM-DD_HHMM_nome-curto.md
+```
+
+Exemplo: `colaboradores/nvidia/juliemantrov/2026-11-28_1830_fsr3-frame-gen.md`
+
+- **Data e hora:** de quando o teste foi feito, no horário de Brasília, em 24 h.
+- **Nome curto:** de 3 a 40 caracteres, só letras minúsculas sem acento, números e hífen. Diz o assunto (`ram-janela-1mib`, `cena-preta-lux`, `frame-gen-afmf`).
+
+Assim cada contribuição tem um identificador único (o nome do arquivo), a lista fica em ordem de data e nada aparece duas vezes no site.
+
+E o arquivo começa com este cabeçalho:
+
+```
+---
+data: 2026-11-28
+hora: "18:30"
+nome: fsr3-frame-gen
+autor: juliemantrov
+plataforma: nvidia
+hardware: RTX 3060 Ti 8 GB, i5-12600K, 16 GB RAM, Windows 11, driver 32.0.16.1088
+versao: commit do GambiarraLauncher usado
+estado: estudo
+---
+```
+
+`estado` é um destes: `estudo`, `funcionou-1-maquina`, `confirmado` ou `nao-funciona`.
+
+O modelo completo, com as seções do texto (o que testei, o que mudei, como reproduzir, resultado, como conferir, como desfazer), está em [`MODELO.md`](MODELO.md).
+
+Um PR com arquivo `.md` fora desse padrão não entra sozinho: vai para revisão até o nome ser corrigido. Imagens, logs e CSVs podem ter qualquer nome, de preferência com o mesmo prefixo do `.md` a que pertencem.
+
+## O que já entrou no site
+
+Antes de levar uma contribuição para o site, ela é verificada (pela IA e pelo dono) e registrada em [`incorporados.md`](incorporados.md), com o nome do arquivo, a data e a seção do site em que entrou. Assim ninguém revisa ou publica a mesma coisa duas vezes.
+
+`npm run colaboradores` lista as contribuições novas, ainda fora de `incorporados.md`, e avisa quando dois arquivos usam o mesmo nome curto.
+
 ## Regras de conteúdo
 
 - Nada de material de console sob contrato, dumps, executáveis ou arquivos do jogo.

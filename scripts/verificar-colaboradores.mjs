@@ -5,6 +5,7 @@
 // colaboradores do repositório pela API (menos o dono).
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { nomeMdValido } from './auto-aprovar.mjs';
 
 export const PLATAFORMAS = ['amd', 'nvidia', 'intel', 'mac'];
 const PASTA = 'colaboradores';
@@ -52,6 +53,47 @@ async function colaboradoresDoGitHub() {
   }
   return logins.filter((l) => l !== dono && !l.endsWith('[bot]'));
 }
+
+// Contribuições .md: nome AAAA-MM-DD_HHMM_nome-curto.md, cabeçalho com os campos e,
+// para organizar o site, quais ainda não estão em colaboradores/incorporados.md.
+const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'hardware', 'versao', 'estado'];
+const ESTADOS = ['estudo', 'funcionou-1-maquina', 'confirmado', 'nao-funciona'];
+const incorporados = existsSync(join(PASTA, 'incorporados.md')) ? readFileSync(join(PASTA, 'incorporados.md'), 'utf-8') : '';
+const novos = [];
+const porNome = new Map();
+function arquivosMd(dir) {
+  const saida = [];
+  for (const n of readdirSync(dir)) {
+    const c = join(dir, n);
+    if (ehPasta(c)) saida.push(...arquivosMd(c));
+    else if (n.toLowerCase().endsWith('.md') && n !== 'README.md') saida.push(c);
+  }
+  return saida;
+}
+for (const p of PLATAFORMAS) {
+  if (!ehPasta(join(PASTA, p))) continue;
+  for (const login of readdirSync(join(PASTA, p))) {
+    if (!ehPasta(join(PASTA, p, login))) continue;
+    for (const caminho of arquivosMd(join(PASTA, p, login))) {
+      const rel = caminho.split('\\').join('/');
+      const base = rel.split('/').pop();
+      if (!nomeMdValido(base)) { erros.push(`${rel}: nome fora do padrão AAAA-MM-DD_HHMM_nome-curto.md`); continue; }
+      const texto = readFileSync(caminho, 'utf-8');
+      const cab = texto.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      const campos = Object.fromEntries((cab ? cab[1] : '').split(/\r?\n/).map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((m) => [m[1], m[2].replace(/^"|"$/g, '').trim()]));
+      const faltam = CAMPOS.filter((c) => !campos[c]);
+      if (faltam.length) avisos.push(`${rel}: cabeçalho sem ${faltam.join(', ')}`);
+      if (campos.estado && !ESTADOS.includes(campos.estado)) avisos.push(`${rel}: estado "${campos.estado}" não é um de ${ESTADOS.join(', ')}`);
+      if (campos.plataforma && campos.plataforma !== p) avisos.push(`${rel}: plataforma "${campos.plataforma}" diferente da pasta ${p}`);
+      if (campos.autor && minusc(campos.autor) !== minusc(login)) avisos.push(`${rel}: autor "${campos.autor}" diferente da pasta ${login}`);
+      const curto = base.slice(16, -3);
+      porNome.set(curto, [...(porNome.get(curto) || []), rel]);
+      if (!incorporados.includes(base)) novos.push(rel);
+    }
+  }
+}
+for (const [curto, lista2] of porNome) if (lista2.length > 1) avisos.push(`nome curto "${curto}" repetido em: ${lista2.join(', ')} (confira se não é a mesma coisa)`);
+for (const n of novos.sort()) avisos.push(`novo, ainda não incorporado ao site: ${n}`);
 
 const github = await colaboradoresDoGitHub();
 if (github) for (const l of github) if (!lista.includes(l)) {
