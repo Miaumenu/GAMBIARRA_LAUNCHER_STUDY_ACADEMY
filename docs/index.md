@@ -38,11 +38,11 @@ features:
     details: O fator de lux sai zero por causa de uma view com formato errado. Provado por medição e por intervenção.
     link: /estudos/cena-preta
     linkText: Ler o diagnóstico
-  - icon: 🧠
-    title: Onde vai a memória
-    details: VRAM a 176% do orçamento, 7,4 GB lidos pelo barramento e a API pública que pode eliminar a cópia duplicada.
-    link: /estudos/memoria
-    linkText: Ler o estudo
+  - icon: 🧰
+    title: "Devkit: Xbox GDK"
+    details: O que o título usa do kit de desenvolvimento do Xbox e como AMD, NVIDIA e Intel lidam com cada parte. Só a parte pública do GDK.
+    link: /devkit/
+    linkText: Ver o estudo
   - icon: 🤝
     title: Colaboradores
     details: Uma pasta por pessoa, separada por AMD, NVIDIA, Intel e Mac. Contribuições na própria pasta entram sozinhas.

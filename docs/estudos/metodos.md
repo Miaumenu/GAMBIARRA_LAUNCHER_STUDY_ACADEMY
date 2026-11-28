@@ -60,16 +60,6 @@ $env:GAMBIARRA_D3D12_DEBUG = '1'
   <p>Relatórios de outras máquinas entram por PR ou pelo formulário de issue de hardware, preenchendo <code>_TEMPLATE.md</code> com versão/commit, driver, Windows, capacidades consultadas e resultado, com trechos de log sanitizados. A equipe atualiza <code>docs/hardware-compatibility.md</code> depois de revisar.</p>
   </div>
 
-## 2.5 Procedência das fontes
+## 2.5 e 2.6 Procedência e pesquisa em fontes públicas
 
-<div class="col">
-  <p>Os headers do GXDK (por exemplo <code>d3d12_x.h</code>) trazem <i>Copyright (C) Microsoft Corporation. All Rights Reserved.</i> e são material de console distribuído sob contrato. Regra adotada: <b>nenhum material de console sob contrato entra no projeto</b>; todo código vem da fonte pública original, conferida pela URL. A pesquisa desta revisão (seção 12) conferiu cada item num clone dos repositórios públicos.</p>
-  </div>
-
-## 2.6 Pesquisa em fontes públicas
-
-<div class="col">
-  <p>Foram clonados sem checkout (só a árvore e os arquivos consultados) os repositórios <code>microsoft/Xbox-GDK-Samples</code> (commit de 06/11/2026), <code>GPUOpen-LibrariesAndSDKs/FidelityFX-SDK</code> (AMD FSR SDK 2.4.0, 28/10/2026), <code>microsoft/DirectX-Headers</code> (09/11/2026), <code>microsoft/DirectXTK12</code>, <code>microsoft/DirectStorage</code> e <code>microsoft/PixEvents</code>. Licenças foram lidas do arquivo LICENSE de cada um. Nada foi compilado ou executado.</p>
-</div>
-<div class="col">
-  </div>
+Mudaram para [Devkit: Xbox GDK](/devkit/#procedencia), junto com o resto do estudo sobre o devkit.

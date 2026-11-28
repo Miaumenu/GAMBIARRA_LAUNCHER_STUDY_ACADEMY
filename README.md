@@ -42,6 +42,7 @@ O site é feito com [VitePress](https://vitepress.dev): barra lateral, índice "
 | `docs/index.md` | Página inicial. |
 | `docs/funciona/` | Receitas do que funciona (R-001…) e a lista do que não funciona. |
 | `docs/estudos/` | O relatório, um capítulo por arquivo. |
+| `docs/devkit/` | Estudo do devkit (parte pública do Xbox GDK): visão geral, fontes públicas e um estudo para AMD, NVIDIA e Intel. |
 | `docs/estudos/painel-tracker.html` | Painel automático do tracker, entre `<!-- TRACKER:INICIO -->` e `<!-- TRACKER:FIM -->`. |
 | `docs/pautas.md` | Mostra o `PAUTAS.md` da raiz. |
 | `docs/hardware.md`, `docs/referencias.md` | Hardware testado e referências. |

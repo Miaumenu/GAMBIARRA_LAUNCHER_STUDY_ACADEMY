@@ -1,8 +1,10 @@
 ---
-title: Fontes públicas
+title: Fontes públicas por problema
 ---
 
-# Fontes públicas
+# Fontes públicas por problema
+
+Esta página reúne o mapa de fontes públicas (seção 7 do estudo) e o levantamento item a item da parte pública do Xbox GDK (seção 12). A visão geral do devkit está em [Devkit: Xbox GDK](/devkit/).
 
 ## 7. Mapa de fontes públicas para as perguntas em aberto {#mapa}
 

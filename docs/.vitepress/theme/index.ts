@@ -6,8 +6,8 @@ import './custom.css'
 const ANTIGOS: Record<string, string> = {
   intro: 'estudos/visao-geral', fund: 'estudos/visao-geral', metodos: 'estudos/metodos',
   result: 'estudos/compatibilidade', nvidia: 'estudos/motor-referencia', disc: 'estudos/hipoteses',
-  mapa: 'estudos/fontes', roteiro: 'estudos/conclusao', validade: 'estudos/hipoteses',
-  concl: 'estudos/conclusao', tracker: 'estudos/tracker-rtx', gdkx: 'estudos/fontes',
+  mapa: 'devkit/fontes-publicas', roteiro: 'estudos/conclusao', validade: 'estudos/hipoteses',
+  concl: 'estudos/conclusao', tracker: 'estudos/tracker-rtx', gdkx: 'devkit/fontes-publicas',
   hw: 'estudos/conclusao', refs: 'referencias',
 }
 

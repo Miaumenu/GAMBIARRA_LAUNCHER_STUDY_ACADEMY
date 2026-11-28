@@ -31,7 +31,6 @@ const estudos = [
     text: 'Análise',
     items: [
       { text: 'Hipóteses e validade', link: '/estudos/hipoteses' },
-      { text: 'Fontes públicas', link: '/estudos/fontes' },
       { text: 'Roteiro e conclusão', link: '/estudos/conclusao' },
     ],
   },
@@ -51,6 +50,24 @@ const funciona = [
     ],
   },
   { text: 'Não funciona', items: [{ text: 'Já testado e descartado', link: '/funciona/nao-funciona' }] },
+]
+
+const devkit = [
+  {
+    text: 'Devkit: Xbox GDK',
+    items: [
+      { text: 'Visão geral do devkit', link: '/devkit/' },
+      { text: 'Fontes públicas por problema', link: '/devkit/fontes-publicas' },
+    ],
+  },
+  {
+    text: 'Por fabricante',
+    items: [
+      { text: 'AMD (Radeon)', link: '/devkit/amd' },
+      { text: 'NVIDIA (GeForce)', link: '/devkit/nvidia' },
+      { text: 'Intel (Arc e integradas)', link: '/devkit/intel' },
+    ],
+  },
 ]
 
 const colaborar = [
@@ -85,6 +102,7 @@ export default defineConfig({
       { text: 'Início', link: '/' },
       { text: 'O que funciona', link: '/funciona/', activeMatch: '/funciona/' },
       { text: 'Estudos', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
+      { text: 'Devkit', link: '/devkit/', activeMatch: '/devkit/' },
       { text: 'Pautas', link: '/pautas' },
       { text: 'Hardware', link: '/hardware' },
       { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
@@ -93,6 +111,7 @@ export default defineConfig({
     sidebar: {
       '/estudos/': estudos,
       '/funciona/': funciona,
+      '/devkit/': devkit,
       '/colaborar/': colaborar,
       '/pautas': colaborar,
     },
