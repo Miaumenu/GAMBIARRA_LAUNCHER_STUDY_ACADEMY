@@ -2,6 +2,7 @@
 data: 2026-11-28
 hora: "15:40"
 nome: rtx4060ti-balanced-dlss-2x
+autor: juliemantrov
 plataforma: nvidia
 hardware: NVIDIA GeForce RTX 4060 Ti (16380 MiB), 11th Gen Intel(R) Core(TM) i9-11980HK @ 2.60GHz, 23.8 GB RAM, Microsoft Windows 11 Pro (Build 26300), driver 610.88.0
 versao: release (Streamline 2.14.16)
