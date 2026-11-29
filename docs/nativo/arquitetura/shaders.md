@@ -1,6 +1,6 @@
 ---
 title: "Shaders"
-description: "Contagens e hashes de shaders recusados e reprovados."
+description: "Contagens, hashes e a causa exata dos shaders wave64 recusados."
 ---
 
 # Shaders (contagens e hashes)
@@ -19,3 +19,19 @@ description: "Contagens e hashes de shaders recusados e reprovados."
 - **52 kernels da `XboxBvhBuilder.dll`:** somam só `0,97–1,16 ms/q` sem
   repetição (medido) — o gargalo aparente de `Box32Rehydration`/`Box16Rehydration`
   era repetição em massa por `bit0` não limpo no cabeçalho em RAM.
+
+
+## Shaders wave64 — a causa exata e o caminho de correção
+
+Os **27 compute shaders** recusados pela NVIDIA (mais os 3 do FSR)
+compartilham **uma única causa**: leitura/escrita em memória compartilhada
+(LDS) **dentro de um ramo por lane**, numa wave de 64 do console que vira
+2 metades de 32 na NVIDIA. Para **21 dos 27** (grupos de uma wave só) já existe
+uma forma exata no tradutor, mas é insegura hoje porque pode pôr barreiras
+dentro de laços (até 640 de 738 barreiras medidas estavam dentro de laços).
+Caminho de correção: um **verificador de barreiras** que prova, antes de
+emitir, que as duas metades sempre tomam a mesma decisão em cada desvio. Os
+6 shaders restantes (de várias waves, 128–1024 threads) precisam de uma
+técnica adicional ("waves fantasmas"). A causa do pré-filtro de transmissão
+de pele/olhos/roupa (cor errada) ainda **não foi confirmada** (3 hipóteses
+testáveis, nenhuma provada).

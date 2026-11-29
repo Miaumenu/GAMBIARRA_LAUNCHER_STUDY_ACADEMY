@@ -8,7 +8,8 @@ description: "Os três pontos do executável que assumem a memória única do co
 Só existem **três** pontos onde o código do jogo assume a memória única do
 console. Cada remendo confere o **SHA-256 de todas as funções envolvidas antes
 de tocar em qualquer byte**; se divergir, não grava nada, registra o RVA e os
-hashes e encerra limpo.
+hashes e encerra limpo. Detalhe em [Tudo que foi mapeado](/nativo/mapeado) e o
+porquê de cada escolha em [Decisões de arquitetura](/nativo/decisoes).
 
 
 ## Remendo 1 — Alocadores por quadro da área C (Fatia 3)

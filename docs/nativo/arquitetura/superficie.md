@@ -1,6 +1,6 @@
 ---
 title: "Superfície D3D12.X"
-description: "Exportações, layout das vtables, listas de comando e apresentação."
+description: "Exportações, vtables, duas camadas de lista, apresentação e bugs de ABI."
 ---
 
 # Superfície gráfica D3D12.X
@@ -46,3 +46,34 @@ partir de `0x1d8`**:
 - Ritmo pelos slots `0x270..0x288` do aparelho (`SetFrameIntervalX`,
   `ScheduleFrameEventX`, `WaitFrameEventX`, `GetFrameStatisticsX`).
 - 1 ou 2 planos `ID3D12Resource` entregues em `Queue::PresentX(0x100)`.
+
+
+## As duas camadas de "lista de comando" (correção importante)
+
+Uma análise inicial do Ghidra havia **confundido os slots** e inflado a
+contagem de métodos D3D12.X. A análise completa corrigiu: existem **duas**
+classes de lista entre o jogo e a GPU real —
+
+- **Camada A (do próprio jogo):** vtable **estática** de 96 slots, `0x00..0x2f0`.
+- **Camada B (a lista real do D3D12.X):** vtable **dinâmica**, com os métodos
+  exclusivos acima de `0x2f0` (`DispatchMesh` em `0x408`, `BarrierGroups` em
+  `0x490`, etc. — ver a tabela na seção 2).
+
+Achado adicional: fechar uma lista (RVA `0x4da9e70`) **zera todo o estado de
+ligação do contexto** (heaps, caches, sub-alocador) e leva junto a fila de
+eventos de sincronia — por isso **juntar listas exige repor esse estado**
+manualmente, não é só concatenar comandos.
+
+
+## Bugs de ABI corrigidos no caminho (D3D12.X)
+
+A convenção de chamada do D3D12.X do Xbox GDK **difere da normal** em vários
+pontos (muitos métodos usam `sret`, retorno por ponteiro, com `RCX`/`RDX`
+trocados em relação ao D3D12 comum do PC). Bugs encontrados e corrigidos ao
+longo das fatias 1–2: slot errado em `CreateCommandListX` (causava `int3`);
+`GetResourceAllocationInfo` com argumentos trocados corrompendo a vtable;
+`CreatePagePoolX` nunca gravando sua saída; `Resource::GetDesc` com `RCX`/`RDX`
+invertidos **sobrescrevendo o próprio objeto** (achado com registradores de
+depuração de hardware, DR0–DR3). `D3D12XboxCreateDevice` hoje devolve `S_OK`
+mesmo que a criação real do dispositivo no PC falhe — listado como correção
+pendente.

@@ -24,7 +24,11 @@
     { "v": "27", "r": "compute shaders wave64 ainda recusados" },
     { "v": "71", "r": "mesh shaders acima de 32.768 B de saída" },
     { "v": "~3.000", "r": "estruturas BLAS estáticas de ray tracing" },
-    { "v": "52", "r": "kernels da XboxBvhBuilder.dll medidos" }
+    { "v": "52", "r": "kernels da XboxBvhBuilder.dll medidos" },
+    { "v": "5,5-7,4×", "r": "menos tempo de comando de GPU ao parar a repetição de ray tracing" },
+    { "v": "6,5×", "r": "menos listas de comando por quadro ao juntá-las (217→34)" },
+    { "v": "12", "r": "decisões de arquitetura (ADRs) registradas" },
+    { "v": "17.845", "r": "pontos de acesso direto ao TLS slot 0 mapeados" }
   ],
   "alvos": [
     { "placa": "RTX 5060 Ti 16 GB (plano original)", "shaders": "RDNA2 para NVIDIA (DXIL wave32)", "ampliacao": "DLSS", "rt": "DXR em RT Cores", "vram": "abaixo de 85% de 16 GB" },

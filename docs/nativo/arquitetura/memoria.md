@@ -1,6 +1,6 @@
 ---
 title: "Modelo de memória"
-description: "Pools, mapeamento nativo e invariantes comprovadas."
+description: "Pools, mapeamento nativo, invariantes e tipos de memória declarados."
 ---
 
 # Modelo de memória gráfica
@@ -33,3 +33,17 @@ Cada pool vira o tipo de memória nativo do PC de quem escreve/lê, **sem cópia
   `OpenExistingHeapFromFileMapping` (derruba o driver com `0x887A0005`); nunca a
   GPU ler heaps quentes na RAM pela PCIe; nunca ler de volta `GPU_UPLOAD` pela
   CPU (emitir `_mm_sfence` antes do envio).
+
+
+## Tipos de memória declarados pelo jogo
+
+O jogo **declara** o papel de cada alocação nos bits de proteção do
+`XMemVirtualAlloc` — hoje só o bit de "escrita combinada" (`0x400`) é usado
+pela camada de emulação. Medido (Series S): o pool **Game Virtual**
+(`0x22004`/`0x183`, 1.162 MiB) responde por **100% dos acertos** de
+`IASetVertexBuffers`/`IASetIndexBuffer` (é geometria de verdade); o pool
+**Game Physical** (`0x2404`/`0x283`, 1.277 MiB) tem **zero** acertos de
+entrada de vértice. Consequência medida: **3,7–6 GB de cópias** ficam
+duplicadas em memória "compartilhada", e a placa fica 88–100% ocupada
+gastando só 50–76 W de um limite de 180 W — ocupada **esperando dado**, não
+processando.

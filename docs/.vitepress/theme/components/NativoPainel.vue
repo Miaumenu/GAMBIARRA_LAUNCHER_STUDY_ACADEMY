@@ -12,6 +12,8 @@ const maxTipo = Math.max(...tipos.map((t) => t[1]), 1)
 const paginas = [
   { t: 'Por que nativo', d: 'Emulação e nativo lado a lado: memória, listas, cercas e shaders.', l: '/nativo/por-que', i: 'balanca' },
   { t: 'Arquitetura', d: 'Superfície D3D12.X, memória, os 3 remendos, shaders, formatos e ray tracing.', l: '/nativo/mapeado', i: 'camadas' },
+  { t: 'Decisões e auditorias', d: 'As 12 decisões de arquitetura e o processo que garante a regra do zero.', l: '/nativo/decisoes', i: 'escudo' },
+  { t: 'Resultados medidos', d: '5,5 a 7,4 vezes menos tempo de GPU e 6,5 vezes menos listas por quadro.', l: '/nativo/resultados', i: 'grafico' },
   { t: 'Roteiro e fatias', d: 'As 8 fatias, o estado de cada uma e o que já foi entregue.', l: '/nativo/roteiro', i: 'checklist' },
   { t: 'Pendências', d: 'Lista-mestra do que falta mapear, com a forma de resolver cada item.', l: '/nativo/a-mapear', i: 'lista' },
   { t: 'Alvo por placa', d: 'O plano da RTX e o ajuste para a RX 550.', l: '/nativo/alvos', i: 'placa' },

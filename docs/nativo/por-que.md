@@ -17,3 +17,11 @@ texto **"SELETOR DE CONTA (Y)"** — sem a sobrecarga da emulação de hardware.
 | Cerca (fence) | Valor em RAM movido pela camada | `ID3D12Fence` real do Windows |
 | Listas e barreiras | ~210–303 listas/quadro, `UAVBarrier(NULL)` globais, ~30 envios síncronos | Agrupadas no envio, `BarrierGroups` reais, zero envios síncronos |
 | Shaders | Tradutor com proteções de emulação de 64 faixas | `crates/shaders` **100% do zero** (decodificador RDNA2 + RI próprios) |
+
+## Como o projeto se corrige
+
+A regra mais importante do projeto — **tudo escrito do zero**, nada portado
+de outro código — nasceu de um erro encontrado e corrigido, e o processo se
+repetiu outras vezes. Ver [Auditorias e correções](/nativo/auditorias) para a
+história completa (inclui um achado sério que voltou a aparecer e foi
+corrigido de novo).

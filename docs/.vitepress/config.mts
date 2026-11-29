@@ -60,13 +60,21 @@ const nativo = [
       L('Shaders', '/nativo/arquitetura/shaders'),
       L('Formatos', '/nativo/arquitetura/formatos'),
       L('Ray tracing e BVH', '/nativo/arquitetura/raytracing'),
+      L('O executável por dentro', '/nativo/arquitetura/executavel'),
+      L('Comparação com outro fork', '/nativo/arquitetura/comparacao'),
     ],
+  },
+  {
+    text: 'Decisões e qualidade',
+    collapsed: false,
+    items: [L('Decisões de arquitetura (ADRs)', '/nativo/decisoes'), L('Auditorias e correções', '/nativo/auditorias')],
   },
   {
     text: 'Roteiro',
     collapsed: false,
     items: [
       L('Fatias', '/nativo/roteiro'),
+      L('Resultados medidos', '/nativo/resultados'),
       {
         text: 'Pendências',
         link: '/nativo/a-mapear',
