@@ -2,7 +2,7 @@
 title: Não funciona
 ---
 
-# ❌ Já testado e descartado
+# Já testado e descartado
 
 Registrar o que não funciona economiza horas de quem chega. Antes de testar algo, confira aqui. Se você tiver um motivo novo para tentar de novo, abra um estudo na sua pasta.
 

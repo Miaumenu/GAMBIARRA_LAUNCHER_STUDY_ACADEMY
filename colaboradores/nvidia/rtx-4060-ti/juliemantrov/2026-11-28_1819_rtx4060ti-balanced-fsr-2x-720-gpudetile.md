@@ -8,6 +8,8 @@ hardware: NVIDIA GeForce RTX 4060 Ti (16380 MiB), 11th Gen Intel(R) Core(TM) i9-
 fork: VIctory-NVIDIA, commit 923e38c (+ patch local --res 720, lto=thin)
 versao: release (Streamline 2.14.16)
 estado: funcionou-1-maquina
+fps_real: 10.1
+fps_exibido: 20.2
 ---
 
 # Teste NVIDIA RTX_4060-TI - DLSS balanced + Frame Gen fsr (2x)

@@ -8,7 +8,8 @@ fork: VIctory (motor de referência, variáveis VICTORY_*), commit não informad
 hardware: NVIDIA GeForce RTX 4060 Ti (16380 MiB), 11th Gen Intel(R) Core(TM) i9-11980HK @ 2.60GHz, 23.8 GB RAM, Microsoft Windows 11 Pro (Build 26300), driver 610.88.0
 versao: release (Streamline 2.14.16)
 estado: estudo
-pauta: F1
+fps_real: 7
+fps_exibido: 14
 ---
 
 # Teste NVIDIA RTX_4060-TI - DLSS balanced + Frame Gen dlss (2x)
@@ -87,4 +88,4 @@ Restaurar as opcoes pelo menu do launcher ou limpar `victory-settings.txt`.
 
 - **Quem ganha:** quem tem RTX 40 e pensa em ligar o DLSS Frame Generation; vale também para quem usa FSR 3 em outras placas.
 - **O que dá para repetir:** a mesma configuração do menu (`series-s`, `1080to1440`, DLSS `balanced`, FG `dlss` 2×, Reflex `boost`), para comparar em outra placa NVIDIA.
-- **O que muda no projeto:** reforça a pauta F1 (com 7 quadros reais, o frame gen mostra 14, mas a resposta continua a de 7 fps; só vale depois de 20–25 fps reais). Mostra que a GPU fica ~30% ocupada e a CPU da camada é o limite (~101 ms por quadro), e que o cache de pipelines grava 0 byte.
+- **O que muda no projeto:** reforça que frame gen só ajuda com fps real alto (com 7 quadros reais, o frame gen mostra 14, mas a resposta continua a de 7 fps; só vale depois de 20–25 fps reais). Mostra que a GPU fica ~30% ocupada e a CPU da camada é o limite (~101 ms por quadro), e que o cache de pipelines grava 0 byte.

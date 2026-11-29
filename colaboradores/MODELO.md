@@ -8,7 +8,9 @@ hardware: GPU e VRAM, CPU, RAM, Windows, driver
 fork: nome do fork e versão ou commit (ex.: GambiarraLauncher, commit 3d65ba2)
 versao: commit ou release usado
 estado: estudo
-pauta: Q1
+fps_real: -
+fps_exibido: -
+receita: -
 ---
 
 <!--
@@ -18,7 +20,9 @@ e troque os valores do cabeçalho. Apague este comentário.
 estado: estudo | funcionou-1-maquina | confirmado | nao-funciona
 Regras: https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/regras
 Siga o protocolo de testes: https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/protocolo
-pauta: ID de ../PAUTAS.md (Q1, M3, F1...) ou "nova"
+fps_real: quadros reais por segundo no jogo (mediana), sem frame gen; "-" se não chegou ao jogo
+fps_exibido: fps mostrado com frame gen (opcional)
+receita: R-001...R-006 quando o teste reproduz uma receita (opcional)
 -->
 
 # Título curto do teste
@@ -64,4 +68,4 @@ O que voltar ao normal.
 
 - **Quem ganha:** placas ou plataformas que podem usar isto.
 - **O que dá para repetir:** o passo que outra pessoa pode copiar, ou "nada, ainda é diagnóstico".
-- **O que muda no projeto:** a pauta, a receita ou o estudo afetado.
+- **O que muda no projeto:** a receita, o estudo ou o problema afetado.

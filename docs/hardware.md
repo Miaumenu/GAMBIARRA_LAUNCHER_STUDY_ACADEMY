@@ -17,12 +17,12 @@ Detalhes: [Métodos](/estudos/metodos#_2-1-maquina-de-referencia-via-amd) e [Tra
 
 | Recurso que o título usa | RTX (Turing ou mais nova) | Radeon RX 550 |
 |---|---|---|
-| Mesh shaders | ✅ | ❌ (emulados via compute, [R-003](/funciona/r-003-emulacao-mesh)) |
+| Mesh shaders | <i class="i i-ok"></i> | <i class="i i-nao"></i> (emulados via compute, [R-003](/funciona/r-003-emulacao-mesh)) |
 | Tamanho de onda | só 32 | só 64 |
-| Rasterização conservadora | ✅ | ❌ |
-| `SV_Barycentrics` | ✅ | ❌ |
-| Shader Model 6.6 | ✅ | com Agility SDK ([R-001](/funciona/r-001-agility-sdk)) |
-| Resizable BAR | em geral ✅ | ❌ |
+| Rasterização conservadora | <i class="i i-ok"></i> | <i class="i i-nao"></i> |
+| `SV_Barycentrics` | <i class="i i-ok"></i> | <i class="i i-nao"></i> |
+| Shader Model 6.6 | <i class="i i-ok"></i> | com Agility SDK ([R-001](/funciona/r-001-agility-sdk)) |
+| Resizable BAR | em geral <i class="i i-ok"></i> | <i class="i i-nao"></i> |
 | VRAM | 8 GB (3060 Ti) | 2 GB |
 
 ## Metas por faixa (proposta)
@@ -35,15 +35,8 @@ Detalhes: [Métodos](/estudos/metodos#_2-1-maquina-de-referencia-via-amd) e [Tra
 
 Frame generation conta como "fps exibido" e só vale quando o fps real já passar de 20–25.
 
-## Matriz: receita × hardware
+## Matriz: receita × placa
 
-| Receita | RX 550 | RTX 3060 Ti | Intel | Mac |
-|---|---|---|---|---|
-| [R-001 Agility SDK](/funciona/r-001-agility-sdk) | ✅ | — | — | — |
-| [R-002 DLLs reais](/funciona/r-002-dlls-reais) | ✅ | — | — | — |
-| [R-003 Emulação de mesh](/funciona/r-003-emulacao-mesh) | ✅ | não se aplica (tem mesh shaders) | — | — |
-| [R-004 Resolução interna](/funciona/r-004-resolucao-interna) | ✅ | — | — | — |
-| [R-005 Perfil low](/funciona/r-005-perfil-low) | ✅ | — | — | — |
-| [R-006 Light probe](/funciona/r-006-light-probe) | ✅ | — | — | — |
+Montada sozinha a partir dos relatórios. Cada placa tem a sua página em [Placas](/placas/).
 
-"—" quer dizer que ainda ninguém testou com o GambiarraLauncher nesse hardware. A RTX 3060 Ti foi medida só com o motor de referência.
+<Matriz />

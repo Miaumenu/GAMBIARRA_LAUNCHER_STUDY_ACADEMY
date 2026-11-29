@@ -4,7 +4,7 @@ title: R-002 DLLs reais
 
 # R-002 · DLLs reais do pacote no lugar dos stubs
 
-**Estado:** 🔁 Funcionou em 1 máquina · **Detalhes no estudo:** [Compatibilidade](/estudos/compatibilidade)
+**Confiança:** <EstadoReceita id="R-002" /> · **Detalhes no estudo:** [Compatibilidade](/estudos/compatibilidade)
 
 ## O que resolve
 
@@ -44,6 +44,4 @@ Volte o `game_dir` anterior e tire `GAMBIARRA_BVH_BUILDER`.
 
 ## Reproduções
 
-| Quem | Hardware | Resultado |
-|---|---|---|
-| (relatório) | Radeon RX 550 | ✅ |
+<Reproducoes id="R-002" />

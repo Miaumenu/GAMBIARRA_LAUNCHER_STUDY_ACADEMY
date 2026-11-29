@@ -15,7 +15,7 @@ title: Tela preta
 | Na tela de **Brilho**, antes do jogo | Tela escura com o ajuste de brilho | **Normal**: a tela é escura de propósito | Confirmar e seguir |
 | Numa tela de carregamento escura, parada | Fica perto do quadro ~2.048 e não sai | Instabilidade conhecida em placa fraca; com saves antigos (`SARC0015 v32`) também travou | Fechar e tentar de novo; trocar o save; ver [telas de abertura](/estudos/cache-fsr-abertura#_4-11-fluxo-de-abertura-e-a-tela-de-termos) |
 | **No jogo ou numa cutscene**: áudio e HUD funcionam, a imagem fica preta | `GAMBIARRA_LIGHT_PROBE` mostra `lux = 0,00000` com `avg_lum`, `exp` e `lux_in` normais | O programa `ComputeLuxCompressionInfo` emite fator de lux zero porque a entrada dele está ligada como buffer cru em vez de textura | Ver abaixo |
-| Partes da cena pretas (texturas, objetos) | Avisos de slot nulo no log; heap de vistas maior que 1.000.000 | Descritores lendo slot vazio | Ver [Hipóteses](/estudos/hipoteses) (H11) e a pauta F3 |
+| Partes da cena pretas (texturas, objetos) | Avisos de slot nulo no log; heap de vistas maior que 1.000.000 | Descritores lendo slot vazio | Ver [Hipóteses](/estudos/hipoteses) (H11) |
 | Cutscenes pretas no motor de referência | `VICTORY_WC_NO_BACK` ligado sem tamanho mínimo | Cópia de volta desligada demais | Não usar `VICTORY_WC_NO_BACK` sem tamanho mínimo |
 
 ## A cena preta no jogo (a mais comum)
@@ -42,7 +42,7 @@ Força um fator de luz fixo. Serve para testar o resto (gameplay, fps, memória)
 
 ### A correção de verdade
 
-Ligar a entrada do `ComputeLuxCompressionInfo` como **textura** (hoje é buffer cru). Aí o próprio jogo calcula o fator certo a cada quadro. É a pauta [🔥 Q1](/pautas). O diagnóstico completo está em [Cena preta e fator de lux](/estudos/cena-preta).
+Ligar a entrada do `ComputeLuxCompressionInfo` como **textura** (hoje é buffer cru). Aí o próprio jogo calcula o fator certo a cada quadro. Ainda em aberto. O diagnóstico completo está em [Cena preta e fator de lux](/estudos/cena-preta).
 
 ## Tela branca, não preta
 

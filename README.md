@@ -4,14 +4,15 @@ Estudos abertos do **GambiarraLauncher**, a camada de compatibilidade que execut
 
 **Site:** https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/
 
-**Pautas:** os temas em que estamos trabalhando, por temperatura (🔥 Quente, 🌡️ Morno, ❄️ Frio, 🧊 Gelado), estão em [`PAUTAS.md`](PAUTAS.md). Qualquer contribuição é aceita, mesmo fora da lista. Meta: 30 fps reais em todo hardware que conseguirmos.
+**Meta:** 30 fps reais em todo hardware que conseguirmos. Qualquer contribuição é aceita.
 
 ## Comece aqui
 
 - **Quer repetir algo que já deu certo?** Veja [O que funciona](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/funciona/): receitas com passo a passo, resultado esperado, como conferir e como desfazer.
 - **Quer saber o que não adianta tentar?** [Não funciona](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/funciona/nao-funciona).
 - **Quer os detalhes técnicos?** O resto do site são os [estudos em andamento](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/estudos/visao-geral), feitos por pessoas com hardwares diferentes e o mesmo objetivo.
-- **Quer ajudar?** [Como participar](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/).
+- **Tem uma placa e quer saber o que já foi testado nela?** [Placas](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/placas/).
+- **Quer ajudar?** Veja os [pedidos de teste](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/pedidos) e [Como participar](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/colaborar/).
 
 ## Rodar o site no seu PC
 
@@ -44,7 +45,10 @@ O site é feito com [VitePress](https://vitepress.dev): barra lateral, índice "
 | `docs/estudos/` | O relatório, um capítulo por arquivo. |
 | `docs/devkit/` | Estudo do devkit (parte pública do Xbox GDK): visão geral, fontes públicas e um estudo para AMD, NVIDIA e Intel. |
 | `docs/estudos/painel-tracker.html` | Painel automático do tracker, entre `<!-- TRACKER:INICIO -->` e `<!-- TRACKER:FIM -->`. |
-| `docs/pautas.md` | Mostra o `PAUTAS.md` da raiz. |
+| `docs/placas/` | Uma página por placa, gerada dos relatórios (`[placa].md`). |
+| `docs/pedidos.md` | Pedidos de teste, gerados dos relatórios. |
+| `dados/placas.json`, `dados/receitas.json` | Ficha de cada placa (capacidades) e de cada receita (para quais placas vale). |
+| `scripts/relatorios.mjs` | Lê os relatórios e monta placas, confiança, pedidos, `dados.json` e `llms.txt`. |
 | `docs/hardware.md`, `docs/referencias.md` | Hardware testado e referências. |
 | `docs/colaborar/` | Como participar, modelo de arquivo e lista de colaboradores (gerada das pastas). |
 | `docs/.vitepress/config.mts` | Menu, barras laterais e busca. |
@@ -67,3 +71,7 @@ Nenhum material de console sob contrato, dump, executável ou arquivo derivado d
 ## Colaboradores
 
 As pastas são separadas por plataforma: `colaboradores/amd/`, `nvidia/`, `intel/` e `mac/`. Dentro de cada uma fica uma pasta por placa e, dentro dela, a pasta de cada colaborador com o login do GitHub (`colaboradores/<plataforma>/<placa>/<login>/`, por exemplo `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`). PRs que mexem só nas próprias pastas são aprovados e juntados sozinhos; o resto passa por revisão. Detalhes em [`colaboradores/README.md`](colaboradores/README.md).
+
+## Dados para IA
+
+A cada publicação o site gera [`dados.json`](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/dados.json) (todos os relatórios, placas, receitas e níveis de confiança) e [`llms.txt`](https://miaumenu.github.io/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/llms.txt) (o mesmo em texto curto). Uma IA lê um desses arquivos e sabe quem testou o quê, em qual placa, com qual fork e com que confiança.

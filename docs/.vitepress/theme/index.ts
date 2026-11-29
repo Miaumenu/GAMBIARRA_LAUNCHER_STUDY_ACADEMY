@@ -1,6 +1,15 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import './custom.css'
+import './icones.css'
+import Selo from './components/Selo.vue'
+import Meta from './components/Meta.vue'
+import ListaPlacas from './components/ListaPlacas.vue'
+import PaginaPlaca from './components/PaginaPlaca.vue'
+import Reproducoes from './components/Reproducoes.vue'
+import EstadoReceita from './components/EstadoReceita.vue'
+import Matriz from './components/Matriz.vue'
+import Pedidos from './components/Pedidos.vue'
 
 // Links antigos do site de página única (ex.: .../#tracker) levam para a página nova.
 const ANTIGOS: Record<string, string> = {
@@ -13,7 +22,8 @@ const ANTIGOS: Record<string, string> = {
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ router }) {
+  enhanceApp({ app, router }) {
+    for (const [n, c] of Object.entries({ Selo, Meta, ListaPlacas, PaginaPlaca, Reproducoes, EstadoReceita, Matriz, Pedidos })) app.component(n, c)
     if (typeof window === 'undefined') return
     const base = '/GAMBIARRA_LAUNCHER_STUDY_ACADEMY/'
     const id = window.location.hash.slice(1)

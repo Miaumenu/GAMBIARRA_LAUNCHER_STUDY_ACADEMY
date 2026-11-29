@@ -65,10 +65,12 @@ async function colaboradoresDoGitHub() {
 
 // Contribuições .md: nome AAAA-MM-DD_HHMM_nome-curto.md, cabeçalho com os campos e,
 // para organizar o site, quais ainda não estão em colaboradores/incorporados.md.
-const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'fork', 'hardware', 'versao', 'estado', 'pauta'];
+const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'fork', 'hardware', 'versao', 'estado', 'fps_real'];
 const ESTADOS = ['estudo', 'funcionou-1-maquina', 'confirmado', 'nao-funciona'];
 const incorporados = existsSync(join(PASTA, 'incorporados.md')) ? readFileSync(join(PASTA, 'incorporados.md'), 'utf-8') : '';
 const novos = [];
+const fichas = existsSync(join('dados', 'placas.json')) ? JSON.parse(readFileSync(join('dados', 'placas.json'), 'utf-8')) : {};
+const semFicha = new Set();
 const porNome = new Map();
 function arquivosMd(dir) {
   const saida = [];
@@ -91,6 +93,9 @@ for (const { p, login, dir } of pessoais) {
       const faltam = CAMPOS.filter((c) => !campos[c]);
       if (faltam.length) avisos.push(`${rel}: cabeçalho sem ${faltam.join(', ')}`);
       if (!/^##\s+Como isto ajuda outros/mi.test(texto)) avisos.push(`${rel}: falta a seção "## Como isto ajuda outros" (R7)`);
+      if (campos.receita && campos.receita !== '-' && !/^R-\d{3}$/.test(campos.receita)) avisos.push(`${rel}: receita "${campos.receita}" não é R-00X`);
+      if (campos.fps_real && campos.fps_real !== '-' && !Number.isFinite(Number(campos.fps_real.replace(',', '.')))) avisos.push(`${rel}: fps_real "${campos.fps_real}" não é número nem "-"`);
+      const placaRel = rel.split('/')[2]; if (!fichas[placaRel]) semFicha.add(placaRel);
       if (campos.estado && !ESTADOS.includes(campos.estado)) avisos.push(`${rel}: estado "${campos.estado}" não é um de ${ESTADOS.join(', ')}`);
       if (campos.plataforma && campos.plataforma !== p) avisos.push(`${rel}: plataforma "${campos.plataforma}" diferente da pasta ${p}`);
       if (campos.autor && minusc(campos.autor) !== minusc(login)) avisos.push(`${rel}: autor "${campos.autor}" diferente da pasta ${login}`);
@@ -101,7 +106,8 @@ for (const { p, login, dir } of pessoais) {
   }
 }
 for (const [curto, lista2] of porNome) if (lista2.length > 1) avisos.push(`nome curto "${curto}" repetido em: ${lista2.join(', ')} (confira se não é a mesma coisa)`);
-for (const n of novos.sort()) avisos.push(`novo, ainda não incorporado ao site: ${n}`);
+for (const pl of semFicha) avisos.push(`placa "${pl}" sem ficha em dados/placas.json (o site não sabe quais receitas valem para ela)`);
+for (const n of novos.sort()) avisos.push(`ainda sem triagem (já aparece na página da placa): ${n}`);
 
 const github = await colaboradoresDoGitHub();
 if (github) for (const l of github) if (!lista.includes(l)) {

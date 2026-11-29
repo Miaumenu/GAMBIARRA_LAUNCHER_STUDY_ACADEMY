@@ -12,15 +12,15 @@ Ninguém testou o título numa placa Intel até agora. Esta página diz o que es
 
 | Família | Exemplos | Mesh shaders | ReBAR | Upscaling e frame gen | Faixa provável |
 |---|---|---|---|---|---|
-| **Arc dedicadas** | A580, A750, A770, B570, B580 | ✅ | necessário (a Intel recomenda ReBAR ligado) | XeSS; XeSS Frame Generation nas Arc; FSR 3 | F1 |
-| **Integradas Xe** | Iris Xe, UHD (11ª–14ª geração) | ❌ provável (precisariam de [R-003](/funciona/r-003-emulacao-mesh)) | memória única | FSR 3; XeSS pelo caminho DP4a | F0 |
-| **Arc integradas** | Core Ultra | ✅ | memória única | XeSS; FSR 3 | F0–F1 |
+| **Arc dedicadas** | A580, A750, A770, B570, B580 | <i class="i i-ok"></i> | necessário (a Intel recomenda ReBAR ligado) | XeSS; XeSS Frame Generation nas Arc; FSR 3 | F1 |
+| **Integradas Xe** | Iris Xe, UHD (11ª–14ª geração) | <i class="i i-nao"></i> provável (precisariam de [R-003](/funciona/r-003-emulacao-mesh)) | memória única | FSR 3; XeSS pelo caminho DP4a | F0 |
+| **Arc integradas** | Core Ultra | <i class="i i-ok"></i> | memória única | XeSS; FSR 3 | F0–F1 |
 
 <span class="ev t">Terceiros</span> para o que vem do fabricante. <span class="ev s">Suposição</span> para o comportamento com o título.
 
 ## O que já sabemos: a CPU Intel
 
-Mesmo sem GPU Intel testada, a **CPU** Intel já foi medida. O console usa CPU AMD Zen 2, e algumas instruções dela (`CLZERO`, `MONITORX/MWAITX`, `RDPRU`, `EXTRQ`/`INSERTQ`) não existem nos processadores Intel. Cada uma vira uma exceção tratada pela camada. Numa sessão de 40 minutos com um i5-12600K foram ~2,1 milhões de instruções emuladas. Ainda falta medir quanto isso custa por quadro. <span class="ev m">Medido</span> (contagem) · [4.13](/estudos/cpu-fallback) · pauta [❄️ F8](/pautas)
+Mesmo sem GPU Intel testada, a **CPU** Intel já foi medida. O console usa CPU AMD Zen 2, e algumas instruções dela (`CLZERO`, `MONITORX/MWAITX`, `RDPRU`, `EXTRQ`/`INSERTQ`) não existem nos processadores Intel. Cada uma vira uma exceção tratada pela camada. Numa sessão de 40 minutos com um i5-12600K foram ~2,1 milhões de instruções emuladas. Ainda falta medir quanto isso custa por quadro. <span class="ev m">Medido</span> (contagem) · [4.13](/estudos/cpu-fallback)
 
 As aproximações de `RDPRU` e `MONITORX` podem mudar o tempo de espera que o título mede. Isso pode explicar travas que só acontecem em CPUs Intel. <span class="ev s">Suposição</span>
 

@@ -8,7 +8,8 @@ hardware: NVIDIA GeForce RTX 4060 Ti (16380 MiB), 11th Gen Intel(R) Core(TM) i9-
 fork: VIctory-NVIDIA, commit 923e38c + PRs #1442/#1497/#1487/#1509/#1513/#1544 + 7e24c58/4391e73
 versao: release (Streamline 2.14.16, lto=thin, target-cpu=native)
 estado: estudo
-pauta: F1
+fps_real: -
+fps_exibido: -
 ---
 
 # Comparativo de Otimizacao Series X - NVIDIA RTX_4060-TI

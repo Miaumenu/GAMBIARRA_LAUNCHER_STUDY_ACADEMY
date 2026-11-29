@@ -4,10 +4,10 @@ title: R-006 Diagnóstico da cena preta
 
 # R-006 · Diagnóstico da cena preta com o light probe
 
-**Estado:** 🔁 Funcionou em 1 máquina · **Detalhes no estudo:** [Cena preta e fator de lux](/estudos/cena-preta)
+**Confiança:** <EstadoReceita id="R-006" /> · **Detalhes no estudo:** [Cena preta e fator de lux](/estudos/cena-preta)
 
 ::: warning É ferramenta, não cura
-Esta receita mostra a causa da cena preta. A correção (ligar a entrada do programa de lux como textura) ainda está em aberto: é a pauta [🔥 Q1](/pautas).
+Esta receita mostra a causa da cena preta. A correção (ligar a entrada do programa de lux como textura) ainda está em aberto.
 :::
 
 ## O que resolve
@@ -53,6 +53,4 @@ Tire `GAMBIARRA_LIGHT_PROBE` e `GAMBIARRA_FORCE_LUX`.
 
 ## Reproduções
 
-| Quem | Hardware | Resultado |
-|---|---|---|
-| (relatório) | Radeon RX 550 | ✅ |
+<Reproducoes id="R-006" />

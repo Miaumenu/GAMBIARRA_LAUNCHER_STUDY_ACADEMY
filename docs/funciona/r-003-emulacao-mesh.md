@@ -4,7 +4,7 @@ title: R-003 Emulação de mesh
 
 # R-003 · Emulação de mesh shaders via compute
 
-**Estado:** 🔁 Funcionou em 1 máquina · **Detalhes no estudo:** [Compatibilidade](/estudos/compatibilidade)
+**Confiança:** <EstadoReceita id="R-003" /> · **Detalhes no estudo:** [Compatibilidade](/estudos/compatibilidade)
 
 ## O que resolve
 
@@ -42,6 +42,4 @@ $env:GAMBIARRA_MESH_EMULATION = '0'
 
 ## Reproduções
 
-| Quem | Hardware | Resultado |
-|---|---|---|
-| (relatório) | Radeon RX 550 | ✅ |
+<Reproducoes id="R-003" />

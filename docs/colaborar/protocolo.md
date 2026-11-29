@@ -71,7 +71,7 @@ Faça na ordem. Se um passo falhar, pare nele e registre: isso já é um resulta
 | **T4** | Sessão longa, 12 min | Nada acima de 150 ms depois do 1º minuto; RAM estável | Pico de RAM e em que minuto; travadas |
 | **T5** | Sua mudança | Mediano ou p90 melhor nas 3 corridas, imagem igual | Antes × depois, com a variável exata |
 
-O T5 é o seu experimento: uma [pauta](/pautas), uma [receita](/funciona/) que você quer reproduzir ou uma ideia nova.
+O T5 é o seu experimento: uma [receita](/funciona/) que você quer reproduzir, um [pedido de teste](/pedidos) ou uma ideia nova.
 
 ## 4. Como medir
 

@@ -4,7 +4,7 @@ title: R-004 Resolução interna
 
 # R-004 · Resolução interna em 720p
 
-**Estado:** 🔁 Funcionou em 1 máquina · **Detalhes no estudo:** [Onde vai o quadro](/estudos/quadro)
+**Confiança:** <EstadoReceita id="R-004" /> · **Detalhes no estudo:** [Onde vai o quadro](/estudos/quadro)
 
 ## O que resolve
 
@@ -39,6 +39,4 @@ Tire a variável `GAMBIARRA_RENDER_SIZE`.
 
 ## Reproduções
 
-| Quem | Hardware | Resultado |
-|---|---|---|
-| (relatório) | Radeon RX 550 | ✅ |
+<Reproducoes id="R-004" />

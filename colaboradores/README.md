@@ -36,11 +36,11 @@ Exemplo: `colaboradores/nvidia/rtx-4060-ti/juliemantrov/`. O nome da placa vai e
 
 ## Como isto ajuda outros (obrigatório, R7)
 
-Todo relatório termina com a seção `## Como isto ajuda outros`: quem ganha com isso (placas ou plataformas), o que os outros podem repetir e o que muda no projeto (pauta, receita ou estudo). Um resultado negativo também ajuda: evita que outra pessoa perca tempo com a mesma coisa.
+Todo relatório termina com a seção `## Como isto ajuda outros`: quem ganha com isso (placas ou plataformas), o que os outros podem repetir e o que muda no projeto (receita, estudo ou problema). Um resultado negativo também ajuda: evita que outra pessoa perca tempo com a mesma coisa.
 
-## Pautas
+## Onde o seu relatório aparece
 
-As pautas são todos os temas que já existem no relatório, organizados por temperatura (🔥 Quente, 🌡️ Morno, ❄️ Frio, 🧊 Gelado) em [`../PAUTAS.md`](../PAUTAS.md). As 🔥 são a prioridade, mas **qualquer contribuição é aceita**, inclusive sobre tema que não está na lista. Indique a pauta no cabeçalho do arquivo (`pauta: Q1`, ou `pauta: nova`).
+Não precisa pedir: a cada atualização do site, cada relatório entra sozinho na página da placa (`/placas/<placa>`), junto com os de todas as pessoas que testaram a mesma placa. O site calcula o melhor resultado, o nível de confiança (1 relato, reproduzido, consenso, divergente) e o que ainda falta testar. As capacidades de cada placa ficam em [`../dados/placas.json`](../dados/placas.json).
 
 ## Aprovação automática
 
@@ -105,11 +105,12 @@ hardware: RTX 4060 Ti 16 GB, i9-11980HK, 24 GB RAM, Windows 11, driver 610.88
 fork: GambiarraLauncher, commit 3d65ba2
 versao: commit ou release usado
 estado: estudo
-pauta: F1
+fps_real: 10.1
+fps_exibido: 20.2
 ---
 ```
 
-`estado` é um destes: `estudo`, `funcionou-1-maquina`, `confirmado` ou `nao-funciona`.
+`estado` é um destes: `estudo`, `funcionou-1-maquina`, `confirmado` ou `nao-funciona`. `fps_real` são os quadros reais por segundo no jogo, sem frame gen (`-` se não chegou ao jogo). Opcionais: `fps_exibido` (com frame gen) e `receita: R-00X` quando o teste reproduz uma receita.
 
 O modelo completo, com as seções do texto (o que testei, o que mudei, como reproduzir, resultado, como conferir, como desfazer), está em [`MODELO.md`](MODELO.md).
 

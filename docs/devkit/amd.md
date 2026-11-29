@@ -10,12 +10,12 @@ A GPU do Xbox Series é **AMD RDNA 2**. Por isso as Radeon são as parentes mais
 
 | Geração | Exemplos | Mesh shaders | Tamanho de onda | ReBAR (SAM) | Upscaling e frame gen | Faixa |
 |---|---|---|---|---|---|---|
-| GCN 4 (Polaris) | RX 470, RX 550, RX 580 | ❌ (emulados, [R-003](/funciona/r-003-emulacao-mesh)) | só 64 | ❌ | FSR 3 por compute | F0 |
-| RDNA 1 | RX 5500, RX 5700 | ❌ | 32 e 64 | depende da placa | FSR 3 | F0–F1 |
-| RDNA 2 (igual ao console) | RX 6600, RX 6800 | ✅ | 32 e 64 | ✅ | FSR 3; AFMF no driver | F1 |
-| RDNA 3 | RX 7600, RX 7800, RX 7900 | ✅ | 32 e 64 | ✅ | FSR 4 (INT8, pelas tabelas da AMD); AFMF | F1–F2 |
-| RDNA 4 | RX 9060, RX 9070 | ✅ | 32 e 64 | ✅ | FSR 4 (FP8); AFMF | F2 |
-| APUs Ryzen com gráfico RDNA | Ryzen 6000/7000/8000 | ✅ | 32 e 64 | memória única | FSR 3 | a testar |
+| GCN 4 (Polaris) | RX 470, RX 550, RX 580 | <i class="i i-nao"></i> (emulados, [R-003](/funciona/r-003-emulacao-mesh)) | só 64 | <i class="i i-nao"></i> | FSR 3 por compute | F0 |
+| RDNA 1 | RX 5500, RX 5700 | <i class="i i-nao"></i> | 32 e 64 | depende da placa | FSR 3 | F0–F1 |
+| RDNA 2 (igual ao console) | RX 6600, RX 6800 | <i class="i i-ok"></i> | 32 e 64 | <i class="i i-ok"></i> | FSR 3; AFMF no driver | F1 |
+| RDNA 3 | RX 7600, RX 7800, RX 7900 | <i class="i i-ok"></i> | 32 e 64 | <i class="i i-ok"></i> | FSR 4 (INT8, pelas tabelas da AMD); AFMF | F1–F2 |
+| RDNA 4 | RX 9060, RX 9070 | <i class="i i-ok"></i> | 32 e 64 | <i class="i i-ok"></i> | FSR 4 (FP8); AFMF | F2 |
+| APUs Ryzen com gráfico RDNA | Ryzen 6000/7000/8000 | <i class="i i-ok"></i> | 32 e 64 | memória única | FSR 3 | a testar |
 
 <span class="ev t">Terceiros</span> para o que vem dos fabricantes; só a RX 550 foi medida com o GambiarraLauncher.
 
@@ -29,7 +29,7 @@ A GPU do Xbox Series é **AMD RDNA 2**. Por isso as Radeon são as parentes mais
 
 ### FidelityFX (FSR)
 
-O título usa o loader de Xbox do FidelityFX. O header público `ffx_api_xbox.h` (MIT, AMD, no Xbox-GDK-Samples) e o sample `AMD_FSR` mostram o contrato: no PC o equivalente é `amd_fidelityfx_loader_dx12.dll`, e o FSR 3 é escolhido por versão. A proposta é encaminhar o loader do título para o de PC e forçar o FSR 3. Nas RDNA 3/4, o FSR 4 é possível. [4.10](/estudos/cache-fsr-abertura) · pauta [🌡️ M1](/pautas)
+O título usa o loader de Xbox do FidelityFX. O header público `ffx_api_xbox.h` (MIT, AMD, no Xbox-GDK-Samples) e o sample `AMD_FSR` mostram o contrato: no PC o equivalente é `amd_fidelityfx_loader_dx12.dll`, e o FSR 3 é escolhido por versão. A proposta é encaminhar o loader do título para o de PC e forçar o FSR 3. Nas RDNA 3/4, o FSR 4 é possível. [4.10](/estudos/cache-fsr-abertura)
 
 ### Tamanho de onda e escalarização
 
@@ -37,7 +37,7 @@ O compilador do console otimiza para RDNA 2, que roda ondas de 32 e de 64. Na RX
 
 ### Memória (XMem) e ReBAR
 
-As janelas que espelham a memória do jogo são ~1,9 GB de entrada só-leitura da GPU. Na RX 550, colocá-las na VRAM esbarra na falta de ReBAR. Nas RDNA 2 em diante, com SAM ligado, a Fase 3 (heap `GPU_UPLOAD`) deve funcionar. Em qualquer placa, abrir a seção como heap (`OpenExistingHeapFromFileMapping`) evita a cópia duplicada. [Memória](/estudos/memoria) · pauta [🔥 Q3](/pautas)
+As janelas que espelham a memória do jogo são ~1,9 GB de entrada só-leitura da GPU. Na RX 550, colocá-las na VRAM esbarra na falta de ReBAR. Nas RDNA 2 em diante, com SAM ligado, a Fase 3 (heap `GPU_UPLOAD`) deve funcionar. Em qualquer placa, abrir a seção como heap (`OpenExistingHeapFromFileMapping`) evita a cópia duplicada. [Memória](/estudos/memoria)
 
 ### APUs (gráfico integrado)
 

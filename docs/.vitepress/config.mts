@@ -1,4 +1,13 @@
 import { defineConfig } from 'vitepress'
+import fs from 'node:fs'
+import path from 'node:path'
+import { montar, llms, NOME_PLATAFORMA, PLATAFORMAS } from '../../scripts/relatorios.mjs'
+
+const dados = montar()
+const placas = PLATAFORMAS.map((p) => ({
+  text: NOME_PLATAFORMA[p],
+  items: dados.placas.filter((x) => x.plataforma === p).map((x) => ({ text: x.nome, link: `/placas/${x.slug}` })),
+})).filter((g) => g.items.length)
 
 const estudos = [
   {
@@ -89,7 +98,6 @@ const colaborar = [
       { text: 'Protocolo de testes', link: '/colaborar/protocolo' },
       { text: 'Arquivos e modelo', link: '/colaborar/arquivos' },
       { text: 'Colaboradores', link: '/colaborar/colaboradores' },
-      { text: 'Pautas', link: '/pautas' },
     ],
   },
 ]
@@ -102,6 +110,15 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['**/painel-tracker.html'],
+  transformPageData(pageData) {
+    if (pageData.params?.title) pageData.title = pageData.params.title
+  },
+  // Dados para IA e para quem quiser analisar: tudo o que foi testado, por quem, em qual placa.
+  buildEnd({ outDir }) {
+    const d = montar()
+    fs.writeFileSync(path.join(outDir, 'dados.json'), JSON.stringify(d, null, 2))
+    fs.writeFileSync(path.join(outDir, 'llms.txt'), llms(d))
+  },
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -111,8 +128,8 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'GambiarraLauncher',
     nav: [
-      { text: 'Início', link: '/' },
       { text: 'O que funciona', link: '/funciona/', activeMatch: '/funciona/' },
+      { text: 'Placas', link: '/placas/', activeMatch: '/placas/' },
       { text: 'Problemas', link: '/problemas/', activeMatch: '/problemas/' },
       { text: 'Estudos', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
       { text: 'Devkit', link: '/devkit/', activeMatch: '/devkit/' },
@@ -120,7 +137,7 @@ export default defineConfig({
       {
         text: 'Mais',
         items: [
-          { text: 'Pautas', link: '/pautas' },
+          { text: 'Pedidos de teste', link: '/pedidos' },
           { text: 'Hardware', link: '/hardware' },
           { text: 'Referências', link: '/referencias' },
         ],
@@ -132,7 +149,8 @@ export default defineConfig({
       '/devkit/': devkit,
       '/problemas/': problemas,
       '/colaborar/': colaborar,
-      '/pautas': colaborar,
+      '/placas/': [{ text: 'Placas', items: [{ text: 'Todas as placas', link: '/placas/' }, { text: 'Pedidos de teste', link: '/pedidos' }] }, ...placas],
+      '/pedidos': [{ text: 'Placas', items: [{ text: 'Todas as placas', link: '/placas/' }, { text: 'Pedidos de teste', link: '/pedidos' }] }, ...placas],
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/Miaumenu/GAMBIARRA_LAUNCHER_STUDY_ACADEMY' }],
     editLink: {

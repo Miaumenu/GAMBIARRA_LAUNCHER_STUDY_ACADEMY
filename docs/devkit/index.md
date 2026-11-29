@@ -48,4 +48,4 @@ A pesquisa em fontes públicas clonou sem checkout (só a árvore e os arquivos 
 
 ## Para colaborar nesta área
 
-Relatórios sobre o devkit seguem as mesmas [regras](/colaborar/) e vão na pasta da sua placa. Use `pauta: nova` se o tema ainda não estiver nas [pautas](/pautas), e diga no começo qual fork foi usado.
+Relatórios sobre o devkit seguem as mesmas [regras](/colaborar/) e vão na pasta da sua placa. Diga no começo qual fork foi usado.

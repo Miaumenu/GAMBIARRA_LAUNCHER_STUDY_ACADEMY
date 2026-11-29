@@ -32,7 +32,9 @@ Um PR com `.md` fora desse padrão não entra sozinho: fica para revisão até o
 | `fork` | **Qual fork (motor) foi usado**, com versão ou commit: `GambiarraLauncher, commit 3d65ba2`, `AconteseNvidia 0.2.4 (engine-v2)`… |
 | `versao` | Commit ou release usado |
 | `estado` | `estudo`, `funcionou-1-maquina`, `confirmado` ou `nao-funciona` |
-| `pauta` | ID da [pauta](/pautas) (`Q1`, `M3`…) ou `nova` |
+| `fps_real` | Quadros reais por segundo no jogo (mediana), sem frame gen. `-` se não chegou ao jogo |
+| `fps_exibido` | Opcional: fps mostrado com frame gen |
+| `receita` | Opcional: `R-00X` quando o teste reproduz uma [receita](/funciona/) |
 
 ## Fork no começo do relatório
 

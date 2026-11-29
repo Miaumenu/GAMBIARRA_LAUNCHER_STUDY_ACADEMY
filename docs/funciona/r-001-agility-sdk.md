@@ -4,7 +4,7 @@ title: R-001 Agility SDK
 
 # R-001 · Agility SDK habilita Shader Model 6.6 no Windows 10
 
-**Estado:** 🔁 Funcionou em 1 máquina · **Detalhes no estudo:** [Compatibilidade](/estudos/compatibilidade)
+**Confiança:** <EstadoReceita id="R-001" /> · **Detalhes no estudo:** [Compatibilidade](/estudos/compatibilidade)
 
 ## O que resolve
 
@@ -44,6 +44,4 @@ Remova a pasta `target\diag\D3D12\`.
 
 ## Reproduções
 
-| Quem | Hardware | Resultado |
-|---|---|---|
-| (relatório) | Radeon RX 550 | ✅ |
+<Reproducoes id="R-001" />

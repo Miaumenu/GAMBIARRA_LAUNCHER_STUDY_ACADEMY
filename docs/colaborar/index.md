@@ -12,7 +12,8 @@ Este é um repositório aberto, de muitas pessoas com o mesmo objetivo: **rodar 
 |---|---|
 | Saber o que já funciona e repetir no seu PC | [O que funciona](/funciona/) |
 | Saber o que já foi testado e não funciona | [Não funciona](/funciona/nao-funciona) |
-| Escolher em que ajudar | [Pautas](/pautas) |
+| Escolher em que ajudar | [Pedidos de teste](/pedidos) |
+| Ver tudo o que foi testado na sua placa | [Placas](/placas/) |
 | Testar na sua máquina do jeito que todos testam | [Protocolo de testes](/colaborar/protocolo) |
 | Entender os detalhes técnicos | [Estudos](/estudos/visao-geral) |
 

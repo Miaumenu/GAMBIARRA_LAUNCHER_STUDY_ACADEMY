@@ -10,11 +10,11 @@ As GeForce RTX têm em hardware quase tudo o que o título pede (mesh shaders, r
 
 | Geração | Exemplos | Mesh shaders | Tamanho de onda | DLSS | Frame gen | Faixa |
 |---|---|---|---|---|---|---|
-| Pascal e anteriores | GTX 1060, GTX 1080 | ❌ (precisam de [R-003](/funciona/r-003-emulacao-mesh)) | 32 | ❌ | FSR 3 | F0 |
-| Turing RTX | RTX 2060, RTX 2080 | ✅ | 32 | ✅ | FSR 3 | F1 |
-| Ampere | RTX 3060 Ti, RTX 3070 Ti | ✅ | 32 | ✅ | FSR 3 (DLSS FG não) | F1 |
-| Ada | RTX 4060 Ti, RTX 4070 | ✅ | 32 | ✅ | DLSS FG ou FSR 3 | F1–F2 |
-| Blackwell | RTX 50 | ✅ | 32 | ✅ | DLSS FG multiplicado ou FSR 3 | F2 |
+| Pascal e anteriores | GTX 1060, GTX 1080 | <i class="i i-nao"></i> (precisam de [R-003](/funciona/r-003-emulacao-mesh)) | 32 | <i class="i i-nao"></i> | FSR 3 | F0 |
+| Turing RTX | RTX 2060, RTX 2080 | <i class="i i-ok"></i> | 32 | <i class="i i-ok"></i> | FSR 3 | F1 |
+| Ampere | RTX 3060 Ti, RTX 3070 Ti | <i class="i i-ok"></i> | 32 | <i class="i i-ok"></i> | FSR 3 (DLSS FG não) | F1 |
+| Ada | RTX 4060 Ti, RTX 4070 | <i class="i i-ok"></i> | 32 | <i class="i i-ok"></i> | DLSS FG ou FSR 3 | F1–F2 |
+| Blackwell | RTX 50 | <i class="i i-ok"></i> | 32 | <i class="i i-ok"></i> | DLSS FG multiplicado ou FSR 3 | F2 |
 
 <span class="ev t">Terceiros</span> para o que vem do fabricante.
 
@@ -32,19 +32,19 @@ As GeForce RTX têm em hardware quase tudo o que o título pede (mesh shaders, r
 
 ### Ondas de 32 lanes
 
-O console roda ondas de 32 e de 64; as GeForce, só de 32. Dois programas de compute escritos para 64 lanes não são traduzidos e os passes deles somem (N4). É o inverso do problema da RX 550. A saída é o tradutor emular uma onda de 64 com duas de 32. [Fontes públicas](./fontes-publicas) · pauta [❄️ F4](/pautas)
+O console roda ondas de 32 e de 64; as GeForce, só de 32. Dois programas de compute escritos para 64 lanes não são traduzidos e os passes deles somem (N4). É o inverso do problema da RX 550. A saída é o tradutor emular uma onda de 64 com duas de 32. [Fontes públicas](./fontes-publicas)
 
 ### Pipelines e o FSR 4 do console
 
-Em todas as sessões aparecem chamadas aos métodos de criação de pipeline `0x218` e `0x1c8`, sem implementação, e 29 "FSR4 FAILED". O FSR 4 não é esperado em RTX. O caminho é o FSR 3 pelo loader de PC, ou o DLSS do próprio motor de referência. [4.10](/estudos/cache-fsr-abertura) · pautas [❄️ F5](/pautas) e [🌡️ M1](/pautas)
+Em todas as sessões aparecem chamadas aos métodos de criação de pipeline `0x218` e `0x1c8`, sem implementação, e 29 "FSR4 FAILED". O FSR 4 não é esperado em RTX. O caminho é o FSR 3 pelo loader de PC, ou o DLSS do próprio motor de referência. [4.10](/estudos/cache-fsr-abertura)
 
 ### Frame generation
 
-O DLSS Frame Generation só existe da RTX 40 em diante; na RTX 30, o caminho é o FSR 3. O teste da RTX 4060 Ti confirma a regra do estudo: com 7 quadros reais, o frame gen mostra 14, mas a resposta continua a de 7 fps. Frame gen só vale depois de 20–25 fps reais. Pauta [❄️ F1](/pautas)
+O DLSS Frame Generation só existe da RTX 40 em diante; na RTX 30, o caminho é o FSR 3. O teste da RTX 4060 Ti confirma a regra do estudo: com 7 quadros reais, o frame gen mostra 14, mas a resposta continua a de 7 fps. Frame gen só vale depois de 20–25 fps reais.
 
 ### Heap de descritores
 
-O título pede 1.245.184 vistas; os headers públicos do D3D12 fixam 1.000.000 para os tiers 1 e 2. As vistas além do limite leem slot nulo (N5). Pauta [❄️ F3](/pautas)
+O título pede 1.245.184 vistas; os headers públicos do D3D12 fixam 1.000.000 para os tiers 1 e 2. As vistas além do limite leem slot nulo (N5).
 
 ## O que testar primeiro
 

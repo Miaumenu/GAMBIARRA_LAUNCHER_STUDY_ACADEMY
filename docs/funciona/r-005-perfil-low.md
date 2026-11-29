@@ -4,7 +4,7 @@ title: R-005 Perfil low
 
 # R-005 · Perfil low estável em placa de 2 GB
 
-**Estado:** 🔁 Funcionou em 1 máquina · **Detalhes no estudo:** [Onde vai o quadro](/estudos/quadro)
+**Confiança:** <EstadoReceita id="R-005" /> · **Detalhes no estudo:** [Onde vai o quadro](/estudos/quadro)
 
 ## O que resolve
 
@@ -41,6 +41,4 @@ Volte o preset ao padrão e tire `GAMBIARRA_MESH_SCRATCH_MB`.
 
 ## Reproduções
 
-| Quem | Hardware | Resultado |
-|---|---|---|
-| (relatório) | Radeon RX 550 | ✅ |
+<Reproducoes id="R-005" />
