@@ -8,8 +8,10 @@ title: Hardware
 
 | Máquina | GPU | CPU / RAM | Sistema | Motor usado |
 |---|---|---|---|---|
-| Referência AMD | Radeon RX 550, 2 GB (Polaris / GCN 4), driver 31.0.12029.10015 | Ryzen 7 3700X / ~24 GB | Windows 10 19045 | GambiarraLauncher |
+| Referência AMD | Radeon RX 550, 2.027 MiB dedicados (Polaris / GCN 4), driver 31.0.12029.10015 (30/11/2022) | Ryzen 7 3700X / 24.488 MiB | Windows 10 Pro N 22H2, build 19045.6466 | GambiarraLauncher |
 | Referência NVIDIA | RTX 3060 Ti, 8 GB, driver 32.0.16.1088 | i5-12600K / 15,7 GB | Windows 11 Pro 26300 | Motor de referência (AconteseNvidia 0.2.4) |
+
+Auditoria AMD de 29/11/2026: wave lanes 64, shader model máximo 6.5 e mesh shader tier 0. O teste prático confirmou inicialização D3D12 e navegação até os termos, mas não chegou ao primeiro frame de mundo com 500 draws. Os ~30 FPS observados são dos menus e **não** constituem benchmark de gameplay. Consulte o [relatório RX 550](/placas/rx-550).
 
 Detalhes: [Métodos](/estudos/metodos#_2-1-maquina-de-referencia-via-amd) e [Tracker RTX](/estudos/tracker-rtx).
 
