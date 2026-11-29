@@ -47,6 +47,20 @@ Cada fase tem um objetivo verificável. A regra é **incremental**: fazer inicia
 
 **Qualidade de código:** as funções críticas cobertas por teste; sem vazamento de memória; APIs públicas documentadas; compila sem aviso.
 
+### Alvo por métrica
+
+Valores de referência, sempre relativos à [faixa de hardware](/hardware) (uma RX 550 não mira o mesmo que uma RTX 4060 Ti):
+
+| Métrica | Alvo | Tolerância |
+|---|---|---|
+| Quadro mediano | O alvo da faixa (ver [Hardware](/hardware)) | — |
+| Quadro no p99 | Perto do mediano, sem picos | +20% |
+| Tempo de carregamento | Próximo do esperado | +20% |
+| Latência de entrada | Baixa, imperceptível | < 40 ms |
+| RAM e VRAM | Dentro do que a placa tem | +25% |
+
+Medir com ferramentas públicas: capturador de quadros, PresentMon (latência) e os medidores de memória do Windows e da GPU.
+
 ## Extensões futuras (offline)
 
 Ideias para depois do básico funcionar, todas **locais e offline**:
@@ -54,6 +68,17 @@ Ideias para depois do básico funcionar, todas **locais e offline**:
 - **Áudio espacial:** traduzir o caminho de áudio do console para o do Windows.
 - **Saves e conquistas locais:** guardar progresso e conquistas no disco, sem serviço online.
 - **Ferramenta de depuração:** uma tela em tempo real com o monitor de chamadas de API, o visualizador da VTable e o inspetor da memória unificada.
+
+## Procedência e aspectos legais
+
+Este é um estudo de **interoperabilidade e compatibilidade**, no mesmo espírito de projetos como Wine e Proton. As regras do projeto:
+
+- **Só fontes públicas:** headers públicos do Xbox-GDK (MIT), documentação da Microsoft e observação em runtime. Nenhum material de console sob contrato entra no repositório.
+- **Zero bytes do jogo:** só endereços (RVA), hashes e descrições nossas. Nada do executável, dos shaders ou das texturas.
+- **Offline, um jogador:** a rede fica desligada e o perfil é local. Nada de contornar serviço online, DRM ou proteção de multiplayer.
+- **Não distribuir binários do jogo** nem binários modificados.
+
+A engenharia reversa **para interoperabilidade** é reconhecida em algumas leis (nos EUA, a seção 1201(f) do DMCA; na UE, o artigo 6 da Diretiva 2009/24/EC), mas isso **não é aconselhamento jurídico**: cada um responde pelo uso que faz e pela licença do software que possui.
 
 ## Como isto se liga ao resto do projeto
 

@@ -147,7 +147,9 @@ const arquitetura = [
     items: [
       L('Visão geral', '/arquitetura/'),
       L('As quatro camadas', '/arquitetura/camadas'),
+      L('Mapa de DLLs', '/arquitetura/dlls'),
       L('Verificação e validação', '/arquitetura/verificacao'),
+      L('Ambiente e técnicas', '/arquitetura/ambiente'),
       L('Ferramentas, roteiro e riscos', '/arquitetura/roteiro'),
     ],
   },
