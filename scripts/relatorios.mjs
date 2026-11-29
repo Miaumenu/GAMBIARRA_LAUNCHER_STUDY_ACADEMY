@@ -161,7 +161,8 @@ export function montar(hoje = new Date()) {
       ficha,
       relatorios: rs,
       autores,
-      motores: [...new Set(rs.map((r) => r.motor))],
+      // o motor só conta quando houve medição de fps com ele (estudo sem fps não diz qual motor roda na placa)
+      motores: [...new Set(rs.filter((r) => r.fps_real != null).map((r) => r.motor))],
       melhor, confianca,
       tipico: mediana(melhorPorAutor),
       ultimo,
@@ -179,7 +180,7 @@ export function montar(hoje = new Date()) {
   }
   for (const p of placas) {
     if (!p.ficha) pedidos.push({ tipo: 'ficha', prioridade: 2, texto: `${p.nome}: falta a ficha da placa em dados/placas.json`, link: `/placas/${p.slug}`, placas: [p.slug] })
-    if (p.relatorios.length && !p.motores.includes('GambiarraLauncher')) pedidos.push({ tipo: 'motor', prioridade: 1, texto: `${p.nome}: só há testes com o motor de referência; falta rodar o GambiarraLauncher`, link: `/placas/${p.slug}`, placas: [p.slug] })
+    if (p.motores.length && !p.motores.includes('GambiarraLauncher')) pedidos.push({ tipo: 'motor', prioridade: 1, texto: `${p.nome}: só há testes com o motor de referência; falta rodar o GambiarraLauncher`, link: `/placas/${p.slug}`, placas: [p.slug] })
     if (p.melhor && p.confianca === 'um') pedidos.push({ tipo: 'confirmar-placa', prioridade: 1, texto: `${p.nome}: o melhor resultado (${p.melhor.fps_real} fps reais) foi medido por uma pessoa só`, link: `/placas/${p.slug}`, placas: [p.slug] })
     if (!p.relatorios.length && !receitas.some((rc) => rc.relatos.some((x) => x.placa === p.slug))) pedidos.push({ tipo: 'sem-relato', prioridade: 2, texto: `${p.nome}: ninguém testou ainda`, link: `/placas/${p.slug}`, placas: [p.slug] })
     if (p.antigo) pedidos.push({ tipo: 'antigo', prioridade: 2, texto: `${p.nome}: último teste há mais de ${DIAS_ANTIGO} dias`, link: `/placas/${p.slug}`, placas: [p.slug] })

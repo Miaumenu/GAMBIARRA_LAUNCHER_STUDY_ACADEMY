@@ -30,7 +30,7 @@ export default {
         if (!p.relatorios.some((r) => r.autor === login)) auto.push('Enviar o primeiro relatório desta placa.')
         const semTeste = p.receitas.filter((r) => r.vale !== false && !r.relatos.length).map((r) => r.id)
         if (semTeste.length) auto.push(`Reproduzir as receitas que valem para esta placa e ainda não foram testadas nela: ${semTeste.join(', ')}.`)
-        if (p.relatorios.length && !p.motores.includes('GambiarraLauncher')) auto.push('Rodar o GambiarraLauncher: ainda não há medição dele nesta placa.')
+        if (p.motores.length && !p.motores.includes('GambiarraLauncher')) auto.push('Rodar o GambiarraLauncher: ainda não há medição dele nesta placa.')
         if (p.melhor && p.confianca === 'um') auto.push(`Repetir a melhor configuração conhecida (${p.melhor.fps_real} fps reais) para confirmar o número.`)
         return { slug: p.slug, nome: p.nome, plataforma: p.plataforma, ficha: p.ficha, mesma, auto, melhor: p.melhor ? { fps: p.melhor.fps_real, motor: p.melhor.motor } : null }
       })
