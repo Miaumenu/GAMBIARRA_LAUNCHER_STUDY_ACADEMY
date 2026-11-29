@@ -5,7 +5,7 @@ title: Início
 hero:
   name: GambiarraLauncher
   text: Estudos abertos rumo a 30 fps em todo PC
-  tagline: Uma camada de compatibilidade que roda um título de Xbox Series no Windows. Aqui ficam o que já funciona, como reproduzir e os estudos em andamento, feitos por pessoas com hardwares diferentes.
+  tagline: Rodar um título de Xbox Series no Windows, em qualquer placa. Abaixo, o ponto exato em que cada placa está, medido pelos colaboradores.
   actions:
     - theme: brand
       text: Ver o que funciona
