@@ -10,8 +10,15 @@ está aqui — só endereços, hashes, contagens e descrições nossas.
 - Executável: `game_scarlett_master.exe` v1.0.2.1 (base `0x140000000`).
 - **587** imports no executável; **962** na pasta completa; mais a carga
   dinâmica oculta de `xgameruntime.dll`.
-- `.pdata`/SEH: **299.257** entradas nativas. TLS slot 0 (`gs:[0x58]`)
-  redirecionado em **53.246** ocorrências; `.CRT$XLAV`.
+- `.pdata`/SEH: **299.257** entradas nativas. `.CRT$XLAV`.
+- **TLS slot 0 (`gs:[0x58]`):** o jogo acessa `TEB->ThreadLocalStoragePointer[0]`
+  direto em **17.845 pontos** (8.216 funções), sem nunca ler `_tls_index`. A
+  solução final (ADR 0006) **não toca nenhuma instrução do jogo**: o próprio
+  `.exe` do RKP é um iniciador mínimo cuja seção `.tls` reserva 64 KiB no slot 0
+  que o Windows atribui a ele; um callback copia o modelo `.tls` do jogo (5.248
+  bytes) para esse slot a cada thread nova. (Uma primeira tentativa, reescrever
+  as 53.246 ocorrências por *thunks*, foi **abandonada** por violar a regra de
+  integridade — ver [Auditorias](/nativo/auditorias).)
 - DLLs próprias do título: `libHttpClient.GDK.dll`, `Bink2Scarlett.dll`,
   `XboxBvhBuilder.dll`, `amd_fidelityfx_loader_xbox.dll` (+ tardias).
 - **Confirmado por PE (`dumpbin`, 29/11):** x64, Windows GUI, *large-address-aware*;
@@ -187,3 +194,118 @@ ponteiro dentro de C (271 chamadores entregam o retorno a
 | **1e** | D3D12.X registrador: 3 exports + 16 tipos COM no layout novo |
 | **2** | Primeiro quadro: `ID3D12Device`, janela, swapchain, `ClearRTV` |
 | **3** | Recursos nativos na VRAM, 3 remendos, **primeira imagem real** ("SELETOR DE CONTA") |
+
+## 9. Resultados medidos — os dois números mais fortes
+
+Estas medições vêm de aplicar as correções do motor nativo **dentro da camada
+de emulação ainda ligada** (antes de ela ser substituída por completo) — ou
+seja, já provam o ganho real do raciocínio nativo, com dado de verdade.
+
+- **Reidratação de BVH (ray tracing): 5,5–7,4× menos tempo de comandos na GPU.**
+  A causa raiz medida: **66,8% de todas as reidratações eram repetições** de
+  quadros anteriores (picos de até 99,6–100%) — a camada nunca copiava de volta
+  a árvore já desempacotada, então os shaders de reidratação rodavam de novo
+  sobre dado que já estava pronto, com laços chegando a 119 ms num único
+  disparo. Parar essa repetição sozinha (sem reescrever nenhum shader) derrubou
+  o tempo de comando na placa de **201–272 ms/quadro para 35–37 ms/quadro**.
+- **Juntar listas de comando: 6,5× menos listas por quadro.** De 217–239 para
+  **33–36** listas/quadro; `listas vivas no host` caiu de 1.465 para 333–341;
+  a ocupação útil do relógio da placa subiu de 16–23% para **46–67%**. Um bug
+  encontrado e corrigido no processo: `OMSetBlendFactor(NULL)` no D3D12 real
+  — a especificação oficial da Microsoft define `NULL` como `{0,0,0,0}` no
+  D3D12 (era `{1,1,1,1}` no D3D11; o driver da NVIDIA desreferencia sem checar).
+
+## 10. O executável por dentro (threads, pools, config)
+
+- **15 threads de trabalho fixas** no boot, independente do número de núcleos:
+  8 de prioridade mais alta, 5 de prioridade alta, 1 crítica, 1 de prioridade
+  mínima. A thread de render cria **5 threads "Subrender"** (6 gravadores em
+  paralelo no total). **Só 1 thread** envia comandos à GPU.
+- O console alvo das medições (Series S) tem **14 processadores lógicos em
+  2 grupos** (0–7 e 8–13); pool físico principal de **3,88 GiB**; a versão
+  Series X usa **6,09 GiB**.
+- Configuração do jogo (`gameconfig`) é lida por **hash Jenkins "um de cada
+  vez"** (semente 0, sem mistura final, nomes normalizados para minúsculas) —
+  **1.324 consultas** identificadas por nome batido (`Vehicles`, `Peds`,
+  `fragInstGta`, `phInstGta`, entre outros).
+- Constantes de pool de memória por console: Series S `0xF8900000`
+  (3,88 GiB); Series X `0x185C00000` (6,09 GiB).
+
+## 11. As duas camadas de "lista de comando" (correção importante)
+
+Uma análise inicial do Ghidra havia **confundido os slots** e inflado a
+contagem de métodos D3D12.X. A análise completa corrigiu: existem **duas**
+classes de lista entre o jogo e a GPU real —
+
+- **Camada A (do próprio jogo):** vtable **estática** de 96 slots, `0x00..0x2f0`.
+- **Camada B (a lista real do D3D12.X):** vtable **dinâmica**, com os métodos
+  exclusivos acima de `0x2f0` (`DispatchMesh` em `0x408`, `BarrierGroups` em
+  `0x490`, etc. — ver a tabela na seção 2).
+
+Achado adicional: fechar uma lista (RVA `0x4da9e70`) **zera todo o estado de
+ligação do contexto** (heaps, caches, sub-alocador) e leva junto a fila de
+eventos de sincronia — por isso **juntar listas exige repor esse estado**
+manualmente, não é só concatenar comandos.
+
+## 12. Tipos de memória declarados pelo jogo
+
+O jogo **declara** o papel de cada alocação nos bits de proteção do
+`XMemVirtualAlloc` — hoje só o bit de "escrita combinada" (`0x400`) é usado
+pela camada de emulação. Medido (Series S): o pool **Game Virtual**
+(`0x22004`/`0x183`, 1.162 MiB) responde por **100% dos acertos** de
+`IASetVertexBuffers`/`IASetIndexBuffer` (é geometria de verdade); o pool
+**Game Physical** (`0x2404`/`0x283`, 1.277 MiB) tem **zero** acertos de
+entrada de vértice. Consequência medida: **3,7–6 GB de cópias** ficam
+duplicadas em memória "compartilhada", e a placa fica 88–100% ocupada
+gastando só 50–76 W de um limite de 180 W — ocupada **esperando dado**, não
+processando.
+
+## 13. Shaders wave64 — a causa exata e o caminho de correção
+
+Os **27 compute shaders** recusados pela NVIDIA (mais os 3 do FSR)
+compartilham **uma única causa**: leitura/escrita em memória compartilhada
+(LDS) **dentro de um ramo por lane**, numa wave de 64 do console que vira
+2 metades de 32 na NVIDIA. Para **21 dos 27** (grupos de uma wave só) já existe
+uma forma exata no tradutor, mas é insegura hoje porque pode pôr barreiras
+dentro de laços (até 640 de 738 barreiras medidas estavam dentro de laços).
+Caminho de correção: um **verificador de barreiras** que prova, antes de
+emitir, que as duas metades sempre tomam a mesma decisão em cada desvio. Os
+6 shaders restantes (de várias waves, 128–1024 threads) precisam de uma
+técnica adicional ("waves fantasmas"). A causa do pré-filtro de transmissão
+de pele/olhos/roupa (cor errada) ainda **não foi confirmada** (3 hipóteses
+testáveis, nenhuma provada).
+
+## 14. BCPack — conclusão confirmada
+
+**Não existe decodificador de BCPack por software** no executável nem nas
+DLLs do título — a descompressão BC1–BC7 é **delegada 100% ao hardware** de
+DirectStorage do console. O código tem um caminho que preencheria um modo
+BCPack a partir de um bloco chamado `"RDS5"`, mas **nenhum arquivo** desta
+cópia do jogo contém esse bloco: todos os **1.356 de 1.357** dicionários de
+texturas usam **zlib puro**. Decisão sobre como tratar BCPack (se aparecer
+em outro build): **pendente**.
+
+## 15. Bugs de ABI corrigidos no caminho (D3D12.X)
+
+A convenção de chamada do D3D12.X do Xbox GDK **difere da normal** em vários
+pontos (muitos métodos usam `sret`, retorno por ponteiro, com `RCX`/`RDX`
+trocados em relação ao D3D12 comum do PC). Bugs encontrados e corrigidos ao
+longo das fatias 1–2: slot errado em `CreateCommandListX` (causava `int3`);
+`GetResourceAllocationInfo` com argumentos trocados corrompendo a vtable;
+`CreatePagePoolX` nunca gravando sua saída; `Resource::GetDesc` com `RCX`/`RDX`
+invertidos **sobrescrevendo o próprio objeto** (achado com registradores de
+depuração de hardware, DR0–DR3). `D3D12XboxCreateDevice` hoje devolve `S_OK`
+mesmo que a criação real do dispositivo no PC falhe — listado como correção
+pendente.
+
+## 16. Comparação com outro fork (Leonida/mandy, GPL-3.0, só leitura)
+
+Comparação de **só leitura** (nunca portado — ver [ADR 0003](/nativo/decisoes))
+com outro projeto de compatibilidade, para aprender com as prioridades dele:
+(1) copiar dado **no lugar certo do próprio jogo** sem esperar cópias
+pendentes resolve boa parte de uma espera de ~90 ms/quadro medida lá; (2)
+atualizar só as páginas de memória que **realmente mudaram** (um mapa de bits)
+em vez de varrer tudo; (3) a forma "pareada" de tratar wave64 (cada thread da
+GPU processa as 2 metades do console ao mesmo tempo, numa wave de 32 só,
+sem troca entre elas) — **o próprio fork de origem não usa essa técnica na
+água**, por dar imagem errada lá.

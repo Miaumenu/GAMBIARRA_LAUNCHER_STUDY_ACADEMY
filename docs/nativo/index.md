@@ -28,6 +28,19 @@ texto **"SELETOR DE CONTA (Y)"** — sem a sobrecarga da emulação de hardware.
 | Listas e barreiras | ~210–303 listas/quadro, `UAVBarrier(NULL)` globais, ~30 envios síncronos | Agrupadas no envio, `BarrierGroups` reais, zero envios síncronos |
 | Shaders | Tradutor com proteções de emulação de 64 faixas | `crates/shaders` **100% do zero** (decodificador RDNA2 + RI próprios) |
 
+## Resultados já medidos
+
+Mesmo antes da troca completa, as correções do raciocínio nativo, aplicadas
+dentro da camada de emulação, já deram dois ganhos dramáticos e medidos:
+
+- **5,5–7,4× menos tempo de comando de GPU** só por parar a repetição
+  desnecessária de reidratação de ray tracing (de 201–272 ms/quadro para
+  35–37 ms/quadro).
+- **6,5× menos listas de comando por quadro** (de ~220 para ~34) ao juntá-las
+  corretamente, com a ocupação útil da placa subindo de 16–23% para 46–67%.
+
+Detalhe completo em [Tudo que foi mapeado](/nativo/mapeado#9-resultados-medidos-os-dois-números-mais-fortes).
+
 ## Como funciona (em fatias verificáveis)
 
 Cada fatia tem um **portão offline** (validado sem abrir o jogo, com `cargo
@@ -47,7 +60,16 @@ test` e um executável sintético) e um **critério objetivo de "pronta quando"*
 Só existem **três** pontos onde o código do jogo assume a memória única do
 console. Cada remendo confere o **SHA-256 de todas as funções envolvidas antes
 de tocar em qualquer byte**; se divergir, não grava nada, registra o RVA e os
-hashes e encerra limpo. Detalhe em [Tudo que foi mapeado](/nativo/mapeado).
+hashes e encerra limpo. Detalhe em [Tudo que foi mapeado](/nativo/mapeado) e o
+porquê de cada escolha em [Decisões de arquitetura](/nativo/decisoes).
+
+## Como o projeto se corrige
+
+A regra mais importante do projeto — **tudo escrito do zero**, nada portado
+de outro código — nasceu de um erro encontrado e corrigido, e o processo se
+repetiu outras vezes. Ver [Auditorias e correções](/nativo/auditorias) para a
+história completa (inclui um achado sério que voltou a aparecer e foi
+corrigido de novo).
 
 ## Estado atual
 

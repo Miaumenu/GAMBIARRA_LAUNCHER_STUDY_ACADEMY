@@ -106,6 +106,8 @@ const nativo = [
     items: [
       { text: 'Painel do Native', link: '/nativo/' },
       { text: 'Tudo que foi mapeado', link: '/nativo/mapeado' },
+      { text: 'Decisões de arquitetura', link: '/nativo/decisoes' },
+      { text: 'Auditorias e correções', link: '/nativo/auditorias' },
       { text: 'O que falta mapear', link: '/nativo/a-mapear' },
       { text: 'Diário da sessão', link: '/nativo/diario-sessao' },
     ],

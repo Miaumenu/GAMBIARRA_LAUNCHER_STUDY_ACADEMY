@@ -85,5 +85,22 @@ O plano acima mira uma RTX 5060 Ti 16 GB. Na RX 550, re-mapear o **alvo** (não 
 | Shaders | RDNA2 → NVIDIA (DXIL wave32) | RDNA2 → **GCN4** (Polaris) |
 | Ampliação | DLSS | **FSR** |
 | Ray tracing | DXR em RT Cores | **software/compute** ou fora |
+
+## 8. Decisões pendentes (do dono do projeto)
+
+- **BCPack:** confirmado que não há decodificador por software no jogo — a
+  descompressão é 100% do hardware do console, e nenhum arquivo desta cópia usa
+  o bloco que ativaria esse caminho (todos os dicionários de textura são zlib
+  puro). Falta decidir **se/como** tratar BCPack caso apareça em outro build.
+  **[decisão]**
+- **Pré-filtro de transmissão** (pele/olhos/roupa, cor errada): 3 hipóteses
+  testáveis levantadas, nenhuma confirmada ainda. **[jogo]**
+- **`D3D12XboxCreateDevice` sempre devolve `S_OK`:** mesmo quando a criação
+  real do dispositivo no PC falha — precisa propagar o erro de verdade.
+  **[projeto]**
+
+Ver também [Decisões de arquitetura](/nativo/decisoes) (as 12 ADRs) e
+[Auditorias e correções](/nativo/auditorias) (o processo que garante a regra
+"tudo do zero").
 | VRAM | < 85% de 16 GB | **2 GB** — só menus/cela; cidade não cabe |
 | Mesh shaders | — | **sem** no hardware — poda/compute |
