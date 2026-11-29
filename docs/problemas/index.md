@@ -7,9 +7,12 @@ title: Problemas comuns
 
 Os problemas que já apareceram nos testes, com o sinal que ajuda a reconhecê-los e o que fazer. Comece pelo sintoma que você está vendo.
 
-## Tela preta
-
-O mais comum, com várias causas diferentes. Tem página própria: **[Tela preta](./tela-preta)**.
+<div class="cartoes-prob">
+  <a class="cprob" href="./tela-preta"><i class="i i-tela-preta"></i><h3>Tela preta</h3><p>O mais comum. Oito causas diferentes, cada uma com o seu sinal no log.</p></a>
+  <a class="cprob" href="./tela-cinza"><i class="i i-monitor"></i><h3>Tela cinza</h3><p>Imagem apagada, sem contraste ou parada. Ainda sem caso medido: veja o que coletar.</p></a>
+  <a class="cprob" href="./shaders"><i class="i i-camadas"></i><h3>Shaders</h3><p>Shaders que não traduzem, mesh shaders, ondas de 64 e cache de pipelines.</p></a>
+  <a class="cprob" href="./crash"><i class="i i-alerta"></i><h3>Crash</h3><p>O jogo fechando sozinho: códigos, endereços e a causa de cada um.</p></a>
+</div>
 
 ## Outros problemas
 

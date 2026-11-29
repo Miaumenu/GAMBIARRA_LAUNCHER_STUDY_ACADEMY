@@ -85,6 +85,9 @@ const problemas = [
     items: [
       { text: 'Todos os problemas', link: '/problemas/' },
       { text: 'Tela preta', link: '/problemas/tela-preta' },
+      { text: 'Tela cinza', link: '/problemas/tela-cinza' },
+      { text: 'Shaders', link: '/problemas/shaders' },
+      { text: 'Crash', link: '/problemas/crash' },
     ],
   },
 ]
