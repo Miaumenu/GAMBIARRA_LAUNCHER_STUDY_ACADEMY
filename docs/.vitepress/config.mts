@@ -151,6 +151,8 @@ const arquitetura = [
       L('Verificação e validação', '/arquitetura/verificacao'),
       L('Ambiente e técnicas', '/arquitetura/ambiente'),
       L('Ferramentas, roteiro e riscos', '/arquitetura/roteiro'),
+      L('Aprofundamento', '/arquitetura/aprofundamento'),
+      L('Correções do estudo', '/arquitetura/correcoes'),
     ],
   },
   {

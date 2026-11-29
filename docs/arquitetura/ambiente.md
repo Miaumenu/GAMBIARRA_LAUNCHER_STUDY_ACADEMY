@@ -23,6 +23,10 @@ A maioria das funções não precisa de mudança. Em vez de reescrever cada uma,
 
 Assim o custo é zero e o código fica pequeno: só as funções interceptadas têm corpo.
 
+::: warning Não vale para o xgameruntime deste jogo
+Os nomes acima são só ilustração da técnica. O jogo não importa `xgameruntime.dll` nem procura `XUserGetId` por nome: tudo passa por `QueryApiImpl` ([Camada 1](/arquitetura/camadas#camada-1-identidade-runtime)). *Forwarding* serve para DLLs que o jogo importa de verdade.
+:::
+
 ### Gancho em linha (inline hooking)
 
 Para funções **internas** do executável (ou métodos virtuais), um gancho troca as primeiras instruções por um desvio para o nosso código. A biblioteca [MinHook](https://github.com/TsudaKageyu/minhook) faz isso:
@@ -43,13 +47,13 @@ void HookDrawInstanced(ID3D12GraphicsCommandList* lista,
 void Instalar(ID3D12GraphicsCommandList* lista) {
     MH_Initialize();
     void** vtable = *reinterpret_cast<void***>(lista);  // VTable do objeto
-    void* alvo = vtable[/* slot do DrawInstanced */];
+    void* alvo = vtable[12];  // DrawInstanced: slot 12 (0x60), igual no console e no PC
     MH_CreateHook(alvo, &HookDrawInstanced, reinterpret_cast<void**>(&pReal));
     MH_EnableHook(alvo);
 }
 ```
 
-O slot certo sai do [mapeamento da VTable](/nativo/arquitetura/superficie); confira sempre no disassembly antes de instalar o gancho.
+O slot certo sai do [mapeamento da VTable](/nativo/arquitetura/superficie); confira sempre no disassembly antes de instalar o gancho. `DrawInstanced` está antes do deslocamento; a partir de `ExecuteIndirect` (`0x1d8` no PC, `0x1e8` no console) o slot muda. E o gancho em linha altera o código **do driver** compartilhado por todas as listas: prefira trocar o ponteiro na vtable do seu próprio invólucro.
 
 ## Montar o projeto
 

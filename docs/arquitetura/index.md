@@ -29,8 +29,8 @@ A camada finge, para o jogo, um espaço único e contíguo, usando um heap de up
 
 | O jogo (Xbox Series) | O PC (Windows) | Quem resolve |
 |---|---|---|
-| Identidade do usuário via `XUserLocalId` de 32 bytes | Sem usuário Xbox | [Camada 1: Proxy DLL](/arquitetura/camadas#camada-1-proxy-dll) |
-| VTable do D3D12 com slots deslocados (+4 e +2) | VTable padrão do D3D12 | [Camada 2: VTable](/arquitetura/camadas#camada-2-correcao-de-vtable) |
+| Um usuário conectado, pedido ao runtime por `QueryApiImpl` (`XUserLocalId` de 8 bytes) | Sem usuário Xbox | [Camada 1: Identidade](/arquitetura/camadas#camada-1-identidade-runtime) |
+| VTables do D3D12.X com +2 slots (aparelho e fila a partir de `0x70`, lista a partir de `0x1d8`) | VTable padrão do D3D12 | [Camada 2: VTable](/arquitetura/camadas#camada-2-correcao-de-vtable) |
 | Memória única CPU e GPU, contígua | Memória separada | [Camada 3: Memória](/arquitetura/camadas#camada-3-memoria-unificada) |
 | Entrada por GameInput, validada por usuário | Teclado, mouse, controle | [Camada 4: Entrada](/arquitetura/camadas#camada-4-traducao-de-entrada) |
 
@@ -39,9 +39,9 @@ A camada finge, para o jogo, um espaço único e contíguo, usando um heap de up
 Resumo do que o mapeamento já provou; o detalhe completo está em [Arquitetura e mapeamento](/nativo/mapeado).
 
 <div class="cartoes-prob">
-  <a class="cprob" href="../nativo/arquitetura/superficie"><i class="i i-camadas"></i><h3>Deslocamento de VTable</h3><p>A lista de comando do D3D12.X ganha +4 slots a partir de 0x100 e +2 em ExecuteIndirect. Chamar pelo slot do PC aponta para a função errada e trava.</p></a>
-  <a class="cprob" href="../nativo/arquitetura/memoria"><i class="i i-cpu"></i><h3>Memória única e contígua</h3><p>As áreas C, D e E são um buffer único; a janela da CPU é 0x9e1dac0 e a da GPU 0x9e1dad0. Pools 3 e 4 separam streaming de recursos físicos.</p></a>
-  <a class="cprob" href="../nativo/arquitetura/identidade"><i class="i i-cadeado"></i><h3>Porta de usuário</h3><p>Sem um ID de dispositivo associado ao usuário, a UI não aceita entrada mesmo detectando os botões. É a primeira porta a abrir.</p></a>
+  <a class="cprob" href="../nativo/arquitetura/superficie"><i class="i i-camadas"></i><h3>Deslocamento de VTable</h3><p>Aparelho e fila ganham +2 slots a partir de 0x70; a lista, +2 a partir de 0x1d8 (ExecuteIndirect). Chamar pelo slot do PC aponta para a função errada e trava.</p></a>
+  <a class="cprob" href="../nativo/arquitetura/memoria"><i class="i i-cpu"></i><h3>Memória única e contígua</h3><p>A área C (~27 MiB) é reescrita todo quadro e lida pela GPU no mesmo endereço. A janela da CPU é 0x9e1dad0 e a reserva da placa 0x9e1dac0. O Pool 4 guarda alvos só-GPU com apelido.</p></a>
+  <a class="cprob" href="../nativo/arquitetura/identidade"><i class="i i-cadeado"></i><h3>Porta de usuário</h3><p>O jogo só sai da tela inicial com um usuário conectado. O runtime responde por QueryApiImpl como um console offline com um usuário local.</p></a>
   <a class="cprob" href="../nativo/arquitetura/shaders"><i class="i i-ferramenta"></i><h3>Mesh shaders nos slots de compute</h3><p>Os mesh shaders usam os slots de root de compute (0x108..0x168). Confundir com operações de compute comuns causa falha silenciosa.</p></a>
 </div>
 
@@ -68,5 +68,7 @@ Resumo do que o mapeamento já provou; o detalhe completo está em [Arquitetura 
   <a class="cprob" href="./dlls"><i class="i i-lista"></i><h3>Mapa de DLLs</h3><p>Quais DLLs do sistema interceptar, por camada e por prioridade, e a estratégia de cada uma.</p></a>
   <a class="cprob" href="./verificacao"><i class="i i-escudo"></i><h3>Verificação e validação</h3><p>Conferir o hash antes de aplicar, inspecionar a memória e validar o render com RenderDoc e o debug layer do D3D12.</p></a>
   <a class="cprob" href="./ambiente"><i class="i i-codigo"></i><h3>Ambiente e técnicas</h3><p>As técnicas (wrapping, forwarding, inline hooking) e como montar o projeto no Visual Studio e no CMake.</p></a>
-  <a class="cprob" href="./roteiro"><i class="i i-checklist"></i><h3>Ferramentas, roteiro e riscos</h3><p>As ferramentas, o roteiro por fases, os riscos, as métricas e a nota de procedência.</p></a>
+  <a class="cprob" href="./roteiro"><i class="i i-checklist"></i><h3>Ferramentas, roteiro e riscos</h3><p>As ferramentas, o roteiro por fases com checklist, os riscos, as métricas e a nota de procedência.</p></a>
+  <a class="cprob" href="./aprofundamento"><i class="i i-busca"></i><h3>Aprofundamento</h3><p>Três estudos para ir além: mapear APIs por fontes públicas, memória unificada e aliasing, e achar deltas de VTable automaticamente.</p></a>
+  <a class="cprob" href="./correcoes"><i class="i i-alerta"></i><h3>Correções do estudo</h3><p>O que os documentos de origem afirmavam errado (ID de 32 bytes, +4 slots, janelas trocadas, DLLs que não existem) e onde está a prova.</p></a>
 </div>
