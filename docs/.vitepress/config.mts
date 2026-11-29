@@ -140,6 +140,27 @@ const pesquisa = [
   },
 ]
 
+// Camada de tradução: estudo de arquitetura da emulação
+const arquitetura = [
+  {
+    text: 'Camada de tradução',
+    items: [
+      L('Visão geral', '/arquitetura/'),
+      L('As quatro camadas', '/arquitetura/camadas'),
+      L('Verificação e validação', '/arquitetura/verificacao'),
+      L('Ferramentas, roteiro e riscos', '/arquitetura/roteiro'),
+    ],
+  },
+  {
+    text: 'Ver também',
+    collapsed: false,
+    items: [
+      L('Arquitetura e mapeamento', '/nativo/mapeado'),
+      L('Native: portar, não emular', '/nativo/'),
+    ],
+  },
+]
+
 // Comunidade: colaborar, pedidos e referência
 const comunidade = [
   { text: 'Comunidade', items: [L('Visão da área', '/comunidade/')] },
@@ -208,6 +229,7 @@ export default defineConfig({
         activeMatch: '/(pesquisa|estudos|devkit)/',
         items: [
           { text: 'Emulação: estudos', link: '/estudos/visao-geral' },
+          { text: 'Camada de tradução', link: '/arquitetura/' },
           { text: 'Devkit: Xbox GDK', link: '/devkit/' },
           { text: 'Motor de referência', link: '/estudos/motor-referencia' },
           { text: 'Hipóteses e conclusão', link: '/estudos/hipoteses' },
@@ -231,6 +253,7 @@ export default defineConfig({
       '/problemas/': resolver,
       '/nativo/': nativo,
       '/pesquisa/': pesquisa,
+      '/arquitetura/': arquitetura,
       '/estudos/': pesquisa,
       '/devkit/': pesquisa,
       '/comunidade/': comunidade,

@@ -27,6 +27,7 @@ Um PR com `.md` fora desse padrão não entra sozinho: fica para revisão até o
 | `data`, `hora` | Quando o teste foi feito |
 | `nome` | O mesmo nome curto do arquivo |
 | `autor` | Seu login do GitHub |
+| `tipo` | Opcional: `teste`, `diagnostico`, `solucao`, `engenharia-reversa` ou `levantamento` (muda quais seções do relatório importam) |
 | `plataforma` | `amd`, `nvidia`, `intel` ou `mac` (igual à pasta) |
 | `hardware` | GPU e VRAM, CPU, RAM, Windows, driver |
 | `fork` | **Qual fork (motor) foi usado**, com versão ou commit: `GambiarraLauncher, commit 3d65ba2`, `AconteseNvidia 0.2.4 (engine-v2)`… |
@@ -35,6 +36,24 @@ Um PR com `.md` fora desse padrão não entra sozinho: fica para revisão até o
 | `fps_real` | Quadros reais por segundo no jogo (mediana), sem frame gen. `-` se não chegou ao jogo |
 | `fps_exibido` | Opcional: fps mostrado com frame gen |
 | `receita` | Opcional: `R-00X` quando o teste reproduz uma [receita](/funciona/) |
+
+## As seções do relatório: mostre como chegou
+
+O [modelo](#modelo-para-copiar) traz seções fixas, na ordem, para o relatório mostrar **como você chegou à solução**, não só o resultado:
+
+| Seção | O que responde |
+|---|---|
+| **Resumo** | Três linhas: problema, o que fez, resultado |
+| **Contexto** | Ambiente, de onde partiu e a pergunta |
+| **Hipóteses** | O que achou que era e como provaria o contrário |
+| **Método** | Passo a passo na ordem feita, com comandos; tabela "linha do tempo de tentativas" (opcional) |
+| **Dados** | Antes e depois, com anexos (log, CSV, captura) |
+| **Análise** | O que os dados mostram, **o que tentou e não funcionou**, e os limites |
+| **Solução** | O que aplicar, como reproduzir, como desfazer |
+| **Como isto ajuda outros** | Quem ganha, o que dá para repetir, o que muda no projeto |
+| **Próximos passos** | O que ficou em aberto |
+
+Registrar o que **não** funcionou é tão útil quanto o que funcionou: evita que outra pessoa repita o mesmo caminho.
 
 ## Fork no começo do relatório
 

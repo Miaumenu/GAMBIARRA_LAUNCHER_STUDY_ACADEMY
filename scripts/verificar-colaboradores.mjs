@@ -67,6 +67,7 @@ async function colaboradoresDoGitHub() {
 // para organizar o site, quais ainda não estão em colaboradores/incorporados.md.
 const CAMPOS = ['data', 'hora', 'nome', 'autor', 'plataforma', 'fork', 'hardware', 'versao', 'estado', 'fps_real'];
 const ESTADOS = ['estudo', 'funcionou-1-maquina', 'confirmado', 'nao-funciona'];
+const TIPOS = ['teste', 'diagnostico', 'solucao', 'engenharia-reversa', 'levantamento'];
 const incorporados = existsSync(join(PASTA, 'incorporados.md')) ? readFileSync(join(PASTA, 'incorporados.md'), 'utf-8') : '';
 const novos = [];
 const fichas = existsSync(join('dados', 'placas.json')) ? JSON.parse(readFileSync(join('dados', 'placas.json'), 'utf-8')) : {};
@@ -97,6 +98,7 @@ for (const { p, login, dir } of pessoais) {
       if (campos.fps_real && campos.fps_real !== '-' && !Number.isFinite(Number(campos.fps_real.replace(',', '.')))) avisos.push(`${rel}: fps_real "${campos.fps_real}" não é número nem "-"`);
       const placaRel = rel.split('/')[2]; if (!fichas[placaRel]) semFicha.add(placaRel);
       if (campos.estado && !ESTADOS.includes(campos.estado)) avisos.push(`${rel}: estado "${campos.estado}" não é um de ${ESTADOS.join(', ')}`);
+      if (campos.tipo && !TIPOS.includes(campos.tipo)) avisos.push(`${rel}: tipo "${campos.tipo}" não é um de ${TIPOS.join(', ')}`);
       if (campos.plataforma && campos.plataforma !== p) avisos.push(`${rel}: plataforma "${campos.plataforma}" diferente da pasta ${p}`);
       if (campos.autor && minusc(campos.autor) !== minusc(login)) avisos.push(`${rel}: autor "${campos.autor}" diferente da pasta ${login}`);
       const curto = base.slice(16, -3);
