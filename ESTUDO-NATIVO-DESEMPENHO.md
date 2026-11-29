@@ -76,7 +76,7 @@ No console há uma memória só. A emulação imita isso **copiando**: a memóri
 
 | Alavanca | Onde | Interruptor | Estado |
 |---|---|---|---|
-| Heap aberto sobre a memória do jogo (a GPU lê os bytes do jogo, sem cópia) | `crates/gambiarra-gpu/src/inplace.rs` | `GAMBIARRA_INPLACE_PROBE=1` (sonda + censo aos 30 e 150 s); `=2` também abre um trecho da memória do jogo por um instante | **Código.** Só sonda e censo; ainda não serve *draws* |
+| Heap aberto sobre a memória do jogo (a GPU lê os bytes do jogo, sem cópia) | `crates/gambiarra-gpu/src/inplace.rs` | `GAMBIARRA_INPLACE=1` (janelas de memória privada inteira) e `=2` (também os buffers do jogo, menos os grandes na VRAM); `GAMBIARRA_INPLACE_MB` (padrão 4096) limita quanto. À parte, `GAMBIARRA_INPLACE_PROBE=1` faz sonda e censo aos 30 e 150 s | **Código.** Já serve *draws*; desligado por padrão e sem medição no GambiarraLauncher (ver `ESTUDO-TIRAR-EMULACAO.md`, Alvo A) |
 | Classificação da memória pela intenção do jogo | `crates/gambiarra-gpu/src/memclass.rs` | — | **Código.** "Measurement only: nothing here changes where memory is placed" |
 | Janelas de 1 MiB em vez da grade de 4 MiB (H6) | `crates/gambiarra-gpu/src/shadow.rs` | `GAMBIARRA_WINDOW_KB=1024` (potência de 2, mínimo 64) | Código; medido só na RTX (S5) |
 | Janelas na VRAM visível à CPU (ReBAR) | `shadow.rs` | `GAMBIARRA_WINDOWS_BAR_MB` | Medido: recusado na RX 550 (`supported=false`) |
@@ -89,7 +89,7 @@ No console há uma memória só. A emulação imita isso **copiando**: a memóri
 ### 2.3 O que falta (em ordem)
 
 1. **Usar o `memclass` para decidir, não só para medir.** Pool `0x2404` (write-combined, 1.277 MB): a CPU escreve e nunca lê, então pode morar na placa sem cópia de volta. Hoje ele é medido e copiado do mesmo jeito que o resto.
-2. **Ligar o heap sobre a memória do jogo às janelas só-leitura** (H14). São ~1,9 GB que hoje têm espelho e cópia. Há dois bloqueios conhecidos (seção 5.3).
+2. **Medir e estender o heap sobre a memória do jogo** (`GAMBIARRA_INPLACE`, H14). Hoje cobre memória privada; as janelas só-leitura das views (~1,9 GB com espelho e cópia) esbarram em dois bloqueios conhecidos (seção 5.3).
 3. **Fechar H17:** memória que a GPU *poderia* escrever é tratada como escrita inteira, e a CPU espera a placa ou procura escritas que não aconteceram. Ver se `shadow.rs` (`Shadow::gpu_writes`) tem esse falso alarme.
 4. **Levar as ideias da via "Native" para o motor.** A seção Native do site descreve outro motor (`crates/shaders`, iniciador RKP). Equivalentes:
 
@@ -220,7 +220,7 @@ Medido em `inplace.rs`:
 - `OpenExistingHeapFromFileMapping` **recusa seções `SEC_RESERVE`**, e é assim que o `xmem` cria o *page pool* do jogo hoje. Só aceita `SEC_COMMIT`.
 - Restrições do heap: buffer com `ALLOW_CROSS_ADAPTER`; textura só *row-major* com 1 nível. Na prática, só **buffers**.
 
-Caminho: (a) censo (`GAMBIARRA_INPLACE_PROBE=1`) para saber quantos MB são só-leitura **e** de alocação inteira ou seção `SEC_COMMIT`; (b) estudar criar essas regiões como `SEC_COMMIT` no `xmem`; (c) só então ligar para *draws*.
+Caminho: (a) medir `GAMBIARRA_INPLACE=1` e `=2`, que já servem a memória privada; (b) censo (`GAMBIARRA_INPLACE_PROBE=1`) para saber quantos MB das views são só-leitura e poderiam virar seção `SEC_COMMIT`; (c) estudar criar essas regiões como `SEC_COMMIT` no `xmem`.
 
 ### 5.4 Alvos de render de tamanho fixo
 
@@ -261,7 +261,7 @@ Ordem: do maior ganho esperado e menor risco para o menor. Cada teste muda **uma
 
 | ID | Hipótese | Interruptor | Passa se | Desfazer | Placa |
 |---|---|---|---|---|---|
-| T-10 | Censo do heap sobre a memória do jogo (H14, 5.3) | `GAMBIARRA_INPLACE_PROBE=1` | O log traz o censo: MB abríveis por tipo (alocação inteira, trecho, seção commit/reserve) e o veredito do driver | Tirar a variável | T |
+| T-10 | Zero cópia da memória privada (H14, 5.3) | `GAMBIARRA_INPLACE=1`, depois `=2` (nunca `=2` com `GAMBIARRA_LATE_WAIT=1`); censo à parte com `GAMBIARRA_INPLACE_PROBE=1` | −5 ms ou mais na mediana, imagem e *draws* iguais; o censo traz MB abríveis por tipo e o veredito do driver | Tirar a variável | T |
 | T-11 | Os alvos de render acompanham a resolução? (5.4) | `GAMBIARRA_RENDER_SIZE=1280x720`, depois `=640x360` | Medida: MB de alvos de render na contabilidade nos dois casos | Tirar | A |
 | T-12 | Janelas de 1 MiB (N2, H6) | `GAMBIARRA_WINDOW_KB=1024` | RAM das janelas cai ≥ 500 MB sem piorar o p99 > 5% | Tirar | T |
 | T-13 | Sem *view* reaproveitada (controle) | `GAMBIARRA_SECTION_WINDOW=0` | Confirma que o padrão é melhor; se não, inverter o padrão | Tirar | T |

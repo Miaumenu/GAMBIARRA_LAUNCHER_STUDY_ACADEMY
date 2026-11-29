@@ -1,6 +1,6 @@
 # Plano: nativo e desempenho
 
-**Data:** 29/11/2026 · **Motor:** GambiarraLauncher · **Estudo de base:** [`ESTUDO-NATIVO-DESEMPENHO.md`](ESTUDO-NATIVO-DESEMPENHO.md)
+**Data:** 29/11/2026 · **Motor:** GambiarraLauncher · **Estudo de base:** [`ESTUDO-NATIVO-DESEMPENHO.md`](ESTUDO-NATIVO-DESEMPENHO.md) · **Emulação de memória (alvos A–D):** [`ESTUDO-TIRAR-EMULACAO.md`](ESTUDO-TIRAR-EMULACAO.md)
 
 Este é o plano de ação. O estudo explica o porquê de cada item e traz a matriz de testes completa (T-00…T-35). Aqui fica **o que fazer, em que ordem e quando parar**.
 
@@ -61,7 +61,7 @@ Três frentes:
 
 | Ordem | Teste | Interruptor | Ganho esperado |
 |---|---|---|---|
-| 1 | T-10 · censo do heap sobre a memória do jogo (H14) | `GAMBIARRA_INPLACE_PROBE=1` | Diz quantos MB podem deixar de ser copiados |
+| 1 | T-10 · zero cópia da memória privada (H14) | `GAMBIARRA_INPLACE=1`, depois `=2` | Maior fatia: o pool com 100% dos vertex/index buffers deixa de ser copiado |
 | 2 | T-12 · janelas de 1 MiB (H6) | `GAMBIARRA_WINDOW_KB=1024` | Até ~1 GB a menos de RAM |
 | 3 | T-11 · alvos de render × resolução | `GAMBIARRA_RENDER_SIZE` | Decide se renderizar menor economiza VRAM |
 | 4 | T-15 · memória por endereço limitada | `GAMBIARRA_MEMORY_CARD_MB` | Menos VRAM estourada na RX 550 |
