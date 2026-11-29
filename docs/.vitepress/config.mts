@@ -45,6 +45,14 @@ const estudos = [
   },
 ]
 
+const outrasFrentes = {
+  text: 'Outras frentes',
+  items: [
+    { text: 'Nativo: portar, não emular', link: '/nativo/' },
+    { text: 'Devkit: Xbox GDK', link: '/devkit/' },
+  ],
+}
+
 const funciona = [
   {
     text: 'O que funciona',
@@ -165,7 +173,7 @@ export default defineConfig({
       },
     ],
     sidebar: {
-      '/estudos/': estudos,
+      '/estudos/': [...estudos, outrasFrentes],
       '/nativo/': nativo,
       '/funciona/': funciona,
       '/devkit/': devkit,
