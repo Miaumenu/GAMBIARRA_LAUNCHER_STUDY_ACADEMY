@@ -107,6 +107,7 @@ const nativo = [
       { text: 'Visão geral', link: '/nativo/' },
       { text: 'Tudo que foi mapeado', link: '/nativo/mapeado' },
       { text: 'O que falta mapear', link: '/nativo/a-mapear' },
+      { text: 'Diário da sessão', link: '/nativo/diario-sessao' },
     ],
   },
 ]
