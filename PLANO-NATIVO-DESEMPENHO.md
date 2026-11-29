@@ -40,12 +40,20 @@ Três frentes:
 
 | Teste | O quê | Por que primeiro |
 |---|---|---|
-| T-00 | Baseline: preset da sonda, 3 × 120 s no `world` | Tudo é comparado com ele |
+| T-00 | Baselines B-limpo e B-oficial, 3 × 120 s no `world` cada | Tudo é comparado com eles |
 | T-01 | Paginação (PerfMon) | Com 456 MB livres, o disco pode estar no quadro. Se estiver, a prioridade é RAM, não GPU |
 | T-02 | Largura real do PCIe (GPU-Z, com carga) | Define o teto dos 7,4 GB lidos pela GPU |
 | T-03 | Ambiente Windows (HAGS, energia, pagefile, driver) | Sem isso, os resultados não são comparáveis |
 
-**Portão:** baseline estável (variação ≤ 5% entre as 3 corridas) e as quatro medidas registradas.
+**Atenção: existem dois baselines possíveis.** O `GambiarraLauncher.cmd` do motor define **21 variáveis `GAMBIARRA_*`** antes de rodar (com `if not defined`), entre elas `GAMBIARRA_CARD_AWAKE=1`, `GAMBIARRA_LEVELS_ON_DEMAND=1`, `GAMBIARRA_TEXTURE_NO_WAIT=1` e `GAMBIARRA_UPLOAD_AHEAD=1`, e roda com `--console series-s`. O preset escolhido pela sonda soma outras. Por isso:
+
+- **B-limpo:** `gambiarra-cli run <exe> --no-preset --console series-s --execute`, num terminal **sem nenhuma** variável `GAMBIARRA_*`. Mede o motor "cru".
+- **B-oficial:** o `GambiarraLauncher.cmd` como é distribuído. Mede o que o usuário de fato roda.
+- Medir **os dois**. Cada teste diz contra qual compara. T-25 e T-30 já estão **ligados** no B-oficial: lá, o teste é desligar (`=0`).
+- **Higiene do ambiente:** antes de cada corrida, conferir que só as variáveis do teste estão definidas (`Get-ChildItem Env:GAMBIARRA_*`). Como o `.cmd` usa `if not defined`, uma variável que sobrou na sessão anterior **ganha** do padrão dele sem avisar.
+- Guardar no relatório a saída de `gambiarra-cli config` (configuração resolvida) e `gambiarra-cli preset show` de cada corrida.
+
+**Portão:** os dois baselines estáveis (variação ≤ 5% entre as 3 corridas de cada um), a lista exata de variáveis de cada um registrada e as quatro medidas feitas.
 
 **Decisão:** se T-01 mostrar paginação pesada, a Etapa 1 vem antes de tudo. Se não, as Etapas 1 e 2 podem correr em paralelo, em máquinas diferentes.
 
@@ -67,7 +75,20 @@ Três frentes:
 3. Resolver os dois bloqueios do H14: páginas travadas × vigia de escrita; seção `SEC_RESERVE` no `xmem`.
 4. Fechar a H17 (falso alarme de escrita da GPU em `shadow.rs`).
 
-**Portão:** quadro e RAM melhores que o T-00 sem regressão de imagem; cada mudança com interruptor para desligar.
+**Regras de memória nativa.** Memória nativa não é "trocar RAM por VRAM". Toda mudança desta etapa precisa responder, por escrito, a seis perguntas antes de entrar:
+
+| Propriedade | Pergunta | Se errar |
+|---|---|---|
+| Quem escreve e quem lê | Medido (`memclass`, censo de escrita), não suposto? | Dado velho ou cópia de volta faltando |
+| Coerência de cache | A CPU lê esse heap? `UPLOAD`/`GPU_UPLOAD` são write-combined: leitura lenta, e `_mm_sfence` antes do envio | Leitura lenta escondida; escrita que não chegou |
+| Sincronização | Qual cerca protege a reescrita? (o jogo mantém no máximo 2 quadros em voo) | A CPU sobrescreve o que a GPU ainda lê: corrupção intermitente |
+| Estado do recurso | `UPLOAD` fica em `GENERIC_READ` e não aceita transição; aliasing pede barreira de aliasing | Erro do debug layer ou lixo na tela |
+| Residência | Cabe no orçamento (`QueryVideoMemoryInfo`)? O que acontece quando o Windows despeja? | Travadas, `0x887A0005` |
+| Ciclo de vida | Quem libera, e quando? O heap aberto sobre a memória do jogo **trava** as páginas (`VirtualProtect`/`VirtualFree` falham) | Vazamento, ou o jogo falha ao liberar |
+
+Validação obrigatória de cada mudança: debug layer do D3D12 + GPU-based validation numa corrida curta; zero erros novos; comparar contagem de *draws* e hash de alguns alvos de render (sem guardar a imagem) contra o baseline.
+
+**Portão:** quadro e RAM melhores que o baseline, sem regressão de imagem nem erro novo de validação; cada mudança com interruptor para desligar.
 
 ### Etapa 2: texturas (Frente 2)
 
