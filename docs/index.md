@@ -34,10 +34,10 @@ features:
     link: /estudos/visao-geral
     linkText: Ler os estudos
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg>'
-    title: "Nativo: portar, não emular"
+    title: "Native: portar, não emular"
     details: "Rodar o jogo como jogo de PC, trocando as APIs do console por D3D12 de verdade. Tudo o que já foi mapeado no Ghidra e o que falta."
     link: /nativo/
-    linkText: Ver o nativo
+    linkText: Ver o Native
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /> </svg>'
     title: "Devkit: Xbox GDK"
     details: "O que o título usa do kit de desenvolvimento do Xbox e como AMD, NVIDIA e Intel lidam com cada parte. Só a parte pública do GDK."

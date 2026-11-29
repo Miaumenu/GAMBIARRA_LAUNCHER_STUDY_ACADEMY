@@ -48,7 +48,7 @@ const estudos = [
 const outrasFrentes = {
   text: 'Outras frentes',
   items: [
-    { text: 'Nativo: portar, não emular', link: '/nativo/' },
+    { text: 'Native: portar, não emular', link: '/nativo/' },
     { text: 'Devkit: Xbox GDK', link: '/devkit/' },
   ],
 }
@@ -102,9 +102,9 @@ const problemas = [
 
 const nativo = [
   {
-    text: 'Nativo (portar, não emular)',
+    text: 'Native (portar, não emular)',
     items: [
-      { text: 'Visão geral', link: '/nativo/' },
+      { text: 'Painel do Native', link: '/nativo/' },
       { text: 'Tudo que foi mapeado', link: '/nativo/mapeado' },
       { text: 'O que falta mapear', link: '/nativo/a-mapear' },
       { text: 'Diário da sessão', link: '/nativo/diario-sessao' },
@@ -156,13 +156,13 @@ export default defineConfig({
       { text: 'Problemas', link: '/problemas/', activeMatch: '/problemas/' },
       {
         text: 'Estudos',
-        activeMatch: '/(estudos|devkit|nativo)/',
+        activeMatch: '/(estudos|devkit)/',
         items: [
           { text: 'Estudos do relatório', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
-          { text: 'Nativo: portar, não emular', link: '/nativo/', activeMatch: '/nativo/' },
           { text: 'Devkit: Xbox GDK', link: '/devkit/', activeMatch: '/devkit/' },
         ],
       },
+      { text: 'Native', link: '/nativo/', activeMatch: '/nativo/' },
       { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
       {
         text: 'Mais',

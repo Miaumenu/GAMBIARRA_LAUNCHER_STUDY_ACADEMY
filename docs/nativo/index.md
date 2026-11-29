@@ -1,4 +1,4 @@
-# Nativo: portar em vez de emular
+# Native: portar em vez de emular
 
 Esta seção reúne **tudo que já foi mapeado com o Ghidra** do título de Xbox
 Series, com o objetivo de rodá-lo como um **jogo de PC nativo** — não um
@@ -10,6 +10,8 @@ console são substituídas por um motor D3D12 de PC de verdade**.
 > **Nada do jogo entra no repositório.** Só publicamos **endereços (RVA relativos
 > à base `0x140000000`), hashes, nomes nossos e descrições**. Zero bytes, zero
 > código descompilado, zero shaders ou texturas extraídas.
+
+<NativoPainel />
 
 ## Por que nativo
 
