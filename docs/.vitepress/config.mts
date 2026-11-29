@@ -9,120 +9,153 @@ const placas = PLATAFORMAS.map((p) => ({
   items: dados.placas.filter((x) => x.plataforma === p).map((x) => ({ text: x.nome, link: `/placas/${x.slug}` })),
 })).filter((g) => g.items.length)
 
-const estudos = [
+// ===== Barras laterais por área =====
+const L = (text, link, extra = {}) => ({ text, link, ...extra })
+
+// Resolver: receitas, problemas comuns e o que não funciona
+const resolver = [
+  { text: 'Resolver', items: [L('Visão da área', '/resolver/')] },
   {
-    text: 'Visão geral',
+    text: 'Receitas',
+    collapsed: false,
     items: [
-      { text: 'Visão geral', link: '/estudos/visao-geral' },
-      { text: 'Métodos e procedência', link: '/estudos/metodos' },
+      L('Todas as receitas', '/funciona/'),
+      L('R-001 Agility SDK', '/funciona/r-001-agility-sdk'),
+      L('R-002 DLLs reais', '/funciona/r-002-dlls-reais'),
+      L('R-003 Emulação de mesh', '/funciona/r-003-emulacao-mesh'),
+      L('R-004 Resolução interna', '/funciona/r-004-resolucao-interna'),
+      L('R-005 Perfil low estável', '/funciona/r-005-perfil-low'),
+      L('R-006 Diagnóstico da cena preta', '/funciona/r-006-light-probe'),
     ],
   },
   {
-    text: 'Resultados (RX 550)',
+    text: 'Problemas comuns',
+    collapsed: false,
     items: [
-      { text: 'Compatibilidade', link: '/estudos/compatibilidade' },
-      { text: 'Onde vai o quadro', link: '/estudos/quadro' },
-      { text: 'Memória', link: '/estudos/memoria' },
-      { text: 'Cena preta e fator de lux', link: '/estudos/cena-preta' },
-      { text: 'Cache, FSR e telas de abertura', link: '/estudos/cache-fsr-abertura' },
-      { text: 'CPU, iluminação e exportação', link: '/estudos/cpu-fallback' },
+      L('Todos os problemas', '/problemas/'),
+      L('Tela preta', '/problemas/tela-preta'),
+      L('Tela cinza', '/problemas/tela-cinza'),
+      L('Shaders', '/problemas/shaders'),
+      L('Crash', '/problemas/crash'),
+    ],
+  },
+  { text: 'Não funciona', collapsed: false, items: [L('Já testado e descartado', '/funciona/nao-funciona')] },
+]
+
+// Native: documentação com seções e subseções
+const nativo = [
+  {
+    text: 'Introdução',
+    items: [L('Visão geral', '/nativo/'), L('Por que nativo', '/nativo/por-que'), L('Estado e bloqueio', '/nativo/estado')],
+  },
+  {
+    text: 'Arquitetura',
+    collapsed: false,
+    items: [
+      L('Visão da arquitetura', '/nativo/mapeado'),
+      L('Identidade e imports', '/nativo/arquitetura/identidade'),
+      L('Superfície D3D12.X', '/nativo/arquitetura/superficie'),
+      L('Modelo de memória', '/nativo/arquitetura/memoria'),
+      L('Os três remendos', '/nativo/arquitetura/remendos'),
+      L('Shaders', '/nativo/arquitetura/shaders'),
+      L('Formatos', '/nativo/arquitetura/formatos'),
+      L('Ray tracing e BVH', '/nativo/arquitetura/raytracing'),
+    ],
+  },
+  {
+    text: 'Roteiro',
+    collapsed: false,
+    items: [
+      L('Fatias', '/nativo/roteiro'),
+      {
+        text: 'Pendências',
+        link: '/nativo/a-mapear',
+        collapsed: true,
+        items: [
+          L('Bloqueio atual', '/nativo/a-mapear#_0-bloqueio-atual'),
+          L('Fatia 3: primeira tela', '/nativo/a-mapear#_1-fatia-3-—-fechar-a-primeira-tela'),
+          L('Entrada', '/nativo/a-mapear#_2-entrada-—-sair-da-tela-inicial'),
+          L('Fatia 4: envio e cercas', '/nativo/a-mapear#_3-fatia-4-—-envio-e-cercas'),
+          L('Fatia 5: shaders', '/nativo/a-mapear#_4-fatia-5-—-shaders-100-do-zero'),
+          L('Fatia 6: streaming', '/nativo/a-mapear#_5-fatia-6-—-streaming-nativo'),
+          L('Fatia 8: ray tracing', '/nativo/a-mapear#_6-fatia-8-—-ray-tracing'),
+          L('Alvo RX 550', '/nativo/a-mapear#_7-ajuste-de-alvo-—-rx-550-amd-gcn4-2-gb'),
+        ],
+      },
+      L('Alvo por placa', '/nativo/alvos'),
+    ],
+  },
+  { text: 'Diário', collapsed: false, items: [L('Da emulação à virada nativa', '/nativo/diario-sessao')] },
+]
+
+// Pesquisa: estudos da emulação, motor de referência e devkit
+const pesquisa = [
+  { text: 'Pesquisa', items: [L('Visão da área', '/pesquisa/')] },
+  {
+    text: 'Emulação (GambiarraLauncher)',
+    collapsed: false,
+    items: [
+      L('Visão geral', '/estudos/visao-geral'),
+      L('Métodos e procedência', '/estudos/metodos'),
+      L('Compatibilidade', '/estudos/compatibilidade'),
+      L('Onde vai o quadro', '/estudos/quadro'),
+      L('Memória', '/estudos/memoria'),
+      L('Cena preta e fator de lux', '/estudos/cena-preta'),
+      L('Cache, FSR e telas de abertura', '/estudos/cache-fsr-abertura'),
+      L('CPU, iluminação e exportação', '/estudos/cpu-fallback'),
     ],
   },
   {
     text: 'Motor de referência (RTX)',
+    collapsed: true,
     items: [
-      { text: 'Motor e ecossistema', link: '/estudos/motor-referencia' },
-      { text: 'Tracker de testes', link: '/estudos/tracker-rtx' },
-      { text: 'Melhorias e redução de RAM', link: '/estudos/melhorias-motor' },
+      L('Motor e ecossistema', '/estudos/motor-referencia'),
+      L('Tracker de testes', '/estudos/tracker-rtx'),
+      L('Melhorias e redução de RAM', '/estudos/melhorias-motor'),
+    ],
+  },
+  {
+    text: 'Devkit: Xbox GDK',
+    collapsed: true,
+    items: [
+      L('Visão geral do devkit', '/devkit/'),
+      L('AMD (Radeon)', '/devkit/amd'),
+      L('NVIDIA (GeForce)', '/devkit/nvidia'),
+      L('Intel (Arc e integradas)', '/devkit/intel'),
+      L('Fontes públicas por problema', '/devkit/fontes-publicas'),
     ],
   },
   {
     text: 'Análise',
-    items: [
-      { text: 'Hipóteses e validade', link: '/estudos/hipoteses' },
-      { text: 'Roteiro e conclusão', link: '/estudos/conclusao' },
-    ],
+    collapsed: true,
+    items: [L('Hipóteses e validade', '/estudos/hipoteses'), L('Roteiro e conclusão', '/estudos/conclusao')],
   },
 ]
 
-const outrasFrentes = {
-  text: 'Outras frentes',
-  items: [
-    { text: 'Native: portar, não emular', link: '/nativo/' },
-    { text: 'Devkit: Xbox GDK', link: '/devkit/' },
-  ],
-}
-
-const funciona = [
+// Comunidade: colaborar, pedidos e referência
+const comunidade = [
+  { text: 'Comunidade', items: [L('Visão da área', '/comunidade/')] },
   {
-    text: 'O que funciona',
+    text: 'Participar',
+    collapsed: false,
     items: [
-      { text: 'Todas as receitas', link: '/funciona/' },
-      { text: 'R-001 Agility SDK', link: '/funciona/r-001-agility-sdk' },
-      { text: 'R-002 DLLs reais', link: '/funciona/r-002-dlls-reais' },
-      { text: 'R-003 Emulação de mesh', link: '/funciona/r-003-emulacao-mesh' },
-      { text: 'R-004 Resolução interna', link: '/funciona/r-004-resolucao-interna' },
-      { text: 'R-005 Perfil low estável', link: '/funciona/r-005-perfil-low' },
-      { text: 'R-006 Diagnóstico da cena preta', link: '/funciona/r-006-light-probe' },
+      L('Como participar', '/colaborar/'),
+      L('Regras', '/colaborar/regras'),
+      L('Protocolo de testes', '/colaborar/protocolo'),
+      L('Arquivos e modelo', '/colaborar/arquivos'),
     ],
   },
-  { text: 'Não funciona', items: [{ text: 'Já testado e descartado', link: '/funciona/nao-funciona' }] },
+  {
+    text: 'Pessoas e pedidos',
+    collapsed: false,
+    items: [L('Colaboradores', '/colaborar/colaboradores'), L('Pedidos de teste', '/pedidos')],
+  },
+  { text: 'Referência', collapsed: false, items: [L('Hardware', '/hardware'), L('Referências e variáveis', '/referencias')] },
 ]
 
-const devkit = [
-  {
-    text: 'Devkit: Xbox GDK',
-    items: [
-      { text: 'Visão geral do devkit', link: '/devkit/' },
-      { text: 'Fontes públicas por problema', link: '/devkit/fontes-publicas' },
-    ],
-  },
-  {
-    text: 'Por fabricante',
-    items: [
-      { text: 'AMD (Radeon)', link: '/devkit/amd' },
-      { text: 'NVIDIA (GeForce)', link: '/devkit/nvidia' },
-      { text: 'Intel (Arc e integradas)', link: '/devkit/intel' },
-    ],
-  },
-]
-
-const problemas = [
-  {
-    text: 'Problemas comuns',
-    items: [
-      { text: 'Todos os problemas', link: '/problemas/' },
-      { text: 'Tela preta', link: '/problemas/tela-preta' },
-      { text: 'Tela cinza', link: '/problemas/tela-cinza' },
-      { text: 'Shaders', link: '/problemas/shaders' },
-      { text: 'Crash', link: '/problemas/crash' },
-    ],
-  },
-]
-
-const nativo = [
-  {
-    text: 'Native (portar, não emular)',
-    items: [
-      { text: 'Painel do Native', link: '/nativo/' },
-      { text: 'Tudo que foi mapeado', link: '/nativo/mapeado' },
-      { text: 'O que falta mapear', link: '/nativo/a-mapear' },
-      { text: 'Diário da sessão', link: '/nativo/diario-sessao' },
-    ],
-  },
-]
-
-const colaborar = [
-  {
-    text: 'Colaborar',
-    items: [
-      { text: 'Como participar', link: '/colaborar/' },
-      { text: 'Regras', link: '/colaborar/regras' },
-      { text: 'Protocolo de testes', link: '/colaborar/protocolo' },
-      { text: 'Arquivos e modelo', link: '/colaborar/arquivos' },
-      { text: 'Colaboradores', link: '/colaborar/colaboradores' },
-    ],
-  },
+const placasLateral = [
+  { text: 'Placas', items: [L('Todas as placas', '/placas/'), L('Pedidos de teste', '/pedidos')] },
+  ...placas.map((g) => ({ ...g, collapsed: false })),
 ]
 
 export default defineConfig({
@@ -151,37 +184,53 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'GambiarraLauncher',
     nav: [
-      { text: 'O que funciona', link: '/funciona/', activeMatch: '/funciona/' },
       { text: 'Placas', link: '/placas/', activeMatch: '/placas/' },
-      { text: 'Problemas', link: '/problemas/', activeMatch: '/problemas/' },
       {
-        text: 'Estudos',
-        activeMatch: '/(estudos|devkit)/',
+        text: 'Resolver',
+        activeMatch: '/(resolver|funciona|problemas)/',
         items: [
-          { text: 'Estudos do relatório', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
-          { text: 'Devkit: Xbox GDK', link: '/devkit/', activeMatch: '/devkit/' },
+          { text: 'Receitas', link: '/funciona/' },
+          { text: 'Problemas comuns', link: '/problemas/' },
+          { text: 'Não funciona', link: '/funciona/nao-funciona' },
         ],
       },
       { text: 'Native', link: '/nativo/', activeMatch: '/nativo/' },
-      { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
       {
-        text: 'Mais',
+        text: 'Pesquisa',
+        activeMatch: '/(pesquisa|estudos|devkit)/',
         items: [
+          { text: 'Emulação: estudos', link: '/estudos/visao-geral' },
+          { text: 'Devkit: Xbox GDK', link: '/devkit/' },
+          { text: 'Motor de referência', link: '/estudos/motor-referencia' },
+          { text: 'Hipóteses e conclusão', link: '/estudos/hipoteses' },
+        ],
+      },
+      {
+        text: 'Comunidade',
+        activeMatch: '/(comunidade|colaborar|pedidos|hardware|referencias)',
+        items: [
+          { text: 'Como participar', link: '/colaborar/' },
+          { text: 'Colaboradores', link: '/colaborar/colaboradores' },
           { text: 'Pedidos de teste', link: '/pedidos' },
-          { text: 'Hardware', link: '/hardware' },
-          { text: 'Referências', link: '/referencias' },
+          { text: 'Regras', link: '/colaborar/regras' },
+          { text: 'Hardware e referências', link: '/hardware' },
         ],
       },
     ],
     sidebar: {
-      '/estudos/': [...estudos, outrasFrentes],
+      '/resolver/': resolver,
+      '/funciona/': resolver,
+      '/problemas/': resolver,
       '/nativo/': nativo,
-      '/funciona/': funciona,
-      '/devkit/': devkit,
-      '/problemas/': problemas,
-      '/colaborar/': colaborar,
-      '/placas/': [{ text: 'Placas', items: [{ text: 'Todas as placas', link: '/placas/' }, { text: 'Pedidos de teste', link: '/pedidos' }] }, ...placas],
-      '/pedidos': [{ text: 'Placas', items: [{ text: 'Todas as placas', link: '/placas/' }, { text: 'Pedidos de teste', link: '/pedidos' }] }, ...placas],
+      '/pesquisa/': pesquisa,
+      '/estudos/': pesquisa,
+      '/devkit/': pesquisa,
+      '/comunidade/': comunidade,
+      '/colaborar/': comunidade,
+      '/pedidos': comunidade,
+      '/hardware': comunidade,
+      '/referencias': comunidade,
+      '/placas/': placasLateral,
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/Miaumenu/GAMBIARRA_LAUNCHER_STUDY_ACADEMY' }],
     editLink: {

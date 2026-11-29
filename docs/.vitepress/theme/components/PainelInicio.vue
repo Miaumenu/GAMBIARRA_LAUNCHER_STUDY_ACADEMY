@@ -21,9 +21,9 @@ const ultima = data.relatorios.map((r) => r.data).sort().pop()
   <section class="painel">
     <div class="painel-cab">
       <div>
-        <p class="painel-rotulo"><span class="ao-vivo"></span>Painel atualizado a cada relatório</p>
-        <h2 class="painel-titulo">Onde cada placa está rumo aos {{ META }} fps</h2>
-        <p class="painel-sub">Quadros <b>reais</b> por segundo no jogo, sem contar frame generation. Cada número vem de um relatório enviado por um colaborador.</p>
+        <p class="painel-rotulo"><span class="ao-vivo"></span>Medições por placa</p>
+        <h2 class="painel-titulo">Onde cada placa está hoje, rumo aos {{ META }} fps</h2>
+        <p class="painel-sub">Quadros <b>reais</b> por segundo, sem contar frame generation. Hoje os números vêm da emulação e do motor de referência: o Native ainda não chegou ao jogo rodando. Cada número vem de um relatório enviado por um colaborador.</p>
       </div>
       <a class="painel-link" :href="withBase('/placas/')">Ver todas as placas <i class="i i-seta"></i></a>
     </div>

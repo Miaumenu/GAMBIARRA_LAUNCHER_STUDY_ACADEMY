@@ -14,6 +14,8 @@ base de conhecimento. Cada item diz **como se resolve**:
 > o código e os docs — então os itens **[Ghidra]** e **[jogo]** dependem da outra
 > máquina ou do jogo rodando.
 
+<NativoPainel secao="faltam" />
+
 ## 0. Bloqueio atual
 
 - **Remoção do dispositivo (fatia3-24)** — `0x887A0005` logo no começo. Suspeito:

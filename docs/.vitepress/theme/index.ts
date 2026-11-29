@@ -13,6 +13,7 @@ import Matriz from './components/Matriz.vue'
 import Pedidos from './components/Pedidos.vue'
 import PainelInicio from './components/PainelInicio.vue'
 import NativoPainel from './components/NativoPainel.vue'
+import HeroNative from './components/HeroNative.vue'
 
 // Links antigos do site de página única (ex.: .../#tracker) levam para a página nova.
 const ANTIGOS: Record<string, string> = {
@@ -25,7 +26,7 @@ const ANTIGOS: Record<string, string> = {
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, { 'home-hero-after': () => h(PainelInicio) }),
+  Layout: () => h(DefaultTheme.Layout, null, { 'home-hero-before': () => h(HeroNative), 'home-hero-after': () => h(PainelInicio) }),
   enhanceApp({ app, router }) {
     for (const [n, c] of Object.entries({ Selo, Meta, ListaPlacas, PaginaPlaca, Reproducoes, EstadoReceita, Matriz, Pedidos, NativoPainel })) app.component(n, c)
     if (typeof window === 'undefined') return
