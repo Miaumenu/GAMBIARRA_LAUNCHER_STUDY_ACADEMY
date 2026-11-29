@@ -145,9 +145,15 @@ export default defineConfig({
       { text: 'O que funciona', link: '/funciona/', activeMatch: '/funciona/' },
       { text: 'Placas', link: '/placas/', activeMatch: '/placas/' },
       { text: 'Problemas', link: '/problemas/', activeMatch: '/problemas/' },
-      { text: 'Estudos', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
-      { text: 'Nativo', link: '/nativo/', activeMatch: '/nativo/' },
-      { text: 'Devkit', link: '/devkit/', activeMatch: '/devkit/' },
+      {
+        text: 'Estudos',
+        activeMatch: '/(estudos|devkit|nativo)/',
+        items: [
+          { text: 'Estudos do relatório', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
+          { text: 'Nativo: portar, não emular', link: '/nativo/', activeMatch: '/nativo/' },
+          { text: 'Devkit: Xbox GDK', link: '/devkit/', activeMatch: '/devkit/' },
+        ],
+      },
       { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
       {
         text: 'Mais',

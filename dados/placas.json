@@ -1,26 +1,5 @@
 {
   "_leia": "Ficha de cada placa: o que ela tem em hardware. É daqui que o site sabe quais receitas valem para cada placa. Placa nova: acrescente uma entrada com o mesmo nome da pasta (minúsculas e hífen). 'medicoes_do_estudo' são as medições do estudo original nessa placa; entram como relatos do 'estudo do projeto'.",
-  "rx-550": {
-    "nome": "Radeon RX 550",
-    "plataforma": "amd",
-    "arquitetura": "Polaris (GCN 4)",
-    "mesh": false,
-    "onda": "64",
-    "vram": "2 GB",
-    "vram_gb": 2,
-    "rebar": false,
-    "frame_gen": "FSR 3",
-    "faixa": "F0",
-    "medicoes_do_estudo": [
-      {
-        "data": "2026-11-28",
-        "fps_real": 1,
-        "motor": "GambiarraLauncher",
-        "titulo": "Ritmo no mundo: 0,6–1 fps, com a cena preta",
-        "link": "/estudos/quadro"
-      }
-    ]
-  },
   "rtx-3060-ti": {
     "nome": "GeForce RTX 3060 Ti",
     "plataforma": "nvidia",
@@ -65,5 +44,38 @@
     "rebar": true,
     "frame_gen": "DLSS FG ou FSR 3",
     "faixa": "F1–F2"
+  },
+  "rx-550": {
+    "nome": "Radeon RX 550",
+    "plataforma": "amd",
+    "arquitetura": "Polaris (GCN 4)",
+    "mesh": false,
+    "onda": "64",
+    "vram": "2 GB",
+    "vram_gb": 2,
+    "rebar": false,
+    "frame_gen": "FSR 3",
+    "faixa": "F0",
+    "medicoes_do_estudo": [
+      {
+        "data": "2026-11-28",
+        "fps_real": 1,
+        "motor": "GambiarraLauncher",
+        "titulo": "Ritmo no mundo: 0,6–1 fps, com a cena preta",
+        "link": "/estudos/quadro"
+      }
+    ]
+  },
+  "rx-7600": {
+    "nome": "Radeon RX 7600",
+    "plataforma": "amd",
+    "arquitetura": "RDNA 3",
+    "mesh": true,
+    "onda": "32 e 64",
+    "vram": "8 GB",
+    "vram_gb": 8,
+    "rebar": true,
+    "frame_gen": "FSR 3 ou AFMF",
+    "faixa": "F1"
   }
 }
