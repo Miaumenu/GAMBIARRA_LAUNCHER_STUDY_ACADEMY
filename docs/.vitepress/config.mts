@@ -92,6 +92,17 @@ const problemas = [
   },
 ]
 
+const nativo = [
+  {
+    text: 'Nativo (portar, não emular)',
+    items: [
+      { text: 'Visão geral', link: '/nativo/' },
+      { text: 'Tudo que foi mapeado', link: '/nativo/mapeado' },
+      { text: 'O que falta mapear', link: '/nativo/a-mapear' },
+    ],
+  },
+]
+
 const colaborar = [
   {
     text: 'Colaborar',
@@ -135,6 +146,7 @@ export default defineConfig({
       { text: 'Placas', link: '/placas/', activeMatch: '/placas/' },
       { text: 'Problemas', link: '/problemas/', activeMatch: '/problemas/' },
       { text: 'Estudos', link: '/estudos/visao-geral', activeMatch: '/estudos/' },
+      { text: 'Nativo', link: '/nativo/', activeMatch: '/nativo/' },
       { text: 'Devkit', link: '/devkit/', activeMatch: '/devkit/' },
       { text: 'Colaborar', link: '/colaborar/', activeMatch: '/colaborar/' },
       {
@@ -148,6 +160,7 @@ export default defineConfig({
     ],
     sidebar: {
       '/estudos/': estudos,
+      '/nativo/': nativo,
       '/funciona/': funciona,
       '/devkit/': devkit,
       '/problemas/': problemas,
