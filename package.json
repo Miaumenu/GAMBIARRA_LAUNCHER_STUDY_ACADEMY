@@ -1,0 +1,29 @@
+{
+  "name": "gambiarra-launcher-study-academy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Relatório técnico do GambiarraLauncher: diagnóstico de execução de um título de Xbox Series em GPUs de PC.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "colaboradores": "node scripts/verificar-colaboradores.mjs",
+    "colaboradores:corrigir": "node scripts/verificar-colaboradores.mjs --corrigir",
+    "auto-aprovar:teste": "node scripts/auto-aprovar.mjs --teste"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide": "^1.85.0",
+    "marked": "^18.4.0",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "vite": "^8.4.0"
+  }
+}

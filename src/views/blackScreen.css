@@ -1,0 +1,127 @@
+/* Página "Tela preta": identidade inspirada no Xbox (carvão e verde), sempre escura. */
+.tp {
+  --fundo: #0b0f0c;
+  --painel: #141b15;
+  --linha: #263228;
+  --verde: #107c10;
+  --luz: #9bf00b;
+  --texto: #eef4ee;
+  --suave: #a3b2a5;
+  --alerta: #ffb547;
+  --mundo: 0;
+  --estouro: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+.tp[data-lux='baixo'] { --mundo: 0.45; }
+.tp[data-lux='um'] { --mundo: 1; --estouro: 0.9; }
+.tp[data-lux='meta'] { --mundo: 1; }
+
+.tp-wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.tp h1, .tp h2, .tp h3 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.15; text-wrap: balance; }
+.tp h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.02em; }
+.tp h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 0.75rem; }
+.tp h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.tp p { max-width: 68ch; }
+.tp a { color: var(--luz); text-underline-offset: 3px; }
+.tp a:hover { text-decoration: underline; }
+.tp code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; background: var(--painel); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.tp :focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+.tp-lead { font-size: 1.15rem; color: var(--suave); margin-block: 1rem 1.5rem; }
+.tp-note { font-size: 0.85rem; color: var(--suave); margin-block: 0.75rem; }
+
+.tp-hero { padding-block: 3.5rem 2rem; background: radial-gradient(90% 70% at 75% 20%, rgb(16 124 16 / 0.22), transparent 70%); }
+.tp-hero-grid { display: grid; gap: 2.5rem; align-items: center; margin-bottom: 2.5rem; }
+@media (min-width: 900px) { .tp-hero-grid { grid-template-columns: 5fr 6fr; } }
+.tp-explica { min-height: 6.5rem; margin-top: 1rem; }
+
+.tp-seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tp-seg button { padding: 0.6rem 1rem; border: 2px solid var(--linha); border-radius: 6px; background: var(--painel); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.tp-seg button:hover { border-color: var(--verde); }
+.tp-seg button[aria-pressed='true'] { background: var(--verde); border-color: var(--luz); color: #fff; }
+
+.tp-tv { margin: 0; }
+.tp-tv svg { display: block; width: 100%; height: auto; border: 10px solid #1d241e; border-radius: 14px; box-shadow: 0 0 0 1px var(--linha), 0 30px 80px -30px rgb(155 240 11 / 0.35); }
+.tp-tv figcaption { font-size: 0.8rem; color: var(--suave); margin-top: 0.6rem; }
+.tp-mundo { opacity: var(--mundo); transition: opacity 0.9s ease; }
+.tp-estouro { opacity: var(--estouro); transition: opacity 0.9s ease; }
+
+/* caminho da luz: o pulso percorre as etapas e morre no fator zero */
+.tp-fluxo { display: grid; gap: 3px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .tp-fluxo { grid-template-columns: repeat(5, 1fr); } }
+.tp-fluxo li { position: relative; overflow: hidden; background: var(--painel); padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.tp-fluxo span { font-size: 0.8rem; color: var(--suave); }
+.tp-fluxo b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.tp-fluxo li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: linear-gradient(90deg, transparent, var(--luz), transparent); transform: translateX(-100%); animation: tp-pulso 3s linear infinite; }
+.tp-fluxo li:nth-child(2)::after { animation-delay: 0.4s; }
+.tp-fluxo li:nth-child(3)::after { animation-delay: 0.8s; }
+.tp-fluxo li:nth-child(4)::after { animation-delay: 1.2s; }
+.tp-fluxo li:nth-child(5)::after { animation-delay: 1.6s; }
+.tp[data-lux='zero'] .tp-lux { background: #2a1d10; }
+.tp[data-lux='zero'] .tp-lux b { color: var(--alerta); }
+.tp[data-lux='zero'] .tp-lux::after { background: var(--alerta); transform: none; animation: none; }
+.tp[data-lux='zero'] .tp-saida::after { display: none; }
+@keyframes tp-pulso { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
+
+.tp-indice { position: sticky; top: 4rem; z-index: 20; background: var(--fundo); border-block: 1px solid var(--linha); }
+.tp-indice div { display: flex; gap: 1.5rem; overflow-x: auto; padding-block: 0.75rem; white-space: nowrap; font-size: 0.9rem; font-weight: 600; }
+.tp-indice a { color: var(--texto); }
+.tp-sec { padding-block: 3.5rem 0.5rem; scroll-margin-top: 7.5rem; }
+
+.tp-duas { display: grid; gap: 1rem; margin-block: 1.5rem; }
+@media (min-width: 760px) { .tp-duas { grid-template-columns: 1fr 1fr; } }
+.tp-quadro { background: var(--painel); border-top: 4px solid var(--verde); padding: 1.25rem; }
+.tp-aberto { border-top: 4px dashed var(--alerta); }
+
+.tp-tabela { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tp-tabela th, .tp-tabela td { text-align: left; vertical-align: top; padding: 0.75rem 0.6rem; border-bottom: 1px solid var(--linha); }
+.tp-tabela thead th { color: var(--suave); font-size: 0.85rem; }
+
+.tp-tier { display: grid; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--linha); }
+@media (min-width: 760px) { .tp-tier { grid-template-columns: 200px 1fr; } }
+.tp-tier-nome b { display: block; font: 800 4rem/1 'Plus Jakarta Sans', sans-serif; color: var(--luz); }
+.tp-tier-nome span { font-weight: 600; }
+
+.tp-heap { position: relative; display: flex; height: 26px; background: var(--painel); margin-top: 1.25rem; }
+.tp-heap i { height: 100%; width: 0; transition: width 1s ease; }
+.tp-heap-ate { background: var(--verde); }
+.tp-heap-alem { background: var(--luz); transition-delay: 1s !important; }
+.tp-heap.visto .tp-heap-ate { width: 80.3%; }
+.tp-heap.visto .tp-heap-alem { width: 19.7%; }
+.tp-heap em { position: absolute; top: -5px; bottom: -5px; width: 3px; background: #fff; }
+.tp-heap-legenda { position: relative; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--suave); margin-top: 0.5rem; }
+.tp-heap-legenda span:nth-child(2) { position: absolute; transform: translateX(-50%); }
+
+.tp-ondas { display: grid; gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+@media (min-width: 860px) { .tp-ondas { grid-template-columns: 6fr 5fr; } }
+.tp-lanes { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.tp-lanes i { aspect-ratio: 1; display: grid; place-items: center; font: normal 0.6rem 'IBM Plex Mono', monospace; background: var(--verde); border-radius: 3px; animation: tp-lane 1.8s ease-in-out infinite; animation-delay: var(--d); }
+.tp-lanes[data-modo='pareado'] i.b { background: var(--luz); color: #0b0f0c; }
+.tp-lanes[data-modo='ingenuo'] i { background: var(--alerta); color: #0b0f0c; }
+.tp-lanes[data-modo='meia'] i.b { background: var(--linha); color: var(--suave); animation: none; }
+@keyframes tp-lane { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.tp-tempos { display: flex; gap: 2rem; margin-block: 1rem; }
+.tp-tempos dt { font-size: 0.8rem; color: var(--suave); }
+.tp-tempos dd { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.tp-lista { background: var(--painel); padding: 1.25rem; border-left: 4px solid var(--verde); }
+.tp-nao { border-left-color: var(--alerta); }
+.tp-lista li { padding-block: 0.5rem; border-top: 1px solid var(--linha); }
+
+.tp-passos { counter-reset: passo; }
+.tp-passos li { counter-increment: passo; position: relative; padding: 0 0 1.75rem 3.5rem; }
+.tp-passos li::before { content: counter(passo); position: absolute; left: 0; top: -0.15rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--verde); font-weight: 800; }
+.tp-passos li:not(:last-child)::after { content: ''; position: absolute; left: 1.1rem; top: 2.3rem; bottom: 0.15rem; width: 2px; background: var(--linha); }
+
+.tp-ev { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.45rem; border: 1px solid currentColor; border-radius: 4px; white-space: nowrap; }
+.tp-ev-m { color: var(--luz); }
+.tp-ev-i { color: #7cc7ff; }
+.tp-ev-s { color: var(--alerta); }
+.tp-ev-t { color: #d6b3ff; }
+.tp-rodape { padding-block: 2rem 3rem; font-size: 0.8rem; color: var(--suave); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tp *, .tp *::after { animation: none !important; transition: none !important; }
+  .tp-fluxo li:not(.tp-lux)::after { display: none; }
+}

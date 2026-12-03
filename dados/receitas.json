@@ -1,0 +1,33 @@
+{
+  "_leia": "Uma entrada por receita. 'vale_para' diz em quais placas ela se aplica (pelas capacidades da ficha em placas.json). 'relatos_do_estudo' são os testes do estudo original, que contam como o primeiro relato; os outros vêm sozinhos dos relatórios com 'receita: R-00X' no cabeçalho.",
+  "R-001": {
+    "titulo": "Agility SDK", "link": "/funciona/r-001-agility-sdk",
+    "vale_para": {}, "nota": "todas as placas no Windows 10",
+    "relatos_do_estudo": [{ "placa": "rx-550", "data": "2026-11-28", "resultado": "ok" }]
+  },
+  "R-002": {
+    "titulo": "DLLs reais", "link": "/funciona/r-002-dlls-reais",
+    "vale_para": {}, "nota": "todas as placas",
+    "relatos_do_estudo": [{ "placa": "rx-550", "data": "2026-11-28", "resultado": "ok" }]
+  },
+  "R-003": {
+    "titulo": "Emulação de mesh", "link": "/funciona/r-003-emulacao-mesh",
+    "vale_para": { "mesh": false }, "nota": "só placas sem mesh shaders",
+    "relatos_do_estudo": [{ "placa": "rx-550", "data": "2026-11-28", "resultado": "ok" }]
+  },
+  "R-004": {
+    "titulo": "Resolução interna", "link": "/funciona/r-004-resolucao-interna",
+    "vale_para": {}, "nota": "todas as placas",
+    "relatos_do_estudo": [{ "placa": "rx-550", "data": "2026-11-28", "resultado": "ok" }]
+  },
+  "R-005": {
+    "titulo": "Perfil low estável", "link": "/funciona/r-005-perfil-low",
+    "vale_para": { "vram_gb_max": 4 }, "nota": "placas com até 4 GB",
+    "relatos_do_estudo": [{ "placa": "rx-550", "data": "2026-11-28", "resultado": "ok" }]
+  },
+  "R-006": {
+    "titulo": "Diagnóstico da cena preta", "link": "/funciona/r-006-light-probe",
+    "vale_para": {}, "nota": "todas as placas (diagnóstico)",
+    "relatos_do_estudo": [{ "placa": "rx-550", "data": "2026-11-28", "resultado": "ok" }]
+  }
+}

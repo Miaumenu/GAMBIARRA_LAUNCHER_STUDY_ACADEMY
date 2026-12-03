@@ -1,0 +1,39 @@
+name: Colaboradores - verificar pastas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conferir
+        if: github.event_name == 'pull_request'
+        run: node scripts/verificar-colaboradores.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Conferir e criar o que faltar
+        if: github.event_name != 'pull_request'
+        run: |
+          node scripts/verificar-colaboradores.mjs --corrigir
+          if [ -n "$(git status --porcelain colaboradores)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add colaboradores
+            git commit -m "Colaboradores: atualizar a lista com quem é colaborador no GitHub"
+            git push
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

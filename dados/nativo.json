@@ -1,0 +1,37 @@
+{
+  "_leia": "Painel da seção Native. Fatias e números vêm daqui; as contagens de itens que faltam vêm sozinhas de docs/nativo/a-mapear.md. Estado: feito | andamento | bloqueada | a-fazer.",
+  "bloqueio": "Remoção do dispositivo (0x887A0005) logo no começo da rodada fatia3-24. Suspeito: o readback de 3 pontos imediatamente antes do Present.",
+  "marco": "Primeira imagem real do jogo: o fundo e o texto SELETOR DE CONTA (Y).",
+  "fatias": [
+    { "id": "0", "nome": "Esqueleto", "detalhe": "Workspace, docs e base de conhecimento", "estado": "feito" },
+    { "id": "1a", "nome": "Censo", "detalhe": "587 imports no exe e 962 na pasta completa", "estado": "feito" },
+    { "id": "1b", "nome": "Carregador PE", "detalhe": "TLS slot 0, .pdata, DLLs do título e trampolins", "estado": "feito" },
+    { "id": "1c-1d", "nome": "Sistema de PC", "detalhe": "Discos G: e T:, xmem, rede bloqueada, XCRDAPI, áudio", "estado": "feito" },
+    { "id": "1e", "nome": "D3D12.X registrador", "detalhe": "3 exportações e 16 interfaces COM do console", "estado": "feito" },
+    { "id": "2", "nome": "Primeiro quadro", "detalhe": "Dispositivo, janela, swapchain e limpar a tela", "estado": "feito" },
+    { "id": "3", "nome": "Recursos nativos na VRAM", "detalhe": "Pools reais, 3 remendos no exe e primeira imagem real", "estado": "bloqueada" },
+    { "id": "4", "nome": "Listas agrupadas e cerca", "detalhe": "Listas agrupadas e ID3D12Fence do Windows: o mundo aparece", "estado": "a-fazer" },
+    { "id": "5", "nome": "Shaders do zero", "detalhe": "RDNA2 para DXIL ou GCN4, com cache compilado", "estado": "a-fazer" },
+    { "id": "6", "nome": "Streaming nativo", "detalhe": "Detiling na GPU e menos cópia", "estado": "a-fazer" },
+    { "id": "7", "nome": "Ampliação", "detalhe": "DLSS na RTX, FSR na RX 550", "estado": "a-fazer" },
+    { "id": "8", "nome": "Ray tracing", "detalhe": "DXR em RT Cores ou por software", "estado": "a-fazer" }
+  ],
+  "numeros": [
+    { "v": "587", "r": "imports no executável (962 na pasta completa)" },
+    { "v": "299.257", "r": "entradas de exceção (.pdata)" },
+    { "v": "3", "r": "remendos no executável, todos conferidos por SHA-256" },
+    { "v": "16", "r": "interfaces COM do console registradas" },
+    { "v": "27", "r": "compute shaders wave64 ainda recusados" },
+    { "v": "71", "r": "mesh shaders acima de 32.768 B de saída" },
+    { "v": "~3.000", "r": "estruturas BLAS estáticas de ray tracing" },
+    { "v": "52", "r": "kernels da XboxBvhBuilder.dll medidos" },
+    { "v": "5,5-7,4×", "r": "menos tempo de comando de GPU ao parar a repetição de ray tracing" },
+    { "v": "6,5×", "r": "menos listas de comando por quadro ao juntá-las (217→34)" },
+    { "v": "12", "r": "decisões de arquitetura (ADRs) registradas" },
+    { "v": "17.845", "r": "pontos de acesso direto ao TLS slot 0 mapeados" }
+  ],
+  "alvos": [
+    { "placa": "RTX 5060 Ti 16 GB (plano original)", "shaders": "RDNA2 para NVIDIA (DXIL wave32)", "ampliacao": "DLSS", "rt": "DXR em RT Cores", "vram": "abaixo de 85% de 16 GB" },
+    { "placa": "RX 550 2 GB (estudo)", "shaders": "RDNA2 para GCN4 (Polaris)", "ampliacao": "FSR", "rt": "software ou fora", "vram": "só menus e cela; a cidade não cabe" }
+  ]
+}

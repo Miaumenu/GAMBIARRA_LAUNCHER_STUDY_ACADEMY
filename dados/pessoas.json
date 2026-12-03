@@ -1,0 +1,78 @@
+{
+  "_leia": "O que cada colaborador declarou ter e o que pode contribuir. 'placas' são as pastas (slug de dados/placas.json). 'ideias' são sugestões escritas à mão para a pessoa; o site junta com as sugestões automáticas (receitas que valem para a placa e ainda sem teste, motor, primeiro relatório). Placa nova: o colaborador cria a pasta ou o dono acrescenta aqui.",
+  "enejota2956-byte": {
+    "placas": [
+      "rx-580"
+    ],
+    "ideias": [
+      "Comparar com a RX 550: a RX 580 usa a mesma arquitetura (Polaris, GCN 4), então o que funciona na RX 550 deve valer aqui. Reproduzir as receitas R-001, R-002, R-003, R-004 e R-006 já sobe cada uma para Reproduzido.",
+      "Dizer se a sua é de 4 ou de 8 GB e medir se o perfil low (R-005) ainda é preciso: rodar com e sem ele e anotar em que momento aparece E_OUTOFMEMORY.",
+      "Medir o fps real com a emulação de mesh (R-003): quanto da diferença para a RX 550 vem da GPU mais forte e quanto é custo da camada.",
+      "Native: o alvo de shaders (GCN 4) é o mesmo da RX 550. Quando a fatia 5 começar, validar os shaders nessa placa."
+    ]
+  },
+  "geralexpress": {
+    "placas": [
+      "rx-7600"
+    ],
+    "ideias": [
+      "Fazer a primeira medição real da RX 7600: os relatórios que existem nela (de felipecaetano344-creator) são levantamentos sem teste e sem fps.",
+      "Rodar o preset show e guardar as capacidades (Shader Model, mesh shaders, tamanho de onda, ReBAR). A RDNA 3 tem mesh shaders, então R-003 não se aplica.",
+      "Testar FSR 3 e o AFMF do driver como opções de frame generation e anotar o fps real e o exibido.",
+      "Native: a RDNA 3 é a família mais próxima do console (RDNA 2). Conferir se os shaders traduzidos chegam inteiros."
+    ]
+  },
+  "neonzinhazz": {
+    "placas": [
+      "rtx-3080"
+    ],
+    "ideias": [
+      "Rodar o GambiarraLauncher numa RTX: ninguém fez isso ainda. Todas as medições em NVIDIA usaram o motor de referência.",
+      "Comparar com a RTX 3060 Ti (14,1 fps no motor de referência) para ver o efeito dos 10 GB de VRAM e da GPU mais forte.",
+      "Conferir os dois compute shaders wave64 que não traduzem em placa de onda 32 (N4): ver no log se os mesmos draws somem.",
+      "Na RTX 30 não existe DLSS Frame Generation: testar FSR 3 e anotar o fps real e o exibido.",
+      "Native: as RT Cores são o alvo original do plano de ray tracing (DXR). Testar a fatia 8 quando chegar."
+    ]
+  },
+  "felipecaetano344-creator": {
+    "placas": [
+      "rx-7600"
+    ],
+    "ideias": [
+      "Transformar o levantamento em medição: rodar uma sessão real na RX 7600 e preencher fps_real nos relatórios.",
+      "Completar o que ficou em branco: versão do Windows, driver e as capacidades da placa.",
+      "Testar um ajuste da sua tabela por vez e anotar o antes e o depois, com os valores exatos."
+    ]
+  },
+  "nexblood": {
+    "placas": [
+      "rtx-3070-ti"
+    ],
+    "ideias": [
+      "Reproduzir na sua placa a melhor configuração da RTX 4060 Ti (FSR 2x a 720p) para ver se a mesma ideia funciona na geração anterior.",
+      "Comparar com a RTX 3060 Ti, que é da mesma geração (Ampere)."
+    ]
+  },
+  "juliemantrov": {
+    "placas": [
+      "rtx-4060-ti"
+    ],
+    "ideias": [
+      "Rodar o GambiarraLauncher na RTX 4060 Ti: todos os 13 relatórios são do motor de referência.",
+      "Pôr receita: R-00X no cabeçalho quando um teste reproduzir uma receita, para ela contar sozinha.",
+      "Repetir a melhor configuração (FSR 2x a 720p) com outro driver para ver se o resultado se mantém."
+    ]
+  },
+  "newmagnos25": {
+    "placas": [],
+    "ideias": []
+  },
+  "devgamegta2026-sudo": {
+    "placas": [],
+    "ideias": []
+  },
+  "ruskt8": {
+    "placas": [],
+    "ideias": []
+  }
+}

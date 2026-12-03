@@ -1,0 +1,59 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo para a data "Atualizado em" de cada página
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Se o Pages ainda estiver em "Deploy from a branch", o GitHub publica os arquivos crus
+      # deste mesmo commit. Esperamos essa publicação terminar para a nossa ficar por último.
+      - name: Esperar a publicação automática do GitHub, se houver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 36); do
+            pendentes=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.name=="pages build and deployment") | select(.status!="completed")] | length')
+            existe=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.name=="pages build and deployment")] | length')
+            if [ "$existe" = "0" ] && [ "$i" -ge 6 ]; then echo "Sem publicação automática; seguindo."; break; fi
+            if [ "$existe" != "0" ] && [ "$pendentes" = "0" ]; then echo "Publicação automática terminou; publicando o site por cima."; break; fi
+            sleep 5
+          done
+      - id: deployment
+        uses: actions/deploy-pages@v4
